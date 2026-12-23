@@ -3,7 +3,7 @@
 //   function motion() { return { trans: { idDoPlano: { tipo, d, ... } }, cues: [{ t: A.x, tipo, ... }], rotulos: { idDoPlano: [{ t, sai, conta }] } }; }
 //   (é função porque A.* só existe depois de anchors(); o resultado fica em window.MOTION). Sem motion() o episódio roda como antes.
 // TRANS (entrada do plano, janela [t0, t0+d], d 0,25–0,6; plano sem declaração = dissolve do próprio `dis`, até 0,6 s):
-//   facho {lado:1|-1}          feixe de lanterna gira e revela
+//   facho {lado:1|-1}          feixe de lanterna gira e revela · {modo:'cheio', w} o cone sai da lanterna em w e lava a tela
 //   porta                      folhas da porta do ônibus fecham e abrem
 //   chicote {dir:'e'|'d'|'c'|'b'}  pan rápido, esticada e rastro (1 blur)
 //   atraves {w:[x,y]}          entra por um ponto do plano que sai (coordenada do mundo dele) · iris {w,forma:'circulo'|'losango'}
@@ -16,12 +16,16 @@
 //   geada {s0}                 gelo fecha o quadro das bordas ao centro e derrete no plano novo (s0 = onde a cue `geada` parou, 0,9)
 //   palma {w}                  vidro embaça e a mão da Marta limpa em três passadas, saindo do ponto w
 //   racha {modo:'luz'}         trinca na diagonal da tela dividida (SETS.friocalor) e as metades escorregam; 'luz' = o lado laranja avança e vira o plano novo
+//   escova {dir:'e'|'d'}       escova azul do lava-jato varre a tela e deixa espuma ('d' = volta da direita)
+//   bolhas                     espuma sobe do chão, cobre e estoura
+//   fresta {y} · {modo:'pe',dir}  risco de luz da porta corre e abre a tela · 'pe' = sombra de um pé cruza a luz (som:'pe_sombra')
 //   dissolve · corte
 // CUES — posição: w:[x,y] = mundo do plano ativo (segue a câmera) ou p:[x,y] = tela. Medidas (rx, r...) na mesma unidade da posição.
 //   abre {f, facho}  1º quadro em movimento · soco {f} · tremor {f} · impacto {f} (só 1 ou 2 por ep.) · flash {op,cor}
 //   chave            a palavra da legenda que começa em t ganha mola e brilho (a legenda não muda de lugar nem de tamanho)
 //   anel {rx,ry,giro} · pulso {r,n} · traco {w2} · seta {w2,curva} · cintilo {r} · ondas {r0,r1,n} · faiscas {n,esc} · poeira {n} · neon
 //   numero {de,ate,casas,suf,tam}
+//   coracao {n,cor}   corações quentes sobem do ponto
 //   geada {lado:'e'} · brasa {lado:'d'}   gelo ou calor só nas bordas (lado = metade da tela dividida); fica até d e emenda na transição de mesmo nome
 // SOM: todo efeito gera um item em window.motionTimeline() = [{t, som, ganho, d, tom, pan, origem}]. som:'@nome' = o par já é tocado pelo mix.py (ex.: '@catraca').
 //   Trocar: som:'cintilar', ganho:.8, tom:2 (semitons), pan:-1..1.
@@ -60,7 +64,7 @@
   const T = {
     dissolve: (a, b, k) => a() + `<g opacity="${ease(k).toFixed(3)}">${b()}</g>`,
     corte: (a, b) => b(),
-    facho(a, b, k, o) { const id = novo('f'), m = o.lado === -1, q = 0.6 * k + 0.4 * ease(k), an = lerp(2, 99, q), P = [-300, 2080], R = 3200;
+    facho(a, b, k, o, i) { if (o.modo === 'cheio') return T.fachoCheio(a, b, k, o, i); const id = novo('f'), m = o.lado === -1, q = 0.6 * k + 0.4 * ease(k), an = lerp(2, 99, q), P = [-300, 2080], R = 3200;
       const pt = g => { const r = g * Math.PI / 180, x = P[0] + Math.sin(r) * R, y = P[1] - Math.cos(r) * R; return [m ? W - x : x, y]; }, px = m ? W - P[0] : P[0];
       const setor = (g0, g1) => { let s = `M${px},${P[1]}`; for (let j = 0; j <= 8; j++) { const p = pt(lerp(g0, g1, j / 8)); s += ` L${f1(p[0])},${f1(p[1])}`; } return s + ' Z'; };
       const v = Math.sin(Math.PI * k);
@@ -117,7 +121,7 @@
     return { d, fino }; })();
   const beira = u => { let d = (u % 1) * 6000; for (const [x, y, dx, dy, L] of [[-540, -960, 1, 0, 1080], [540, -960, 0, 1, 1920], [540, 960, -1, 0, 1080], [-540, 960, 0, -1, 1920]]) { if (d <= L) return [x + dx * d, y + dy * d]; d -= L; } return [-540, -960]; };   // ponto do contorno da tela, passo igual
   const macio = p => { const m = p.map((q, i) => { const n = p[(i + 1) % p.length]; return [(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]; }); return `M${f1(m[p.length - 1][0])},${f1(m[p.length - 1][1])}` + p.map((q, i) => ` Q${f1(q[0])},${f1(q[1])} ${f1(m[i][0])},${f1(m[i][1])}`).join('') + ' Z'; };
-  function geada(s, op, pico = 1) { if (s >= 1.14) return ''; const N = 84, id = novo('q'), hole = (e, z) => { const p = []; for (let i = 0; i < N; i++) { const [bx, by] = beira((i + 0.7 * RUI[i + 150]) / N), q = Math.max(0, e - (i % 2 ? 0 : z * (0.03 + 0.085 * RUI[i])) - 0.05 * RUI[(i >> 3) + 130]); p.push([540 + bx * q, 960 + by * q]); } return poli(p); };
+  function geada(s, op, pico = 1) { if (s >= 1.14) return ''; if (s < 0.16) s = 0; const N = 84, id = novo('q'), hole = (e, z) => { const p = []; for (let i = 0; i < N; i++) { const [bx, by] = beira((i + 0.7 * RUI[i + 150]) / N), q = Math.max(0, e - (i % 2 ? 0 : z * (0.03 + 0.085 * RUI[i])) - 0.05 * RUI[(i >> 3) + 130]); p.push([540 + bx * q, 960 + by * q]); } return poli(p); };
     const h = hole(s, pico), h2 = hole(s + 0.07, pico * 1.3);
     return recorte(id, TELA + ' ' + h).replace('<path', '<path clip-rule="evenodd"') + `<path fill-rule="evenodd" d="${TELA} ${h}" fill="#9fd2f5" opacity="${(0.6 * op).toFixed(3)}"/><path fill-rule="evenodd" d="${TELA} ${h2}" fill="#e6f6ff" opacity="${(0.62 * op).toFixed(3)}"/><g clip-path="url(#${id})" fill="none" stroke-linecap="round" opacity="${op.toFixed(3)}"><path d="${GELO.fino}" stroke="#5fa8dc" stroke-width="5" opacity=".6"/><path d="${GELO.d}" stroke="#fff" stroke-width="7" opacity=".85"/></g>` + (s > 0.02 ? `<path d="${h}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity="${(0.9 * op).toFixed(3)}"/>` : ''); }
   const divisa = (sh, t, dx = 0) => [-300, 2300].map(y => { const p = tela(sh, t, [540 + (960 - y) * 0.17, y]); return [p.x + dx, p.y]; });      // a linha do SETS.friocalor na tela
@@ -178,6 +182,34 @@
     facho: ['varrida', 1], porta: ['folhas', 1], chicote: ['chicote', 1], atraves: ['zoom', 1], iris: ['zoom', 0.9], tela_celular: ['zoom', 0.8], dobra_mapa: ['dobra', 1], giz: ['giz', 1], luz_falha: ['lampada', 1], pano: ['pano_umido', 1], dissolve: ['sopro', 0.7] };
   const DT = { brasas: 0.5, geada: 0.6, palma: 0.6, racha: 0.45, facho: 0.5, porta: 0.6, chicote: 0.36, atraves: 0.5, iris: 0.45, tela_celular: 0.55, dobra_mapa: 0.6, giz: 0.55, luz_falha: 0.4, pano: 0.6 };
   const ENTRADA = new Set(['geada', 'brasa', 'chave', 'anel', 'pulso', 'traco', 'seta', 'cintilo', 'ondas', 'faiscas', 'poeira', 'numero', 'rotulo', 'impacto', 'flash', 'neon', 'soco', 'tremor']);
+
+  // ---------- lava-jato (ep. 07): escova, espuma, faixa de luz da porta e sombra do pé ----------
+  const bolha = (x, y, r, op = 1) => `<g transform="translate(${f1(x)},${f1(y)}) scale(${(r / 100).toFixed(3)})" opacity="${op.toFixed(2)}"><circle r="100" fill="#a9d4ee" stroke="#5b93bd" stroke-width="7"/><path d="M-88,30 A93,93 0 0 0 88,30 A110,110 0 0 1 -88,30 Z" fill="#7db4d8"/><ellipse cx="-36" cy="-42" rx="30" ry="19" transform="rotate(-38 -36 -42)" fill="#f4fcff"/><circle cx="44" cy="40" r="9" fill="#f4fcff"/></g>`;
+  const ESPUMA = (() => { const r = rng(707), L = []; for (let j = 0; j < 12; j++) for (let i = 0; i < 7; i++) L.push([(i + (j % 2 ? 0.5 : 0)) * 180 - 40 + (r() - 0.5) * 50, 1950 - j * 178 + (r() - 0.5) * 50, 128 + r() * 46, r(), r()]); return L; })();
+  const PE = 'M-150,-2300 L250,-2300 Q240,-900 190,-190 Q230,-70 400,-10 Q560,40 570,130 V190 H-250 V120 Q-250,20 -190,-150 Q-200,-900 -150,-2300 Z M-170,250 H330 L520,2300 H-60 Z M-170,180 H330 V260 H-170 Z';   // perna, tênis e a sombra no chão
+  Object.assign(T, {
+    escova(a, b, k, o) { const m = o.dir === 'd' ? -1 : 1, q = clamp(k / 0.93), R = 270, x0 = lerp(-R - 90, W + R + 90, 0.5 * q + 0.5 * ease(q)), x = m > 0 ? x0 : W - x0, id = novo('e'), r = rng(17), LJ = window.LAVAJATO; let bo = '', fio = '';
+      for (let i = 0; i < 20; i++) { const at = 60 + r() * 520, y = 60 + r() * 1800, rr = 14 + r() * 34, v = at / 580; bo += bolha(x - m * (R * 0.8 + at) + 14 * Math.sin(k * 9 + i), y + 60 * v, rr * (1 - 0.5 * v), 0.95 * (1 - v)); }
+      for (let i = 0; i < 9; i++) { const y = 90 + i * 215 + r() * 80, L = 260 + r() * 300; fio += `<path d="M${f1(x - m * R * 0.7)},${f1(y)} q${f1(-m * L / 2)},${f1(16 - 32 * r())} ${f1(-m * L)},0"/>`; }
+      const c = m > 0 ? `<rect x="-10" y="0" width="${f1(Math.max(0, x + 10))}" height="${H}"/>` : `<rect x="${f1(x)}" y="0" width="${f1(Math.max(0, W + 10 - x))}" height="${H}"/>`, fim = clamp((1 - k) / 0.1);
+      const cerdas = LJ && LJ.escova ? LJ.escova(x, -140, 2060, R, ['#2a6fe0', '#1c47a0', '#8fc4ff'], m * 460 * k + 20, 11) : `<rect x="${f1(x - R)}" y="-140" width="${2 * R}" height="2200" fill="#2a6fe0" stroke="${INK}" stroke-width="10"/>`;
+      return a() + `<clipPath id="${id}">${c}</clipPath><g clip-path="url(#${id})">${b()}</g><g opacity="${fim.toFixed(2)}"><g fill="none" stroke="#dff4ff" stroke-width="10" stroke-linecap="round" opacity=".35">${fio}</g>${bo}</g>` + `<rect x="${f1(x + (m > 0 ? R - 30 : -R - 90))}" width="120" height="${H}" fill="#03040a" opacity=".28"/>` + cerdas; },
+    bolhas(a, b, k) { const c = k < 0.5; let s = ''; for (const [x, y, r, u, v] of ESPUMA) { const h = 1 - y / 1950, d0 = 0.2 * h + 0.05 * u; if (k < d0) continue; const e = spring((k - d0) * 0.62, { rig: 420, amort: 26 }), t1 = 0.54 + 0.26 * h + 0.1 * v, g = clamp((k - t1) / 0.09); if (g >= 1) continue;   // sobe do chão, cobre no meio e estoura de baixo para cima
+        s += g > 0 ? `<g opacity="${(1 - g).toFixed(2)}">${bolha(x, y, r * (1 + 0.16 * g), 0.55)}<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * (1 + 0.3 * g))}" fill="none" stroke="#f4fcff" stroke-width="${f1(9 * (1 - g) + 1)}" stroke-dasharray="34 26"/></g>` : bolha(x, y, r * Math.max(0, e)); }
+      const cheio = c ? clamp((k - 0.41) / 0.05) : 1 - clamp((k - 0.52) / 0.06); return (c ? a() : b()) + (cheio > 0 ? `<rect width="${W}" height="${H}" fill="#8fc0de" opacity="${cheio.toFixed(2)}"/>` : '') + s; },
+    fresta(a, b, k, o) { if (o.modo === 'pe') { const m = o.dir === 'e' ? -1 : 1, q = 0.7 * k + 0.3 * ease(k), x0 = lerp(-780, W + 420, q), x = m > 0 ? x0 : W - x0, y = 1400 - 90 * Math.sin(Math.PI * k), id = novo('s'), tr = `translate(${f1(x)},${f1(y)}) scale(${m},1) rotate(${f1(10 - 20 * k)})`;
+        const c = m > 0 ? `<rect x="-10" y="0" width="${f1(Math.max(0, x + 10))}" height="${H}"/>` : `<rect x="${f1(x)}" y="0" width="${f1(Math.max(0, W + 10 - x))}" height="${H}"/>`;
+        return a() + `<clipPath id="${id}">${c}</clipPath><g clip-path="url(#${id})">${b()}</g><g transform="${tr}" fill="#060a18" stroke="#060a18" stroke-linejoin="round"><path d="${PE}" stroke-width="150" opacity=".22"/><path d="${PE}" stroke-width="70" opacity=".35"/><path d="${PE}" stroke-width="4"/></g>`; }
+      const y = o.y || 760, u = clamp(k / 0.3), e = ease((k - 0.2) / 0.8), lg = 620 * easeOut(u), h0 = 5 + 9 * u, cima = lerp(h0, y + 60, e), baixo = lerp(h0, H - y + 60, e), id = novo('r'), g = 1 - ease((k - 0.6) / 0.4), x = 540 - lg, w = 2 * lg;   // risco de luz corre na horizontal e abre como a porta
+      const gl = [[190, 0.1], [110, 0.16], [50, 0.28]].map(([d, op]) => `<rect x="${f1(x)}" y="${f1(y - cima - d)}" width="${f1(w)}" height="${d}" opacity="${(op * g).toFixed(3)}"/><rect x="${f1(x)}" y="${f1(y + baixo)}" width="${f1(w)}" height="${d}" opacity="${(op * g).toFixed(3)}"/>`).join('');
+      return a() + preto(0.5 * easeOut(k / 0.3)) + `<clipPath id="${id}"><rect x="${f1(x)}" y="${f1(y - cima)}" width="${f1(w)}" height="${f1(cima + baixo)}"/></clipPath><g clip-path="url(#${id})">${b()}<rect width="${W}" height="${H}" fill="#ffc46a" opacity="${(0.75 * Math.pow(1 - e, 1.5)).toFixed(3)}"/></g><g fill="#ffb45a" style="mix-blend-mode:screen">${gl}</g><g fill="#fff0c8" opacity="${g.toFixed(2)}"><rect x="${f1(x)}" y="${f1(y - cima - 5)}" width="${f1(w)}" height="10"/><rect x="${f1(x)}" y="${f1(y + baixo - 5)}" width="${f1(w)}" height="10"/></g>`; },
+  });
+  T.fachoCheio = (a, b, k, o, i) => { const p = tela(i.sa, i.t, o.w), c = 0.46, u = clamp(k / c), e = u * u, id = novo('z'), R = 60 + 2100 * e, ab = lerp(0.16, 1.15, u), dir = o.lado === -1 ? -1 : 1, L = 2400, tri = m => `M${f1(p.x)},${f1(p.y)} L${f1(p.x + dir * L)},${f1(p.y - L * ab * m)} V${f1(p.y + L * ab * m)} Z`;   // o cone sai da lanterna, abre até lavar a tela e baixa já no plano novo
+    if (k >= c) { const q = (k - c) / (1 - c); return b() + `<rect width="${W}" height="${H}" fill="#ffefc4" opacity="${Math.pow(1 - q, 1.7).toFixed(3)}"/>`; }
+    return a() + `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(R)}"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#fff0c4" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient><g fill="#ffefc4">${[[1, 0.16], [0.7, 0.2], [0.4, 0.3]].map(([m, op]) => `<path d="${tri(m)}" opacity="${(op + 0.4 * e).toFixed(3)}"/>`).join('')}</g><rect width="${W}" height="${H}" fill="url(#${id})"/><rect width="${W}" height="${H}" fill="#ffefc4" opacity="${Math.pow(u, 5).toFixed(3)}"/>`; };
+  C.coracao = (dt, c, p) => { const n = c.n || 3; let s = ''; for (let i = 0; i < n; i++) { const u = dt - i * 0.22, L = c.d - (n - 1) * 0.22; if (u <= 0 || u >= L) continue; const q = u / L, e = Math.max(0, spring(u, { rig: 300, amort: 17 })), k = [1, 0.66, 0.8][i % 3] * e; s += `<g transform="translate(${f1([0, 46, -40][i % 3] + 12 * Math.sin(u * 4 + i))},${f1(-150 * easeOut(q) - 14 * i)}) rotate(${[-8, 12, -14][i % 3]}) scale(${k.toFixed(3)})" opacity="${clamp((1 - q) / 0.35).toFixed(2)}"><path d="M0,34 C-52,-2 -40,-42 -16,-40 Q-4,-39 0,-24 Q4,-39 16,-40 C40,-42 52,-2 0,34 Z" fill="${c.cor || '#ff7a59'}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="-17" cy="-24" rx="7" ry="5" fill="#ffd9c8"/></g>`; } return G(p, 1, s); };
+  DUR.coracao = 1.5; Object.assign(DT, { escova: 0.55, bolhas: 0.6, fresta: 0.55 }); ENTRADA.add('coracao');
+  Object.assign(SOM, { escova: ['escovada', 1], bolhas: ['espuma', 1], fresta: ['fresta_luz', 1], coracao: ['cintilar', 0.8] });
 
   // ---------- movimento da câmera inteira (soco, tremor, impacto, abertura): nunca mostra a borda ----------
   function lente(t) { let s = 0, x = 0, y = 0; for (const c of D.cues) { const dt = t - c.t; if (dt < 0 || dt > 1.2) continue;

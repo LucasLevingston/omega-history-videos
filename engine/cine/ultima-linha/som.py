@@ -408,6 +408,27 @@ def fx_racha(r, d=.45):
     c = .4 * d; m = d - c; w = tt(m) / m
     ps = [(estalo(r, .09, 1200, 12000, 70) + sino([2100, 3900, 6100], [45, 60, 80], [.4, .3, .2], .09), 0, 1)] + [(estalo(r, .05, 1500, 11000, 160), c * (k + .6 * r.random()) / 7, .35 + .08 * k) for k in range(1, 7)]
     return cola(ps + [(sino([62, 124, 260], [14, 20, 34], [1, .5, .3], .35) + estalo(r, .35, 250, 5000, 40) * .8, c, 1.1), (_varre(r, m, 900, 3200) * np.sin(np.pi * w ** .7).astype(F), c, .8)], d + .22)
+def fx_escovada(r, d=.55):
+    """escova gigante cruza a tela: cerdas em três batidas, água arrastada e respingo no fim."""
+    y = tt(d); u = y / d; f = r.uniform(.93, 1.08); v = (np.minimum(u / .04, 1) * np.sin(np.pi * np.clip(.12 + .88 * u, 0, 1)) ** .8).astype(F)
+    bate = (.35 + .65 * (.5 + .5 * np.cos(TAU * 3 * u)) ** 2).astype(F); x = (bp(ruido(r, d), 450 * f, 1900 * f) + bp(ruido(r, d), 2200, 7000) * .5) * bate * v + lp(ruido(r, d), 240) * v * .5
+    ps = [(sen(r.uniform(900, 1800) * (1 + 5 * tt(.05)), .05) * np.exp(-tt(.05) * 85).astype(F), d * a, r.uniform(.1, .22)) for a in (.45, .6, .72, .85, .93)]
+    return cola([(x, 0, 1), (estalo(r, .07, 220, 1800, 60), 0, .7)] + ps, d + .07)
+def fx_espuma(r, d=.6):
+    """bolhas sobem (tons que crescem), cobrem com ar macio e estouram em cascata."""
+    y = tt(d); u = y / d; ar = bp(ruido(r, d), 500, 3200) * (np.sin(np.pi * u) ** 1.6).astype(F) * .5
+    ps = [(sen((420 + 700 * k / 11) * r.uniform(.9, 1.1) * (1 + 9 * tt(.055)), .055) * np.exp(-tt(.055) * 60).astype(F), .45 * d * k / 11, .5 if k == 0 else r.uniform(.2, .38)) for k in range(12)]
+    ps += [(estalo(r, .025, 2500, 11000, 260), d * (.54 + .4 * k / 13 + .02 * r.random()), r.uniform(.15, .4)) for k in range(14)]
+    return cola([(ar, 0, 1), (estalo(r, .04, 700, 4000, 140), 0, .4)] + ps, d + .06)
+def fx_fresta_luz(r, d=.55):
+    """faixa de luz: lâmina de metal leve no começo, ar quente que abre."""
+    y = tt(d); u = y / d; f = r.uniform(.95, 1.06)
+    x = _varre(r, d, 300, 2600) * (np.minimum(u / .04, 1) * (1 - u) ** .7).astype(F); br = (sen(294 * f, d) + .7 * sen(440 * f, d) + .4 * sen(587 * f, d)) * (np.sin(np.pi * u) ** 1.4).astype(F) * .10
+    return cola([(x, 0, 1), (br, 0, 1), (sino([1240 * f, 2150 * f], [32, 48], [.3, .18], .16) + estalo(r, .16, 1500, 6000, 120) * .3, 0, .7)], d + .05)
+def fx_pe_sombra(r, d=.4):
+    """um corredor passa rente à porta: pisada seca e o vento do corpo."""
+    u = tt(d) / d; x = _varre(r, d, 1500, 260) * (np.minimum(u / .05, 1) * (1 - u) ** 1.1).astype(F)
+    return cola([(x, 0, .9), (_pisada(r, .95), 0, 1), (_pisada(r, .85), .62 * d, .45)], d + .1)
 
 # nome: (função, nível em dB em relação à voz com ganho 1)
 EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
@@ -419,7 +440,7 @@ EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
 EFEITOS['tosse_abafada'] = EFEITOS['tosse']
 MOTION = dict(varrida=-14, folhas=-12, chicote=-13, zoom=-14, dobra=-14, giz=-16, apagador=-16, giz_curto=-16, lampada=-14, pano_umido=-14, sopro=-16,
               mola=-15, cintilar=-16, sub_impacto=-10, tique=-15, faisca=-15, contagem=-16, letras=-15, letras_contagem=-15,
-              brasas=-14, geada=-14, palma=-14, racha=-12)
+              brasas=-14, geada=-14, palma=-14, racha=-12, escovada=-13, espuma=-14, fresta_luz=-14, pe_sombra=-14)
 EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in MOTION.items()})
 
 # ================= EPS. 06–09: fuga, lava-jato, rádio, garagem, Pastel =================

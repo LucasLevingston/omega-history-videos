@@ -16,11 +16,12 @@ M.amb('cidade_alta', t0['nascente'], t0['hora'])
 M.amb('onibus_andando', t0['hora'])
 
 # fuga
-M.sfx('motor_acelera', 0, .8, d=max(2.5, t0['marta']))
-M.sfx('corrida_grupo', 0, .7, d=t0['braco'], vel=1.0)
+M.sfx('motor_acelera', 0, .55, d=max(2.5, t0['marta']))
+M.sfx('corrida_grupo', 0, .5, d=t0['braco'], vel=1.0)
 for t in (.12, .9, t0['braco'] + .1, A['arrancado']): M.sfx('faisca', t, .8)
 M.sfx('vento_janela', t0['braco'], .8, d=t0['marta'] - t0['braco'] + .4)
 M.sfx('respiracao', A['estranha'], .6, n=1)
+M.sfx('corrida_grupo', t0['pista'], .75, d=t0['marta2'] - t0['pista'], vel=1.0)
 # coração do episódio: passos ficando lentos, gelo se formando
 M.sfx('corrida_grupo', t0['perseguicao'], 1.0, d=A['comecoEnd'] - t0['perseguicao'], vel=1.0)
 M.sfx('corrida_grupo', A['comecoEnd'], .85, d=A['parandoEnd'] - A['comecoEnd'], vel=(1.0, .1), longe=.25)
@@ -34,7 +35,7 @@ M.sfx('fogo', t0['centro'], 1.0, d=D)
 M.sfx('corrida_grupo', t0['centro'], .8, d=D, vel=1.0)
 # a conclusão: um vazio, depois o golpe
 M.silencio(t0['medo'], A['assustou'], volta=.8)
-M.sfx('grave', A['assustou'], .86)
+M.sfx('grave', A['assustou'], 1.0)
 M.sfx('coracao', A['assustou'] + .5, .5, n=2, bpm=84)
 # cada lado tem a sua matéria
 M.sfx('gelo', A['frio'], 1.0, d=A['calor'] - A['frio'])
@@ -45,5 +46,7 @@ M.sfx('calor', t0['nascente'], .8, d=t0['hora'] - t0['nascente'])
 # a hora corre
 M.sfx('relogio', A['faltavam'], .9, d=t0['pergunta'] - A['faltavam'], ritmo=2)
 M.sfx('coracao', A['pergunta'] + .1, .6, n=3, bpm=92)
+M.sfx('gemido_grupo', t0['ameaca'], .55, d=2.4, longe=.35)
+M.sfx('grave', A['end'] + .1, .6)
 M.motion()   # sons dos efeitos visuais (motion.json); sem o arquivo não faz nada
 M.final()

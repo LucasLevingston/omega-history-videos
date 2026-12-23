@@ -55,6 +55,28 @@
   "origem": "trans:marta"
  },
  {
+  "t": 7.42,
+  "som": "sopro",
+  "ganho": 0.7,
+  "d": 0.12,
+  "tom": null,
+  "pan": null,
+  "tipo": "dissolve",
+  "op": {},
+  "origem": "trans:pista"
+ },
+ {
+  "t": 8.74,
+  "som": "sopro",
+  "ganho": 0.7,
+  "d": 0.12,
+  "tom": null,
+  "pan": null,
+  "tipo": "dissolve",
+  "op": {},
+  "origem": "trans:marta2"
+ },
+ {
   "t": 10.62,
   "som": "palma",
   "ganho": 1,
@@ -66,26 +88,15 @@
   "origem": "trans:perseguicao"
  },
  {
-  "t": 11.49,
-  "som": "letras",
-  "ganho": 0.7,
-  "d": 0.7,
-  "tom": null,
-  "pan": null,
-  "tipo": "pulso",
-  "op": {},
-  "origem": "cue:pulso"
- },
- {
   "t": 14.28,
   "som": "contagem",
-  "ganho": 0.7,
+  "ganho": 0.9,
   "d": 0.7,
   "tom": null,
   "pan": null,
-  "tipo": "pulso",
+  "tipo": "anel",
   "op": {},
-  "origem": "cue:pulso"
+  "origem": "cue:anel"
  },
  {
   "t": 16.5,
@@ -135,7 +146,7 @@
   "t": 21.08,
   "som": "sopro",
   "ganho": 0.7,
-  "d": 0.45,
+  "d": 0.15,
   "tom": null,
   "pan": null,
   "tipo": "dissolve",
@@ -185,6 +196,17 @@
   "tipo": "dissolve",
   "op": {},
   "origem": "trans:medo"
+ },
+ {
+  "t": 28.7,
+  "som": "@grave",
+  "ganho": 1,
+  "d": 0.45,
+  "tom": null,
+  "pan": null,
+  "tipo": "impacto",
+  "op": {},
+  "origem": "cue:impacto"
  },
  {
   "t": 30.08,
@@ -253,7 +275,7 @@
   "origem": "trans:nascente"
  },
  {
-  "t": 36.61,
+  "t": 36.77,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -289,11 +311,22 @@
   "t": 42.08,
   "som": "sopro",
   "ganho": 0.7,
-  "d": 0.45,
+  "d": 0.15,
   "tom": null,
   "pan": null,
   "tipo": "dissolve",
   "op": {},
   "origem": "trans:pergunta"
+ },
+ {
+  "t": 43.96,
+  "som": "sopro",
+  "ganho": 0.7,
+  "d": 0.2,
+  "tom": null,
+  "pan": null,
+  "tipo": "dissolve",
+  "op": {},
+  "origem": "trans:ameaca"
  }
 ]
