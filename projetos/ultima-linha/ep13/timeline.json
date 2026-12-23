@@ -1,0 +1,151 @@
+{
+ "A": {
+  "pegou": 0.92,
+  "mil": 1.48,
+  "naquela": 2.44,
+  "porque": 3.48,
+  "marta": 4.08,
+  "chamou": 4.44,
+  "portao": 5.77,
+  "ela": 6.65,
+  "horas": 7.75,
+  "anotando": 8.11,
+  "temperatura": 8.8,
+  "velocidade": 9.8,
+  "repetidores": 10.67,
+  "andavam": 11.58,
+  "muro": 13.36,
+  "com": 13.91,
+  "termometro": 14.41,
+  "geladeira": 15.23,
+  "preso": 15.78,
+  "quinze": 17.53,
+  "lentos": 19.08,
+  "dez": 19.99,
+  "pe": 21.54,
+  "oito": 23.01,
+  "vez": 24.38,
+  "empe": 25.11,
+  "estatuas": 25.88,
+  "kaua": 27.04,
+  "lembrou": 27.36,
+  "quilometros": 28.6,
+  "havia": 29.55,
+  "frigorifico": 30.15,
+  "camaras": 31.06,
+  "menos": 32.06,
+  "cheias": 33.47,
+  "comida": 34.11,
+  "plano": 35.18,
+  "saiu": 35.55,
+  "hora": 36.46,
+  "valter": 37.38,
+  "aprovou": 38.02,
+  "condicao": 39.02,
+  "bento2": 40.18,
+  "junto": 40.78,
+  "pergunta": 41.62,
+  "camara": 42.76,
+  "cheia": 43.49,
+  "reps": 44.08,
+  "end": 44.74
+ },
+ "shots": [
+  {
+   "id": "chave",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    2.44
+   ]
+  },
+  {
+   "id": "chama",
+   "t0": 3.36,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "caderno",
+   "t0": 6.5,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "fora",
+   "t0": 10.47,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "termo",
+   "t0": 13.76,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "quinze",
+   "t0": 17.18,
+   "dis": 0.5,
+   "labels": [
+    17.53
+   ]
+  },
+  {
+   "id": "dez",
+   "t0": 19.639999999999997,
+   "dis": 0.45,
+   "labels": [
+    19.99
+   ]
+  },
+  {
+   "id": "oito",
+   "t0": 22.560000000000002,
+   "dis": 0.45,
+   "labels": [
+    23.01
+   ]
+  },
+  {
+   "id": "kaua",
+   "t0": 26.74,
+   "dis": 0.6,
+   "labels": [
+    28.6
+   ]
+  },
+  {
+   "id": "frigo",
+   "t0": 29.35,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "camara",
+   "t0": 31.76,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "plano",
+   "t0": 34.93,
+   "dis": 0.5,
+   "labels": [
+    36.46
+   ]
+  },
+  {
+   "id": "valter",
+   "t0": 37.18,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 41.44,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}

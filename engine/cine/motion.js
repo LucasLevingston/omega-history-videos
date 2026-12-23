@@ -237,6 +237,22 @@
   Object.assign(SOM, { escova: ['escovada', 1], bolhas: ['espuma', 1], fresta: ['fresta_luz', 1], coracao: ['cintilar', 0.8] });
   const espumaBase = T.bolhas; T.bolhas = (a, b, k, o, i) => o.modo === 'diesel' ? T.diesel(a, b, k, o, i) : espumaBase(a, b, k, o, i);   // família "líquido da garagem": espuma ou diesel
 
+  // ---------- ep. 13: portão de ferro da garagem (corre, fecha e segue) e folha do caderno virando ----------
+  T.portao = (a, b, k) => { const L = W + 160, x = k < 0.45 ? lerp(W + 40, -80, ease(k / 0.42)) : k < 0.55 ? -80 : lerp(-80, -L - 120, ease((k - 0.55) / 0.45));
+    let s = `<g transform="translate(${f1(x)},0)"><rect x="0" y="-40" width="${L}" height="2000" fill="#6b7590" stroke="${INK}" stroke-width="12"/>`;
+    for (let i = 0; i < 12; i++) s += `<rect x="${f1(30 + i * 100)}" y="-40" width="46" height="2000" fill="#8b96b0" stroke="#4b546e" stroke-width="7"/>`;
+    for (const y of [230, 960, 1620]) s += `<rect x="0" y="${y}" width="${L}" height="90" fill="#4d5872" stroke="${INK}" stroke-width="9"/>` + [60, 380, 700, 1020].map(px => `<circle cx="${px}" cy="${y + 45}" r="17" fill="#aab3c8" stroke="${INK}" stroke-width="6"/>`).join('');
+    s += `<rect x="-26" y="-40" width="52" height="2000" fill="#f2b33a" stroke="${INK}" stroke-width="9"/><rect x="${L - 26}" y="-40" width="52" height="2000" fill="#2f5fb0" stroke="${INK}" stroke-width="9"/></g>`;
+    return (k < 0.5 ? a() : b()) + preto(0.45 * Math.sin(Math.PI * clamp(k))) + s; };
+  T.folha = (a, b, k) => { const e = ease(k), x = lerp(W + 190, -520, e), inc = 150 * Math.sin(Math.PI * e), x0 = x + inc, x1 = x - inc, fw = 90 + 330 * Math.sin(Math.PI * clamp(e * 0.9 + 0.05)), ca = novo('v'), cb = novo('v'), gs = novo('v');
+    const aba = `M${f1(x0)},-40 L${f1(x1)},1960 L${f1(x1 - fw * 0.8)},1960 Q${f1(x - fw * 1.2)},960 ${f1(x0 - fw)},-40 Z`;
+    let pauta = ''; for (let y = 180; y < 1900; y += 110) pauta += `M${f1(x - fw * 1.3)},${y} L${f1(x + 170)},${y - 26} `;
+    return b() + recorte(ca, `M-60,-60 L${f1(x0)},-60 L${f1(x1)},1980 L-60,1980 Z`) + `<g clip-path="url(#${ca})">${a()}</g>`
+      + `<linearGradient id="${gs}" gradientUnits="userSpaceOnUse" x1="${f1(x)}" y1="0" x2="${f1(x + 150)}" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><path d="M${f1(x0)},-40 L${f1(x0 + 200)},-40 L${f1(x1 + 200)},1960 L${f1(x1)},1960 Z" fill="url(#${gs})"/>`
+      + `<path d="${aba}" fill="#f4efdf" stroke="${INK}" stroke-width="9"/>` + recorte(cb, aba) + `<g clip-path="url(#${cb})"><path d="${pauta}" stroke="#b9c8d8" stroke-width="6" fill="none"/><path d="M${f1(x0 - 34)},-40 L${f1(x1 - 34)},1960" stroke="#c9bea2" stroke-width="56" opacity=".6"/></g>`; };
+  Object.assign(DT, { portao: 0.6, folha: 0.55 });
+  Object.assign(SOM, { portao: ['portao_corre', 1], folha: ['folha', 1] });
+
   // ---------- movimento da câmera inteira (soco, tremor, impacto, abertura): nunca mostra a borda ----------
   function lente(t) { let s = 0, x = 0, y = 0; for (const c of D.cues) { const dt = t - c.t; if (dt < 0 || dt > 1.2) continue;
       if (c.tipo === 'abre' || c.tipo === 'soco' || c.tipo === 'impacto') s += (c.f || (c.tipo === 'abre' ? 0.12 : 0.06)) * Math.max(0, 1 - spring(dt, { rig: 95, amort: 15 }) + (c.tipo === 'abre' ? 0 : 0));
@@ -298,6 +314,25 @@
       s += `<g transform="translate(${f1(x)},${f1(y)}) rotate(${f1(g)})"><rect x="${f1(-w / 2)}" y="-11" width="${f1(w)}" height="22" fill="#f2c230" stroke="${INK}" stroke-width="5"/><path d="M${f1(-w / 4)},-11 h16 l-12,22 h-16 Z M${f1(w / 5)},-11 h16 l-12,22 h-16 Z" fill="#17181e"/></g>`; }
     return G(p, clamp((c.d - dt) / 0.25), s); };
   DUR.lacre = 0.9; SOM.lacre = ['fita', 0.6]; ENTRADA.add('lacre');
+  // ---------- a lista (ep. 15): pálpebras piscam, gaveta desce com o plano novo, rádio perde e acha a sintonia ----------
+  T.piscada = (a, b, k) => { const f = k < 0.44 ? ease(k / 0.44) : k < 0.56 ? 1 : 1 - ease((k - 0.56) / 0.44), y1 = lerp(-330, 960, f), y2 = lerp(2250, 960, f);
+    const palp = (y, s) => `<path d="M-60,${s < 0 ? -400 : 2320} H1140 V${f1(y - s * 0)} Q540,${f1(y + (s < 0 ? 300 : -300) * (1 - f))} -60,${f1(y)} Z" fill="#05060c" stroke="#8fb4d0" stroke-width="${f1(10 * (1 - f))}"/>`;
+    return (k < 0.5 ? a() : b()) + preto(0.35 * f) + palp(y1, -1) + palp(y2, 1) + (f > 0.985 ? preto(1) : ''); };
+  T.gaveta = (a, b, k) => { const e = k < 0.82 ? ease(k / 0.82) : 1 + 0.012 * Math.sin((k - 0.82) / 0.18 * Math.PI), y = H * e, id = novo('g');
+    return a() + preto(0.55 * clamp(e * 1.6)) + `<rect y="${f1(y + 150)}" width="${W}" height="90" fill="#000" opacity=".3"/>` + recorte(id, rect(0, -20, W, y + 20, 1)) + `<g clip-path="url(#${id})"><g transform="translate(0,${f1(Math.min(0, y - H))})">${b()}</g></g>`
+      + `<g transform="translate(0,${f1(y)})"><rect x="-30" y="0" width="${W + 60}" height="170" rx="18" fill="#a8713e" stroke="${INK}" stroke-width="12"/><path d="M0,42 q540,26 1080,0 M0,128 q540,-22 1080,4" fill="none" stroke="#8a5a30" stroke-width="10"/><rect x="390" y="56" width="300" height="58" rx="29" fill="#e8c25a" stroke="${INK}" stroke-width="9"/><path d="M420,72 H650" stroke="#fff4c8" stroke-width="9" stroke-linecap="round"/></g>`; };
+  Object.assign(DT, { piscada: 0.45, gaveta: 0.55 });
+  Object.assign(SOM, { piscada: ['piscada', 1], gaveta: ['gaveta_abre', 1] });
+  // ---------- frigorífico (ep. 14): porta de enrolar desce e sobe; folha de papel vermelho da lanterna passa na frente ----------
+  T.enrolar = (a, b, k) => { const c = k < 0.5, y = c ? lerp(-60, H + 40, ease(k / 0.44)) : lerp(H + 40, -140, ease((k - 0.56) / 0.44));
+    let ripas = ''; for (let j = 0; j < 27; j++) { const yy = y - 90 - j * 78; if (yy < -90) break; ripas += `<rect x="-20" y="${f1(yy)}" width="${W + 40}" height="78" fill="${j % 2 ? '#74808d' : '#7f8b98'}" stroke="#414b57" stroke-width="7"/>`; }
+    let z = ''; for (let x = -40; x < W + 60; x += 90) z += `M${x},${f1(y - 82)} h38 l40,72 h-38 Z `;
+    return (c ? a() : b()) + preto(0.4 * Math.sin(Math.PI * clamp(k))) + `<rect y="${f1(y)}" width="${W}" height="70" fill="#000" opacity=".35"/>` + ripas + `<rect x="-20" y="${f1(y - 90)}" width="${W + 40}" height="90" fill="#e8b62a" stroke="${INK}" stroke-width="10"/><path d="${z}" fill="${INK}"/><rect x="430" y="${f1(y - 6)}" width="220" height="34" rx="14" fill="#4a5668" stroke="${INK}" stroke-width="8"/>`; };
+  T.papel_vermelho = (a, b, k) => { const e = 0.5 * k + 0.5 * ease(k), x = lerp(W + 160, -W - 620, e), c = k < 0.5, borda = (x0, dir) => { let d = ''; for (let i = 0; i <= 16; i++) { const y = -60 + i * 128; d += ` L${f1(x0 + (i % 2 ? 46 : -10) + 120 * (y / H) + 34 * RUI[i + (dir > 0 ? 0 : 30)])},${y}`; } return d; };
+    const esq = borda(x, 1), dir = borda(x + W + 300, -1).split(' L').filter(Boolean).reverse().join(' L'), d = `M${esq.slice(2)} L${dir} Z`;
+    return (c ? a() : b()) + `<path d="${d}" fill="#000" opacity=".3" transform="translate(-44,24)"/><path d="${d}" fill="#d8231c" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><path d="M${f1(x + 260)},-60 L${f1(x + 640)},700 L${f1(x + 360)},1980 M${f1(x + 640)},700 L${f1(x + 1150)},1180 L${f1(x + 930)},1980 M${f1(x + 900)},-60 L${f1(x + 640)},700" fill="none" stroke="#7d0f0c" stroke-width="12" stroke-linejoin="round"/><path d="M${f1(x + 330)},-60 L${f1(x + 700)},690 L${f1(x + 430)},1980" fill="none" stroke="#ff6a55" stroke-width="7" opacity=".7"/>`; };
+  Object.assign(DT, { enrolar: 0.6, papel_vermelho: 0.55 });
+  Object.assign(SOM, { enrolar: ['porta_aco', 0.55], papel_vermelho: ['papel', 1] });
   window.motionTimeline = motionTimeline;
   window.MOT = { get on() { return on; }, init, cena, legenda, spring, stagger, entra, sai, tela, escopo, T, C, larg };
 })();

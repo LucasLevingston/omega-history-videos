@@ -711,6 +711,32 @@ def fx_riscos(r, d=.5):
     return cola([(arranho(1 + .08 * k), .15 * d * k, .8 + .1 * k) for k in range(3)] + [(ar, .46 * d, .7)], d + .08)
 EFEITOS['riscos'] = (fx_riscos, -13)
 
+def fx_portao_corre(r, d=.6):
+    """transição portão (ep. 13): roda no trilho fechando, batida em 0,43·d e corre de novo a partir de 0,55·d."""
+    ida = fx_portao_aco(r, .43 * d, False); volta = fx_portao_aco(r, .45 * d, False)
+    return cola([(ida, 0, 1), (estalo(r, .16, 110, 1800, 34), .42 * d, .9), (volta, .55 * d, .8)], d + .2)
+EFEITOS['portao_corre'] = (fx_portao_corre, -13)
+
+def fx_folha(r, d=.55):
+    """folha de caderno virando (ep. 13): farfalhar que sobe e um tapa de papel no fim."""
+    u = tt(d) / d; x = _varre(r, d, 1100, 5200) * (np.sin(np.pi * u ** .7) ** 1.3).astype(F) * (lento(r, d, .012, .35, 1) ** 2)
+    return cola([(x, 0, 1), (estalo(r, .09, 700, 7000, 60), .86 * d, .7)], d + .1)
+EFEITOS['folha'] = (fx_folha, -14)
+
+# ----- ep. 15: piscada, gaveta, sintonia -----
+def fx_piscada(r, d=.45):
+    """pálpebras: fecham (0 a .44·d) num tapa macio e abrem com um sopro."""
+    y = tt(d); u = y / d; x = _varre(r, d, 900, 260) * (_sino_g(u, .3, .18) + .5 * _sino_g(u, .75, .16))
+    q = .12; t = tt(q); tapa = (sen(92 * r.uniform(.95, 1.05), q) * np.exp(-t * 34)).astype(F) + estalo(r, q, 200, 1400, 70) * .6
+    return cola([(x, 0, 1), (tapa * env(len(t), .002, .03), .44 * d, .8)], d + .1)
+def fx_gaveta_abre(r, d=.55):
+    """gaveta de madeira corre no trilho e bate no fim (.82·d)."""
+    a = .82 * d; u = tt(a) / a; v = (np.minimum(u / .08, 1) * (.35 + .65 * np.sin(np.pi * u) ** .7)).astype(F)
+    corre = (bp(ruido(r, a), 220, 1500) * (.6 + .4 * lento(r, a, .012)) + bp(ruido(r, a), 2600, 5200) * .15) * v * env(len(u), .01, .02)
+    f = r.uniform(.93, 1.07); bat = sino([105 * f, 230 * f, 520 * f], [18, 30, 46], [1, .5, .25], .25) + estalo(r, .25, 300, 2600, 55) * .7
+    return cola([(corre, 0, .7), (bat, a, 1.1), (sino([2100 * f, 3300 * f], [40, 60], [.3, .15], .1), a + .03, .4)], d + .2)
+EFEITOS.update({'piscada': (fx_piscada, -14), 'gaveta_abre': (fx_gaveta_abre, -13)})
+
 def gerar(nome, seed=0, **op):
     """efeito calibrado: nível K = REF + dB da tabela; pico no máximo 18 dB acima disso."""
     if nome not in EFEITOS: raise KeyError(f"efeito '{nome}' não existe. Disponíveis: {', '.join(sorted(EFEITOS))}")

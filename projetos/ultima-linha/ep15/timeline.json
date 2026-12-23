@@ -1,0 +1,145 @@
+{
+ "A": {
+  "repetidor": 0.28,
+  "piscou": 0.83,
+  "mas": 1.46,
+  "passo": 2.79,
+  "eles": 3.57,
+  "sairam": 3.89,
+  "caixas": 4.8,
+  "porta": 5.54,
+  "carga": 6.13,
+  "volta": 7.2,
+  "garagem": 7.75,
+  "kaua": 8.62,
+  "carregar": 9.21,
+  "celular": 9.9,
+  "escritorio": 10.58,
+  "encontrou": 11.36,
+  "radio": 12.13,
+  "px": 12.5,
+  "escondido": 12.73,
+  "gaveta": 13.5,
+  "valter": 14.14,
+  "ligado": 14.78,
+  "frequencia": 15.78,
+  "voz": 16.6,
+  "pessoas": 17.84,
+  "represa": 18.57,
+  "ao": 19.5,
+  "lado": 19.73,
+  "lista": 21.28,
+  "escrita": 21.64,
+  "mao": 22.28,
+  "nomes": 23.06,
+  "quem": 23.66,
+  "aceitaria": 24.62,
+  "gente": 26.03,
+  "util": 26.39,
+  "mecanico": 27.37,
+  "medica": 28.28,
+  "eletricistas": 29.24,
+  "proprio": 30.29,
+  "valter2": 30.74,
+  "nome": 31.81,
+  "zelia": 32.68,
+  "bento": 34.88,
+  "nina": 36.16,
+  "caminhao": 37.14,
+  "tres": 39.01,
+  "noites": 39.33,
+  "valter3": 40.33,
+  "parado": 41.15,
+  "porta2": 41.79,
+  "olhando": 42.98,
+  "kaua2": 43.71,
+  "pergunta": 44.5,
+  "mostraria": 44.82,
+  "resto": 46.19,
+  "end": 47.27
+ },
+ "shots": [
+  {
+   "id": "pisca",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    0.15
+   ]
+  },
+  {
+   "id": "carga",
+   "t0": 3.3699999999999997,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "escritorio",
+   "t0": 7.0200000000000005,
+   "dis": 0.55,
+   "labels": [
+    7.75
+   ]
+  },
+  {
+   "id": "gaveta",
+   "t0": 11.26,
+   "dis": 0.45,
+   "labels": [
+    12.5
+   ]
+  },
+  {
+   "id": "frequencia",
+   "t0": 14.629999999999999,
+   "dis": 0.45,
+   "labels": [
+    15.78
+   ]
+  },
+  {
+   "id": "lado",
+   "t0": 19.35,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "util",
+   "t0": 23.46,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "nomes",
+   "t0": 27.23,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "fora",
+   "t0": 31.73,
+   "dis": 0.55,
+   "labels": [
+    32.68
+   ]
+  },
+  {
+   "id": "caminhao",
+   "t0": 37.02,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "porta",
+   "t0": 40.23,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 44.32,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}

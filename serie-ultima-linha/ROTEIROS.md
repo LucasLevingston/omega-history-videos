@@ -74,7 +74,7 @@ O Bento não pegou o 1040 naquela noite, porque a Marta chamou todo mundo no por
 Você entraria numa câmara fria cheia de repetidores?
 
 ### EP. 14 — A câmara fria
-Às três da manhã, o Bento, a Nina, o Kauã e o Pastel entraram no frigorífico pela porta de carga, com as lanternas cobertas por papel vermelho pra não fazer barulho de vidro. Dentro da câmara fria havia quarenta repetidores parados em pé, cobertos de gelo, ainda com os aventais de trabalho, um do lado do outro como se esperassem o turno começar. Eles encheram seis caixas de carne congelada e duas de leite em pó, passando entre os corpos parados sem respirar fundo. Na última viagem, a Nina iluminou um rosto coberto de gelo e viu o repetidor piscar.
+Às três da manhã, o Bento, a Nina, o Kauã e o Pastel entraram no frigorífico pela porta de carga, com as lanternas cobertas por papel vermelho pra ninguém ver a luz de fora. Dentro da câmara fria havia quarenta repetidores parados em pé, cobertos de gelo, ainda com os aventais de trabalho, um do lado do outro como se esperassem o turno começar. Eles encheram seis caixas de carne congelada e duas de leite em pó, passando entre os corpos parados sem respirar fundo. Na última viagem, a Nina iluminou um rosto coberto de gelo e viu o repetidor piscar.
 
 Você voltaria pra buscar a última caixa?
 
