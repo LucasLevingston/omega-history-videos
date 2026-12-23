@@ -430,6 +430,25 @@ def fx_pe_sombra(r, d=.4):
     u = tt(d) / d; x = _varre(r, d, 1500, 260) * (np.minimum(u / .05, 1) * (1 - u) ** 1.1).astype(F)
     return cola([(x, 0, .9), (_pisada(r, .95), 0, 1), (_pisada(r, .85), .62 * d, .45)], d + .1)
 
+def fx_diesel(r, d=.55):
+    """diesel sobe e escoa: líquido grosso em duas levas, bolhas graves e um glub no meio."""
+    y = tt(d); u = y / d; f = r.uniform(.94, 1.06)
+    x = (bp(ruido(r, d), 180 * f, 900 * f) + lp(ruido(r, d), 220) * .7) * (np.abs(np.sin(TAU * u)) ** .6).astype(F) * (.7 + .3 * lento(r, d, .03))
+    ps = [(sen(r.uniform(170, 420) * (1 + 7 * tt(.07)), .07) * np.exp(-tt(.07) * 50).astype(F), d * r.uniform(.05, .9), r.uniform(.25, .55)) for _ in range(11)]
+    return cola([(x * env(len(x), .004, .07), 0, 1), (estalo(r, .07, 160, 900, 60), 0, .6), (sino([96 * f, 190 * f], [18, 30], [.6, .25], .2), .46 * d, .8)] + ps, d + .1)
+def fx_mascara_solda(r, d=.55):
+    """visor desce (ar grave), trava com estalo plástico em 0,38·d e sobe com um sopro."""
+    a = .38 * d; b = .42 * d; wa = tt(a) / a; wb = tt(b) / b
+    bate = estalo(r, .09, 500, 4200, 70) + sino([210, 520, 1350], [34, 55, 80], [.6, .35, .2], .09)
+    return cola([(_varre(r, a, 2200, 380) * (np.minimum(wa / .06, 1) * wa ** .5).astype(F), 0, .8), (bate, a, 1.2), (_varre(r, b, 400, 2600) * (np.sin(np.pi * wb) ** 1.3).astype(F), .58 * d, .65)], d + .08)
+def fx_estrada(r, d=.55):
+    """trilho tine, o chão ronca e o asfalto abre."""
+    y = tt(d); u = y / d; f = r.uniform(.95, 1.05)
+    x = lp(ruido(r, d), 320) * (np.sin(np.pi * np.clip(.15 + .85 * u, 0, 1)) ** .8).astype(F)
+    ps = [(estalo(r, .05, 700, 5000, 130) + sino([880 * f, 2030 * f], [40, 60], [.3, .18], .05), d * k, g) for k, g in ((0, 1), (.13, .6), (.25, .45))]
+    ab = tt(.45 * d) / (.45 * d)
+    return cola([(x * env(len(x), .004, .08), 0, .9), (_varre(r, .45 * d, 500, 3200) * (np.sin(np.pi * ab) ** 1.3).astype(F), .54 * d, .7)] + ps, d + .08)
+
 # nome: (função, nível em dB em relação à voz com ganho 1)
 EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
     catraca=-9, tosse=-10, passo_onibus=-13, clique_lanterna=-11, porta_pneumatica=-10, botao=-10, bipe=-13,
@@ -440,7 +459,7 @@ EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
 EFEITOS['tosse_abafada'] = EFEITOS['tosse']
 MOTION = dict(varrida=-14, folhas=-12, chicote=-13, zoom=-14, dobra=-14, giz=-16, apagador=-16, giz_curto=-16, lampada=-14, pano_umido=-14, sopro=-16,
               mola=-15, cintilar=-16, sub_impacto=-10, tique=-15, faisca=-15, contagem=-16, letras=-15, letras_contagem=-15,
-              brasas=-14, geada=-14, palma=-14, racha=-12, escovada=-13, espuma=-14, fresta_luz=-14, pe_sombra=-14)
+              brasas=-14, geada=-14, palma=-14, racha=-12, escovada=-13, espuma=-14, diesel=-14, mascara_solda=-13, estrada=-14, fresta_luz=-14, pe_sombra=-14)
 EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in MOTION.items()})
 
 # ================= EPS. 06–09: fuga, lava-jato, rádio, garagem, Pastel =================
@@ -682,6 +701,15 @@ def fx_fita(r, d=.5):
     def rasgo(q, f0, f1): x = _varre(r, q, f0, f1) * (lento(r, q, .006, .15, 1) ** 2); return x * env(len(x), .004, .03)
     return cola([(rasgo(.5 * d, 900, 4200), 0, 1), (estalo(r, .09, 500, 6000, 70), .48 * d, 1.1), (rasgo(.45 * d, 4200, 1200), .54 * d, .8)], d + .1)
 EFEITOS['fita'] = (fx_fita, -13)
+
+def fx_riscos(r, d=.5):
+    """três riscos (ep. 11): três arranhões secos em 0, 0,15·d e 0,3·d e as tiras correndo a partir de 0,46·d."""
+    def arranho(f):
+        q = .2 * d + .03; x = _varre(r, q, 1800 * f, 6500 * f) * (lento(r, q, .004, .2, 1) ** 2)
+        return cola([(x * env(len(x), .002, .03), 0, 1), (estalo(r, .04, 1500, 8000, 160), 0, .6)], q + .02)
+    q = .54 * d; u = tt(q) / q; ar = _varre(r, q, 500, 2800) * (np.sin(np.pi * u ** .8) ** 1.4).astype(F)
+    return cola([(arranho(1 + .08 * k), .15 * d * k, .8 + .1 * k) for k in range(3)] + [(ar, .46 * d, .7)], d + .08)
+EFEITOS['riscos'] = (fx_riscos, -13)
 
 def gerar(nome, seed=0, **op):
     """efeito calibrado: nível K = REF + dB da tabela; pico no máximo 18 dB acima disso."""

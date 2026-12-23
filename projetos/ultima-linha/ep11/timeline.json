@@ -1,0 +1,158 @@
+{
+ "A": {
+  "kaua": 0.28,
+  "jurou": 0.68,
+  "arranhado": 1.68,
+  "na": 2.16,
+  "escova": 2.4,
+  "lava": 3.02,
+  "quarenta": 4.26,
+  "ninguem": 5.48,
+  "onibus": 6.64,
+  "tirou": 7.1,
+  "olhos": 7.66,
+  "marta": 9.46,
+  "mediu": 9.84,
+  "temperatura": 10.44,
+  "cada": 11.34,
+  "cinco": 11.5,
+  "contou": 12.74,
+  "batimentos": 13.18,
+  "explicou": 14.2,
+  "baixinho": 14.62,
+  "mordida": 15.3,
+  "dente": 16.88,
+  "aquilo": 17.74,
+  "corte": 18.52,
+  "reto": 19,
+  "plastico": 19.68,
+  "quando": 20.94,
+  "relogio": 21.56,
+  "hora": 22.76,
+  "passou": 21.98,
+  "continuava": 23.92,
+  "fome": 25.22,
+  "reclamando": 25.7,
+  "bateria": 26.58,
+  "celular": 27.18,
+  "grupo": 28.24,
+  "soltou": 28.84,
+  "tempo": 30.12,
+  "valter": 31.72,
+  "abriu": 32.18,
+  "portas": 33,
+  "entregou": 33.96,
+  "cracha": 34.52,
+  "funcao": 36.5,
+  "escrita": 36.98,
+  "caneta": 37.74,
+  "cracha2": 38.62,
+  "bento": 39.14,
+  "escrito": 39.86,
+  "lavar": 40.3,
+  "onibus2": 40.94,
+  "pergunta": 42.44,
+  "aceitaria": 42.88,
+  "regras": 43.76,
+  "seguro": 45.3,
+  "end": 45.76
+ },
+ "shots": [
+  {
+   "id": "jurou",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "escova",
+   "t0": 2.08,
+   "dis": 0.45,
+   "labels": [
+    2.23
+   ]
+  },
+  {
+   "id": "vigia",
+   "t0": 4.06,
+   "dis": 0.5,
+   "labels": [
+    4.26
+   ]
+  },
+  {
+   "id": "olhos",
+   "t0": 6.8,
+   "dis": 0.25,
+   "labels": []
+  },
+  {
+   "id": "consulta",
+   "t0": 9.31,
+   "dis": 0.5,
+   "labels": [
+    11.34
+   ]
+  },
+  {
+   "id": "explica",
+   "t0": 14.049999999999999,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "reto",
+   "t0": 17.619999999999997,
+   "dis": 0.45,
+   "labels": [
+    18.95
+   ]
+  },
+  {
+   "id": "relogio",
+   "t0": 20.84,
+   "dis": 0.5,
+   "labels": [
+    22.76
+   ]
+  },
+  {
+   "id": "fome",
+   "t0": 23.470000000000002,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "alivio",
+   "t0": 27.889999999999997,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "portas",
+   "t0": 31.599999999999998,
+   "dis": 0.55,
+   "labels": [
+    31.72
+   ]
+  },
+  {
+   "id": "crachas",
+   "t0": 34.13,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "bento",
+   "t0": 38.519999999999996,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 42.29,
+   "dis": 0.55,
+   "labels": []
+  }
+ ]
+}

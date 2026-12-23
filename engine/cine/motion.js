@@ -214,8 +214,28 @@
     if (k >= c) { const q = (k - c) / (1 - c); return b() + `<rect width="${W}" height="${H}" fill="#ffefc4" opacity="${Math.pow(1 - q, 1.7).toFixed(3)}"/>`; }
     return a() + `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(R)}"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#fff0c4" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient><g fill="#ffefc4">${[[1, 0.16], [0.7, 0.2], [0.4, 0.3]].map(([m, op]) => `<path d="${tri(m)}" opacity="${(op + 0.4 * e).toFixed(3)}"/>`).join('')}</g><rect width="${W}" height="${H}" fill="url(#${id})"/><rect width="${W}" height="${H}" fill="#ffefc4" opacity="${Math.pow(u, 5).toFixed(3)}"/>`; };
   C.coracao = (dt, c, p) => { const n = c.n || 3; let s = ''; for (let i = 0; i < n; i++) { const u = dt - i * 0.22, L = c.d - (n - 1) * 0.22; if (u <= 0 || u >= L) continue; const q = u / L, e = Math.max(0, spring(u, { rig: 300, amort: 17 })), k = [1, 0.66, 0.8][i % 3] * e; s += `<g transform="translate(${f1([0, 46, -40][i % 3] + 12 * Math.sin(u * 4 + i))},${f1(-150 * easeOut(q) - 14 * i)}) rotate(${[-8, 12, -14][i % 3]}) scale(${k.toFixed(3)})" opacity="${clamp((1 - q) / 0.35).toFixed(2)}"><path d="M0,34 C-52,-2 -40,-42 -16,-40 Q-4,-39 0,-24 Q4,-39 16,-40 C40,-42 52,-2 0,34 Z" fill="${c.cor || '#ff7a59'}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="-17" cy="-24" rx="7" ry="5" fill="#ffd9c8"/></g>`; } return G(p, 1, s); };
+  // ---------- garagem (ep. 12): diesel que sobe e escoa, máscara de solda, trilho que vira estrada ----------
+  Object.assign(T, {
+    diesel(a, b, k) { const c = k < 0.5, y = c ? lerp(2040, -200, ease(k / 0.46)) : lerp(-200, 2150, ease((k - 0.54) / 0.46)), am = 70 * Math.sin(Math.PI * clamp(c ? k / 0.46 : (k - 0.54) / 0.46)), r = rng(37), gid = novo('d');
+      const onda = dy => { let d = ''; for (let i = 0; i <= 24; i++) { const x = -40 + i * 48; d += (i ? ' L' : 'M') + f1(x) + ',' + f1(y + dy + am * Math.sin(x / 150 + k * 17) + 0.4 * am * Math.sin(x / 61 - k * 29)); } return d; };
+      let bo = ''; for (let i = 0; i < 26; i++) { const x = r() * W, u = r(), R = 7 + r() * 24, by = y + 90 + ((u * 1900 - k * 1500) % 1900 + 1900) % 1900; bo += `<circle cx="${f1(x)}" cy="${f1(by)}" r="${f1(R)}" fill="#ffe08a" fill-opacity=".45" stroke="#fff2c0" stroke-width="4"/>`; }
+      return (c ? a() : b()) + `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(y)}" x2="0" y2="${f1(y + 1900)}"><stop offset="0" stop-color="#ffc533"/><stop offset=".35" stop-color="#e09a18"/><stop offset="1" stop-color="#8a5208"/></linearGradient><path d="${onda(-46)} V2300 H-40 Z" fill="#f4b52a" opacity=".55"/><path d="${onda(0)} V2300 H-40 Z" fill="url(#${gid})"/>${bo}<path d="${onda(0)}" fill="none" stroke="#fff0b0" stroke-width="16" stroke-linecap="round"/>`; },
+    mascara_solda(a, b, k) { const dy = k < 0.4 ? lerp(-2400, 0, ease(k / 0.38)) : k < 0.58 ? 0 : lerp(0, -2400, ease((k - 0.58) / 0.4)), f = k < 0.56 ? 0 : clamp((k - 0.56) / 0.04) * Math.pow(1 - clamp((k - 0.6) / 0.34), 2), g = novo('s'), v = clamp((k - 0.44) / 0.14);
+      const casca = `<g transform="translate(0,${f1(dy)})"><path d="M-80,-400 H1160 V1990 Q540,2260 -80,1990 Z" fill="#2c303b" stroke="${INK}" stroke-width="26"/><path d="M60,-400 V1900 M1020,-400 V1900" stroke="#3d4352" stroke-width="44" fill="none"/><path d="M-60,1940 Q540,2190 1140,1940" fill="none" stroke="${AMB}" stroke-width="22"/><rect x="150" y="610" width="780" height="420" rx="54" fill="#4a5162" stroke="${INK}" stroke-width="18"/><rect x="196" y="656" width="688" height="328" rx="30" fill="#07130f" stroke="${INK}" stroke-width="10"/><circle cx="540" cy="820" r="${f1(20 + 130 * v)}" fill="#8fe8ff" opacity="${(0.5 * v).toFixed(3)}"/><circle cx="540" cy="820" r="${f1(6 + 36 * v)}" fill="#fff" opacity="${v.toFixed(3)}"/><path d="M250,930 L430,690 H520 L340,930 Z" fill="#bfe8ff" opacity=".16"/><circle cx="96" cy="820" r="62" fill="#6b7386" stroke="${INK}" stroke-width="12"/><circle cx="984" cy="820" r="62" fill="#6b7386" stroke="${INK}" stroke-width="12"/></g>`;
+      return (k < 0.5 ? a() : b()) + preto(0.6 * Math.sin(Math.PI * clamp(k / 0.8))) + casca + (f > 0.01 ? `<radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="540" cy="820" r="1500"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bff0ff" stop-opacity=".85"/><stop offset="1" stop-color="#4fb8ff" stop-opacity="0"/></radialGradient><rect width="${W}" height="${H}" fill="url(#${g})" opacity="${f.toFixed(3)}" style="mix-blend-mode:screen"/>` : ''); },
+    estrada(a, b, k) { const sobe = easeOut(k / 0.3), m = ease((k - 0.22) / 0.28), ab = ease((k - 0.54) / 0.46), y0 = lerp(2080, -120, sobe), w = lerp(230, 760, m), rola = k * 1500;
+      let dor = ''; for (let i = -2; i < 15; i++) { const y = i * 170 + (rola % 170); if (y < y0) continue; const lw = lerp(2 * w + 130, 34, m), h = lerp(58, 104, m); dor += `<rect x="${f1(540 - lw / 2)}" y="${f1(y)}" width="${f1(lw)}" height="${f1(h)}" rx="10" fill="${m < 0.5 ? '#7a4e3c' : AMB}" stroke="${INK}" stroke-width="7"/>`; }
+      const trilhos = [-1, 1].map(s => `<path d="M${f1(540 + s * w)},${f1(y0)} V2100" stroke="${INK}" stroke-width="54"/><path d="M${f1(540 + s * w)},${f1(y0)} V2100" stroke="${m < 0.6 ? '#b8bfca' : '#f2efe4'}" stroke-width="30"/>`).join('');
+      const pista = `<rect x="${f1(540 - w)}" y="${f1(y0)}" width="${f1(2 * w)}" height="${f1(2100 - y0)}" fill="#3a3d4a" opacity="${clamp(m * 1.6).toFixed(3)}"/>` + trilhos + dor;
+      if (ab <= 0) return a() + pista;
+      const e = novo('e'), d = novo('e');
+      return b() + [[-1, e, 0], [1, d, 540]].map(([s, id, x]) => `<g transform="translate(${f1(s * 660 * ab)},0)">${recorte(id, rect(x, -200, 540, 2400, 1))}<g clip-path="url(#${id})">${pista}</g><path d="M540,-200 V2200" stroke="${AMB}" stroke-width="14"/></g>`).join(''); },
+  });
+  Object.assign(DT, { diesel: 0.55, mascara_solda: 0.55, estrada: 0.55 });
+  Object.assign(SOM, { diesel: ['diesel', 1], mascara_solda: ['mascara_solda', 1], estrada: ['estrada', 1] });
   DUR.coracao = 1.5; Object.assign(DT, { escova: 0.55, bolhas: 0.6, fresta: 0.55 }); ENTRADA.add('coracao');
   Object.assign(SOM, { escova: ['escovada', 1], bolhas: ['espuma', 1], fresta: ['fresta_luz', 1], coracao: ['cintilar', 0.8] });
+  const espumaBase = T.bolhas; T.bolhas = (a, b, k, o, i) => o.modo === 'diesel' ? T.diesel(a, b, k, o, i) : espumaBase(a, b, k, o, i);   // família "líquido da garagem": espuma ou diesel
 
   // ---------- movimento da câmera inteira (soco, tremor, impacto, abertura): nunca mostra a borda ----------
   function lente(t) { let s = 0, x = 0, y = 0; for (const c of D.cues) { const dt = t - c.t; if (dt < 0 || dt > 1.2) continue;
@@ -262,6 +282,22 @@
       s += `<g transform="translate(${f1(540 + dx)},${y}) rotate(-8) translate(-540,0)"><clipPath id="${id}"><rect x="-240" y="-205" width="1560" height="410"/></clipPath><rect x="-240" y="-205" width="1560" height="410" fill="#f2c230"/><g clip-path="url(#${id})"><path d="${z}" fill="#17181e" opacity=".22"/><path d="${z}" fill="#17181e" transform="translate(0,-330)"/><path d="${z}" fill="#17181e" transform="translate(0,330)"/></g><rect x="-240" y="-205" width="1560" height="410" fill="none" stroke="${INK}" stroke-width="10"/></g>`; }
     return (c ? a() : b()) + s; };
   DT.fita = 0.5; SOM.fita = ['fita', 1];
+  // ---------- três riscos (ep. 11): três retas paralelas rasgam o quadro e as tiras correm, cada uma para um lado, abrindo o plano novo ----------
+  T.riscos = (a, b, k) => { const c = 0.46, an = -24 * Math.PI / 180, ux = Math.cos(an), uy = Math.sin(an), P = (x, y) => [540 + x * ux - y * uy, 900 + x * uy + y * ux], Y = [-230, 0, 230], L = 1500;
+    const traco = i => { const q = easeOut((k - i * 0.075) / 0.19); if (q <= 0) return ''; const p0 = P(-L * 0.6, Y[i] + (i - 1) * 6), p1 = P(-L * 0.6 + 1.2 * L * q, Y[i] + (i - 1) * 6), d = `M${f1(p0[0])},${f1(p0[1])} L${f1(p1[0])},${f1(p1[1])}`;
+      return [['#e8706a', 46, 0.4], ['#c0242c', 24, 1], ['#ffd0c4', 7, 1]].map(([cor, w, op]) => `<path d="${d}" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`).join(''); };
+    if (k < c) return a() + Y.map((_, i) => traco(i)).join('');
+    const u = (k - c) / (1 - c), e = u * u * (2.2 - 1.2 * u), A0 = novo('k'), cortes = [-1900, ...Y, 1900]; let s = b() + `<defs><g id="${A0}">${a()}</g></defs>`;
+    for (let i = 0; i < 4; i++) { const id = novo('k'), m = i % 2 ? 1 : -1, d = poli([P(-1900, cortes[i]), P(1900, cortes[i]), P(1900, cortes[i + 1]), P(-1900, cortes[i + 1])]), dx = m * 1900 * e;
+      s += `<g transform="translate(${f1(dx * ux)},${f1(dx * uy)})">${recorte(id, d)}<g clip-path="url(#${id})"><use href="#${A0}"/>${Y.map((_, j) => traco(j)).join('')}</g><path d="${d}" fill="none" stroke="#ffd0c4" stroke-width="6" opacity="${(1 - u).toFixed(2)}"/></g>`; }
+    return s; };
+  DT.riscos = 0.5; SOM.riscos = ['riscos', 1];
+  // lacre arrancado da porta: pedaços de fita zebrada saltam e caem girando
+  C.lacre = (dt, c, p) => { const r = rng(c.seed || 111), n = c.n || 7; let s = `<circle r="${f1(70 * Math.exp(-dt * 8))}" fill="#fff4e0" opacity="${(0.6 * Math.exp(-dt * 8)).toFixed(2)}"/>`;
+    for (let i = 0; i < n; i++) { const an = -Math.PI / 2 + (r() - 0.5) * 2.8, v = 200 + r() * 300, x = Math.cos(an) * v * dt, y = Math.sin(an) * v * dt + 560 * dt * dt, g = r() * 360 + (r() - 0.5) * 900 * dt, w = 50 + r() * 50;
+      s += `<g transform="translate(${f1(x)},${f1(y)}) rotate(${f1(g)})"><rect x="${f1(-w / 2)}" y="-11" width="${f1(w)}" height="22" fill="#f2c230" stroke="${INK}" stroke-width="5"/><path d="M${f1(-w / 4)},-11 h16 l-12,22 h-16 Z M${f1(w / 5)},-11 h16 l-12,22 h-16 Z" fill="#17181e"/></g>`; }
+    return G(p, clamp((c.d - dt) / 0.25), s); };
+  DUR.lacre = 0.9; SOM.lacre = ['fita', 0.6]; ENTRADA.add('lacre');
   window.motionTimeline = motionTimeline;
   window.MOT = { get on() { return on; }, init, cena, legenda, spring, stagger, entra, sai, tela, escopo, T, C, larg };
 })();
