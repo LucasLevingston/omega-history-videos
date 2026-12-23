@@ -1,4 +1,5 @@
 // ÚLTIMA LINHA — EP. 13 "Oito graus". Noite: Bento ia pro 1040, Marta chama no portão → caderno e repetidores do lado de fora → termômetro de geladeira
+CAST.z1 = { ...CAST.z1, hairStyle: 'bald' }; // não confundir com o Kauã
 // → 15° / 10° / 8° → Kauã lembra o frigorífico (2 km, −18°) → o plano → Válter: o Bento vai junto → pergunta.
 // Cenários prontos: SETS.patio, SETS.onibus. Próprios: rua13 (calçada do lado de fora do muro), caderno, termo, frigo, camara.
 EP.n = '13';
@@ -78,7 +79,7 @@ SETS.termo = { ref: { x: 540, y: 960 }, grade: '#14204a', draw: (t, c, o) => {
   s += [...Array(17)].map((_, i) => obj(rect(-460 + i * 124, -700, 92, 3200, 8), '#7f8ca4', '#5a6680', 8)).join('');
   s += obj(rect(-900, 250, 2900, 110), '#66728c', '#4d5872', 12) + obj(rect(-900, 1420, 2900, 110), '#66728c', '#4d5872', 12) + L13('M120,300 q30,200 -10,420 M960,420 q20,160 0,300', '#8a5a3c', 16, 'opacity=".55"');
   s += [200, 330, 700, 850].map(x => `<circle cx="${x}" cy="305" r="17" fill="#8a94a8" stroke="${INK}" stroke-width="6"/>`).join('');
-  s += T13(540, 210, 'SILÊNCIO', 92, '#e8604a', 'opacity=".7" letter-spacing="8"');
+  if (!o.capa) s += T13(470, 350, 'SILÊNCIO', 84, '#e8604a', 'opacity=".7" letter-spacing="8"');
   s += `<ellipse cx="560" cy="870" rx="210" ry="420" fill="#000" opacity=".3"/>` + termometro(540, 830, 1.65, o.temp ?? 15, t);
   // fita e arame
   const f = (x, y, r) => G13(x, y, 1, `<rect x="-120" y="-32" width="240" height="64" fill="#c9b47a" stroke="${INK}" stroke-width="5" opacity=".96"/>` + L13('M-104,-8 h180 M-90,12 h150', '#a8935c', 4), r);
@@ -197,5 +198,5 @@ function buildShots() {
       o: t => ({ moving: false, lights: 0.4, flicker: false, noPoles: true, catraca: false, led: 'ÚLTIMA LINHA', bento: { light: LF, face: { look: [0, 0], turn: lerp(0.3, 0, vai(T13_, A.pergunta + 0.3, t)), brow: 'worry', wide: 0.2 * vai(A.cheia, A.reps, t), mouth: speaking(t), blink: blinkAt(t) } },
         pax: { zelia: { hide: true }, kaua: { hide: true }, nina: { hide: true }, marta: { hide: true } } }) },
   ];
-  EP.thumb = { shot: 'termo', t: A.geladeira, cam: { x: 540, y: 720, z: 1.05, r: 0 }, l1: 'O TERMÔMETRO', l2: 'DA MARTA' };
+  EP.thumb = { shot: 'termo', t: A.geladeira, cam: { x: 540, y: 720, z: 1.05, r: 0 }, l1: 'O TERMÔMETRO', l2: 'DA MARTA', o: t => ({ ...(SHOTS.find(s => s.id === 'termo').o?.(t) || {}), capa: true }) };
 }

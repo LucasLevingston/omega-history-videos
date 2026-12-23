@@ -27,7 +27,7 @@ function motion() { return {
     { t: A.temperatura, tipo: 'chave', tom: -2 },
     { t: A.velocidade, tipo: 'chave', tom: 2, som: '@caneta' },
     { t: A.geladeira + 0.35, tipo: 'anel', w: [540, 660], rx: 140, ry: 95, d: 1.0 },
-    { t: A.pe, tipo: 'poeira', w: [482, 1500], r: 210, n: 12, som: '@pe_sombra' },
+    { t: A.pe, tipo: 'poeira', w: [482, 1500], r: 110, n: 8, som: '@pe_sombra' },
     { t: A.estatuas, tipo: 'chave', som: '@gelo' },
     { t: A.comida, tipo: 'chave' },
     { t: A.junto, tipo: 'chave', tom: -3 },

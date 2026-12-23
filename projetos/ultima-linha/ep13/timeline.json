@@ -1,54 +1,54 @@
 {
  "A": {
-  "pegou": 0.92,
-  "mil": 1.48,
-  "naquela": 2.44,
-  "porque": 3.48,
-  "marta": 4.08,
-  "chamou": 4.44,
-  "portao": 5.77,
-  "ela": 6.65,
-  "horas": 7.75,
-  "anotando": 8.11,
-  "temperatura": 8.8,
-  "velocidade": 9.8,
-  "repetidores": 10.67,
-  "andavam": 11.58,
-  "muro": 13.36,
-  "com": 13.91,
-  "termometro": 14.41,
-  "geladeira": 15.23,
-  "preso": 15.78,
-  "quinze": 17.53,
-  "lentos": 19.08,
-  "dez": 19.99,
-  "pe": 21.54,
-  "oito": 23.01,
-  "vez": 24.38,
-  "empe": 25.11,
-  "estatuas": 25.88,
-  "kaua": 27.04,
-  "lembrou": 27.36,
-  "quilometros": 28.6,
-  "havia": 29.55,
-  "frigorifico": 30.15,
-  "camaras": 31.06,
-  "menos": 32.06,
-  "cheias": 33.47,
-  "comida": 34.11,
-  "plano": 35.18,
-  "saiu": 35.55,
-  "hora": 36.46,
-  "valter": 37.38,
-  "aprovou": 38.02,
-  "condicao": 39.02,
-  "bento2": 40.18,
-  "junto": 40.78,
-  "pergunta": 41.62,
-  "camara": 42.76,
-  "cheia": 43.49,
-  "reps": 44.08,
-  "end": 44.74
+  "pegou": 0.96,
+  "mil": 1.6,
+  "naquela": 2.62,
+  "porque": 3.78,
+  "marta": 4.3,
+  "chamou": 4.72,
+  "portao": 6.04,
+  "ela": 7.04,
+  "horas": 7.92,
+  "anotando": 8.46,
+  "temperatura": 9.26,
+  "velocidade": 10.54,
+  "repetidores": 11.38,
+  "andavam": 12.84,
+  "muro": 14.4,
+  "com": 14.9,
+  "termometro": 15.38,
+  "geladeira": 16.08,
+  "preso": 16.6,
+  "quinze": 18.76,
+  "lentos": 20.46,
+  "dez": 21.56,
+  "pe": 23.22,
+  "oito": 24.52,
+  "vez": 25.9,
+  "empe": 26.82,
+  "estatuas": 27.58,
+  "kaua": 29.26,
+  "lembrou": 29.74,
+  "quilometros": 30.66,
+  "havia": 31.7,
+  "frigorifico": 32.42,
+  "camaras": 33.38,
+  "menos": 34.46,
+  "cheias": 35.98,
+  "comida": 36.44,
+  "plano": 37.92,
+  "saiu": 38.18,
+  "hora": 38.94,
+  "valter": 39.84,
+  "aprovou": 40.46,
+  "condicao": 41.28,
+  "bento2": 42.36,
+  "junto": 42.94,
+  "pergunta": 44.18,
+  "camara": 45.18,
+  "cheia": 45.98,
+  "reps": 46.5,
+  "end": 47.12
  },
  "shots": [
   {
@@ -56,94 +56,94 @@
    "t0": 0,
    "dis": 0,
    "labels": [
-    2.44
+    2.62
    ]
   },
   {
    "id": "chama",
-   "t0": 3.36,
+   "t0": 3.6599999999999997,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "caderno",
-   "t0": 6.5,
+   "t0": 6.89,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "fora",
-   "t0": 10.47,
+   "t0": 11.180000000000001,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "termo",
-   "t0": 13.76,
+   "t0": 14.75,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "quinze",
-   "t0": 17.18,
+   "t0": 18.41,
    "dis": 0.5,
    "labels": [
-    17.53
+    18.76
    ]
   },
   {
    "id": "dez",
-   "t0": 19.639999999999997,
+   "t0": 21.209999999999997,
    "dis": 0.45,
    "labels": [
-    19.99
+    21.56
    ]
   },
   {
    "id": "oito",
-   "t0": 22.560000000000002,
+   "t0": 24.07,
    "dis": 0.45,
    "labels": [
-    23.01
+    24.52
    ]
   },
   {
    "id": "kaua",
-   "t0": 26.74,
+   "t0": 28.96,
    "dis": 0.6,
    "labels": [
-    28.6
+    30.66
    ]
   },
   {
    "id": "frigo",
-   "t0": 29.35,
+   "t0": 31.5,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "camara",
-   "t0": 31.76,
+   "t0": 34.160000000000004,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "plano",
-   "t0": 34.93,
+   "t0": 37.67,
    "dis": 0.5,
    "labels": [
-    36.46
+    38.94
    ]
   },
   {
    "id": "valter",
-   "t0": 37.18,
+   "t0": 39.64,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 41.44,
+   "t0": 44,
    "dis": 0.5,
    "labels": []
   }
