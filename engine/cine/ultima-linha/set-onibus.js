@@ -14,7 +14,7 @@
 // SETS.painel — o: fuel 0..1 (luz da reserva) · blink:false · tank 0..1 (ponteiro, 0,07) · door 0..1 · which 'tras'|'diant' · hand 0..1 (entra e aperta a partir de 0,75) · clock · temp · speed · radio 0..1 · moving · wheel (graus)
 //   Câmeras: aberto {540,960,1}; combustível {810,850,2.2}; botão {800,1130,1.8}; foto {190,830,2.3}; terço {400,330,1.8}.
 // SETS.braco — o: light 0..1 · mancha 0..1 (tom esverdeado) · tremor. Câmeras: aberto {540,860,1}; marca {575,810,2}.
-// SETS.bolsa — o: grip 0..1 · phone 0..1. Câmeras: aberto {540,960,1.1}; cabo {560,980,1.6}; celular {690,860,2}.
+// SETS.bolsa — o: grip 0..1 · phone 0..1 · faca (graus; 38 padrão, ~-4 deixa a tela do celular livre). Câmeras: aberto {540,960,1.1}; cabo {560,980,1.6}; celular {690,860,2}.
 // SETS.curva — o: k 0..1 (0 no degrau, 0,12 no chão, 1 sumindo na neblina) · door 0..1 · lights · who · lanterna:false · moving. Câmeras: aberto {470,980,1}; Osvaldo {640,1000,1.4}.
 // SETS.retro — o: k 0..1 (distância) · frente:true (de frente) · who · lights · moving. Câmeras: aberto {540,880,1}; espelho {470,800,1.4}; fim {430,740,2.2}.
 (() => {
@@ -58,7 +58,7 @@ const HEADP = 'M-92,-118 C-96,-190 -52,-236 2,-236 C58,-236 98,-192 94,-118 C92,
 // Osvaldo (ou qualquer careca) de costas: mesmo boneco, com nuca, faixa de cabelo e SEGURANÇA nas costas
 function costas(who, a) {
   const id = quem(who), C = CAST[id], ck = 'oni_costas_' + id;
-  if (C.outfit) return drawChar({ ...a, who: id, back: true, face: {} }); // personagem.js novo já sabe desenhar de costas
+  if (C.outfit) return drawChar({ ...a, who: id, back: true, detail: true, face: {} }); // personagem.js novo já sabe desenhar de costas
   if (!CAST[ck]) CAST[ck] = { skin: C.skin, hair: C.hair, top: C.top, topIn: C.top[0], pants: C.pants, shoe: C.shoe, eye: C.skin[0], hairStyle: 'bald', zombie: false };
   const P = a.pose, T = P.torso, Hh = T + P.head;
   return drawChar({ ...a, who: ck, face: { blink: 1 } }) + `<g transform="translate(${a.x},${a.y}) scale(${a.scale})"><g transform="rotate(${T})">
@@ -316,7 +316,7 @@ function onibus(t, c, o = {}) {
     if (o.cold !== false) s += bafo(t, 896, 1378, 1, 0.5);
     // painel visto por trás e volante
     s += ink('M-600,2500 V1900 Q200,1850 420,1880 L520,1800 Q780,1760 1060,1800 L1240,1860 V2500 Z', '#15181f', 7) + line('M424,1884 L522,1806 Q780,1768 1058,1806', '#39404e', 7);
-    s += `<g transform="translate(560,1826)"><rect x="-14" y="-4" width="60" height="16" fill="#5dff9a" opacity=".5"/></g>`;
+
     s += `<g transform="translate(800,1720) rotate(${f1(mov && !grupo ? Math.sin(t * 0.9) * 6 : 0)})"><ellipse rx="262" ry="96" fill="none" stroke="${INK}" stroke-width="48"/><ellipse rx="262" ry="96" fill="none" stroke="#22252e" stroke-width="36"/><path d="M-240,-30 Q-120,-98 0,-98 Q120,-98 240,-30" fill="none" stroke="#4a5060" stroke-width="7"/><path d="M-70,0 H70 M0,0 V96 M-250,6 L-60,0 M250,6 L60,0" stroke="#1a1d25" stroke-width="30"/><ellipse rx="66" ry="30" fill="#2a2e39" stroke="${INK}" stroke-width="6"/>${txt(0, 9, '1040', 24, '#8a94a8')}</g>`;
     for (const k of ['L', 'R']) { const m = mao(P, k); if (!b.semMaos && !b.pose) s += `<g transform="translate(820,1720)">${part(dot(m.x, m.y, 29), CAST.bento.skin, L, 0, 9, `<path d="M${f1(m.x - 12)},${f1(m.y + 4)} v18 M${f1(m.x + 1)},${f1(m.y + 6)} v18 M${f1(m.x + 13)},${f1(m.y + 4)} v16" stroke="${CAST.bento.skin[1]}" stroke-width="4"/>`)}</g>`; }
     if (grupo && grupo.map !== false) { // mapa aberto no volante
@@ -483,9 +483,9 @@ function bolsa(t, c, o = {}) {
   { let d = ''; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; d += dot(486 + Math.cos(a) * 84, 930 + Math.sin(a) * 48, 10); } s += ink(d, '#e9e4dc', 4) + ink('M480,982 h14 v14 h16 v12 h-16 v34 h-14 v-34 h-16 v-12 h16 Z', '#d8b04a', 4); }
   s += `<g transform="translate(596,1090) rotate(-20)">${ink('M-30,-16 H30 V16 H-30 Z M-30,-14 L-52,-22 V22 L-30,14 Z M30,-14 L52,-22 V22 L30,14 Z', '#e04a7a', 5)}</g>` + `<g transform="translate(420,1040)"><circle r="21" fill="#7fc8c0" stroke="${INK}" stroke-width="5"/><path d="M-6,-6 h1 M6,-6 h1 M-6,6 h1 M6,6 h1" stroke="${INK}" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(712,1000)"><circle r="18" fill="#e08a3a" stroke="${INK}" stroke-width="5"/><path d="M-5,-5 h1 M5,-5 h1 M-5,5 h1 M5,5 h1" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`;
   // faca: lâmina some no fundo, cabo de madeira para fora
-  s += `<g transform="translate(560,985) rotate(38)">${part('M-22,-40 H22 L18,-250 Q0,-300 -22,-250 Z', ['#cfd8e0', '#8a96a2'], L, 38, 10, '<path d="M10,-50 V-240" stroke="#fff" stroke-width="5" opacity=".7"/>')}</g>`;
+  s += `<g transform="translate(560,985) rotate(${o.faca ?? 38})">${part('M-22,-40 H22 L18,-250 Q0,-300 -22,-250 Z', ['#cfd8e0', '#8a96a2'], L, 38, 10, '<path d="M10,-50 V-240" stroke="#fff" stroke-width="5" opacity=".7"/>')}</g>`;
   s += '</g>';
-  s += `<g transform="translate(560,985) rotate(38)">${part('M-34,-52 H34 V-26 H-34 Z', ['#b8a060', '#7a6838'], L, 38, 5)}${part('M-30,-28 H30 Q42,60 32,130 Q44,190 26,214 H-26 Q-44,190 -32,130 Q-42,60 -30,-28 Z', ['#7a4a2a', '#4c2c18'], L, 38, 9, '<path d="M-14,-20 Q-22,90 -12,200 M8,-20 Q2,90 12,200" stroke="#4c2c18" stroke-width="5" fill="none"/>')}<circle cy="14" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/><circle cy="76" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/><circle cy="150" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/></g>`;
+  s += `<g transform="translate(560,985) rotate(${o.faca ?? 38})">${part('M-34,-52 H34 V-26 H-34 Z', ['#b8a060', '#7a6838'], L, 38, 5)}${part('M-30,-28 H30 Q42,60 32,130 Q44,190 26,214 H-26 Q-44,190 -32,130 Q-42,60 -30,-28 Z', ['#7a4a2a', '#4c2c18'], L, 38, 9, '<path d="M-14,-20 Q-22,90 -12,200 M8,-20 Q2,90 12,200" stroke="#4c2c18" stroke-width="5" fill="none"/>')}<circle cy="14" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/><circle cy="76" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/><circle cy="150" r="8" fill="#e0c878" stroke="${INK}" stroke-width="4"/></g>`;
   // aba da frente com bordado
   s += part('M104,930 C130,1100 320,1166 540,1166 C760,1166 950,1100 976,930 L1012,900 L1070,1640 Q1060,1800 900,1810 H180 Q20,1800 10,1640 L68,900 Z', ['#9a6638', '#643f22'], L, 0, 18, '<path d="M96,1010 C180,1170 340,1210 540,1210 C740,1210 900,1170 984,1010" stroke="#d8a86a" stroke-width="6" fill="none" stroke-dasharray="18 14"/><g fill="#c0303a" stroke="#4c1016" stroke-width="5"><circle cx="540" cy="1440" r="42"/><circle cx="478" cy="1420" r="34"/><circle cx="602" cy="1420" r="34"/><circle cx="508" cy="1500" r="34"/><circle cx="572" cy="1500" r="34"/></g><circle cx="540" cy="1450" r="24" fill="#f2b33a"/><path d="M430,1470 Q330,1420 280,1500 Q360,1540 430,1490 M650,1470 Q750,1420 800,1500 Q720,1540 650,1490" fill="#3f7a4a" stroke="#1e3e26" stroke-width="5"/>');
   // mão enrugada

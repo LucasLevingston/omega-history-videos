@@ -1,0 +1,142 @@
+{
+ "A": {
+  "osvaldo": 2.6,
+  "sumindo": 3.22,
+  "retrovisor": 4.48,
+  "celular": 5.02,
+  "vibrou": 6.12,
+  "tres": 6.92,
+  "cento": 7.46,
+  "ultima": 9.1,
+  "mensagem": 9.34,
+  "mae": 10.18,
+  "tresemeia": 11.36,
+  "rede": 12.4,
+  "caiu": 12.76,
+  "inteira": 14.5,
+  "bento": 14.700000000000001,
+  "abriu": 15.12,
+  "mapa": 15.64,
+  "mostrou": 17.28,
+  "unico": 17.88,
+  "importava": 18.72,
+  "ouro": 20.16,
+  "preto": 20.86,
+  "noventa": 21.1,
+  "km": 22.32,
+  "onde": 22.98,
+  "julia": 24.38,
+  "dormia": 25.18,
+  "avo": 26.62,
+  "nina": 26.94,
+  "lembrou": 28.56,
+  "caixa": 29.36,
+  "seis": 31.16,
+  "podia": 33.08,
+  "atrair": 33.4,
+  "coisas": 34.52,
+  "longe": 35.7,
+  "grupo": 36.44,
+  "primeira": 37.74,
+  "concordou": 38.96,
+  "plano": 40.28,
+  "foi": 40.62,
+  "combustivel": 41.94,
+  "acendeu": 42.66,
+  "painel": 43.98,
+  "pergunta": 44.61,
+  "end": 47.64
+ },
+ "shots": [
+  {
+   "id": "retro",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    0.35
+   ]
+  },
+  {
+   "id": "celular",
+   "t0": 4.8999999999999995,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "kaua",
+   "t0": 9.79,
+   "dis": 0.5,
+   "labels": [
+    11.36
+   ]
+  },
+  {
+   "id": "apagao",
+   "t0": 12.15,
+   "dis": 0.5,
+   "labels": [
+    12.76
+   ]
+  },
+  {
+   "id": "bento",
+   "t0": 14.500000000000002,
+   "dis": 0.6,
+   "labels": [
+    15.02
+   ]
+  },
+  {
+   "id": "foto",
+   "t0": 17.779999999999998,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "mapa",
+   "t0": 19.86,
+   "dis": 0.5,
+   "labels": [
+    21.1
+   ]
+  },
+  {
+   "id": "quarto",
+   "t0": 22.73,
+   "dis": 0.75,
+   "labels": []
+  },
+  {
+   "id": "nina",
+   "t0": 26.69,
+   "dis": 0.6,
+   "labels": [
+    31.16
+   ]
+  },
+  {
+   "id": "plano",
+   "t0": 32.93,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "grupo",
+   "t0": 36.04,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "painel",
+   "t0": 40.37,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 44.31,
+   "dis": 0.45,
+   "labels": []
+  }
+ ]
+}

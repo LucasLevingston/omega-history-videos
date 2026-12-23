@@ -29,7 +29,7 @@ function buildShots() {
   // ---------- números da bomba: 0 → 20,00 (R$ 6,19/L), e trava em 20 ----------
   const litros = t => 20 * Math.pow(clamp((t - A.encheu) / (A.litrosEnd - A.encheu)), 0.97);
   const num = (v, n) => v.toFixed(2).padStart(n + 3, '0').replace('.', ',');
-  const visorIlha = t => { const l = litros(t), m = (dy, tx) => R(-84, dy, 168, 56, '#8fb89a', 3, 4) + T(0, dy + 40, tx, 36, '#12301c'); return G(650, 1356, 0.6, m(-482, num(l, 4)) + m(-416, num(l * 6.19, 4))); };
+  const visorIlha = t => { const l = litros(t), m = (dy, tx) => R(-84, dy, 168, 56, '#8fb89a', 3, 4) + T(0, dy + 40, tx, 36, '#12301c'); return G(650, 1356, 0.6, m(-482, num(l * 6.19, 4)) + m(-416, num(l, 4))); };
   const FX = 455, FY = 1700, FS = 0.62;
   const naIlha = t => visorIlha(t) + molhado(t, FX, FY, FS) + mopa(t, FX, FY, FS);
   const bafo = (t, x, y, s, ph = 0) => { const k = ((t + ph) / 2.6) % 1; if (k > 0.6) return ''; const q = k / 0.6; return glow(x + 60 * s * q, y - 24 * s * q, (30 + 90 * q) * s, 'wh', 0.55 * Math.sin(q * Math.PI), (22 + 60 * q) * s); };
@@ -71,7 +71,7 @@ function buildShots() {
       o: t => ({ litros: litros(t), refl: 0, fluxo: t < A.litrosEnd ? 1 : 0 }), over: t => clip(rect(40, 430, 640, 480, 22), `<g opacity=".45">${mopa(t, 618, 900, 0.4)}</g>`),
       labels: [[A.vinteL, 'FALTAM 20 L']] },
     { id: 'bolsa', t0: A.celular - 0.25, set: 'bolsa', dis: 0.5, still: true, cam: t => { const z = t > A.tocou ? 0.12 * Math.exp(-(t - A.tocou) * 5) : 0, c = camKeys([[A.celular - 0.25, 540, 960, 1.12], [A.tocou, 670, 900, 1.6], [A.musica + 0.4, 690, 900, 1.85]], t); return { ...c, z: c.z + z }; },
-      o: t => ({ grip: 0, phone: t < A.tocou ? 0 : 1 }), labels: [[A.sinal, 'SEM SINAL?']] },
+      o: t => ({ grip: 0, faca: -4, phone: t < A.tocou ? 0 : 1 }), labels: [[A.sinal, 'SEM SINAL?']] },
     { id: 'susto', t0: A.musica + 0.1, set: 'onibus', dis: 0.45, still: true, cam: t => camKeys([[A.musica + 0.1, 262, 1265, 2.3], [A.neto, 270, 1250, 2.5], [A.neto + 0.9, 760, 1360, 1.75], [A.toqueEnd + 0.5, 775, 1350, 1.9]], t), o: zeliaO },
     { id: 'virou', t0: A.frentista3 - 0.25, set: 'posto', dis: 0.45, cam: t => camKeys([[A.frentista3 - 0.25, 540, 1400, 1.25], [A.parouPano, 520, 1390, 1.4], [A.virou, 480, 1330, 1.8], [A.rosto, 450, 1210, 3.2], [A.deles + 0.4, 448, 1195, 4.1]], t),
       o: t => posto(t, { toque: t < A.deles ? 0.6 : 0, kaua: { x: KX, face: { brow: 'fear', wide: 0.7, look: [-1, 0.2], turn: -0.6, blink: 0 } } }), over: naIlha },

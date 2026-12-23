@@ -56,3 +56,11 @@ Estilo cinematográfico (contorno de nanquim, sombra em 2 tons, luz de recorte, 
 | --- | --- | --- | --- |
 | 01 | postado (17/11/2026) | 17/11/2026 | `projetos/ultima-linha/ep01` |
 | 02 | postado (17/11/2026) | 17/11/2026 | `projetos/ultima-linha/ep02` |
+| 03 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep03` |
+| 04 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep04` |
+| 05 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep05` |
+
+## Regras de produção (22–23/12/2026)
+
+- Muita ambientação e caracterização: elenco detalhado em `engine/cine/personagem.js`, adereços e cenários em `engine/cine/ultima-linha/`, direção de cena em `DIRECAO.md`.
+- Trabalho dividido entre agentes: especialistas, um diretor por episódio, um agente exclusivo de motion (efeito visual + som, `web/motion.js`) e um revisor.

@@ -1,0 +1,148 @@
+{
+ "A": {
+  "cic": 1.6,
+  "combustivel": 0.82,
+  "entrou": 3.12,
+  "posto": 4.16,
+  "anel": 4.82,
+  "frentista": 7.08,
+  "trabalhando": 8.62,
+  "pano": 10.36,
+  "lado": 12.52,
+  "uniforme": 13.96,
+  "olhos": 15.9,
+  "brancosEnd": 16.78,
+  "parouBus": 17.58,
+  "oposto": 18.78,
+  "kaua": 19.86,
+  "encheu": 20.3,
+  "silencio": 21.54,
+  "contando": 22.5,
+  "visor": 23.7,
+  "marta": 24.96,
+  "vigiava": 25.38,
+  "pano2": 28.66,
+  "faltavam": 29.46,
+  "vinteL": 30.14,
+  "litrosEnd": 30.98,
+  "celular": 31.42,
+  "zelia": 32.42,
+  "sinal": 35.44,
+  "tocou": 36.18,
+  "musica": 37.22,
+  "neto": 37.98,
+  "toqueEnd": 39.8,
+  "frentista3": 40.92,
+  "parouPano": 41.48,
+  "virou": 42.86,
+  "rosto": 43.54,
+  "deles": 44.54,
+  "atras": 45.54,
+  "loja": 46.08,
+  "outros": 47.66,
+  "viraram": 48.32,
+  "junto": 49.16,
+  "pergunta": 49.52,
+  "terminaria": 50.92,
+  "end": 52.6
+ },
+ "shots": [
+  {
+   "id": "reserva",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "chegada",
+   "t0": 2.97,
+   "dis": 0.55,
+   "labels": [
+    4.16,
+    4.82
+   ]
+  },
+  {
+   "id": "frentista",
+   "t0": 6.78,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "pano",
+   "t0": 12.17,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "oposto",
+   "t0": 17.08,
+   "dis": 0.5,
+   "labels": [
+    18.78
+   ]
+  },
+  {
+   "id": "kaua",
+   "t0": 19.61,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "visor",
+   "t0": 22.25,
+   "dis": 0.45,
+   "labels": [
+    23.7
+   ]
+  },
+  {
+   "id": "marta",
+   "t0": 24.71,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "faltam",
+   "t0": 29.26,
+   "dis": 0.45,
+   "labels": [
+    30.14
+   ]
+  },
+  {
+   "id": "bolsa",
+   "t0": 31.17,
+   "dis": 0.5,
+   "labels": [
+    35.44
+   ]
+  },
+  {
+   "id": "susto",
+   "t0": 37.32,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "virou",
+   "t0": 40.67,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "vinte",
+   "t0": 45.29,
+   "dis": 0.5,
+   "labels": [
+    47.91
+   ]
+  },
+  {
+   "id": "pergunta",
+   "t0": 49.220000000000006,
+   "dis": 0.45,
+   "labels": []
+  }
+ ]
+}

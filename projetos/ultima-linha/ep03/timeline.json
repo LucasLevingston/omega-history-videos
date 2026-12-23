@@ -1,0 +1,143 @@
+{
+ "A": {
+  "parado": 1.98,
+  "marta": 3.88,
+  "examinou": 4.42,
+  "nao": 7,
+  "nada": 8.34,
+  "marca": 9.3,
+  "dentes": 10.38,
+  "humanos": 11.24,
+  "pediu": 12.16,
+  "ele": 11.58,
+  "trancado": 13.14,
+  "atras": 15.2,
+  "catraca": 15.82,
+  "dez": 16.98,
+  "falou": 18.64,
+  "ate": 19.14,
+  "parou": 19.94,
+  "tossir": 20.94,
+  "entao": 21.38,
+  "levantou": 22.94,
+  "acendeu": 23.94,
+  "lanterna": 24.54,
+  "andar": 25.82,
+  "ida": 26.96,
+  "volta": 27.78,
+  "ida2": 28.54,
+  "volta2": 28.86,
+  "exatamente": 29.58,
+  "rondas": 31.26,
+  "shopping": 31.82,
+  "zelia": 33.62,
+  "apertou": 34.06,
+  "faca": 34.64,
+  "mas": 36.34,
+  "ideia": 37.72,
+  "abriu": 38.4,
+  "porta": 38.84,
+  "curva": 39.9,
+  "desceu": 41.7,
+  "seguindo": 43.18,
+  "semnem": 44.74,
+  "tras": 46.26,
+  "pergunta": 47.2,
+  "outra": 49.86,
+  "end": 50.54
+ },
+ "shots": [
+  {
+   "id": "ladeira",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    1.98
+   ]
+  },
+  {
+   "id": "braco",
+   "t0": 3.13,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "marta",
+   "t0": 6.7,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "marca",
+   "t0": 8.950000000000001,
+   "dis": 0.45,
+   "labels": [
+    10.38
+   ]
+  },
+  {
+   "id": "catraca",
+   "t0": 11.38,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "fundo",
+   "t0": 15.049999999999999,
+   "dis": 0.55,
+   "labels": [
+    16.98
+   ]
+  },
+  {
+   "id": "tosse",
+   "t0": 18.990000000000002,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "ronda",
+   "t0": 22.89,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "shopping",
+   "t0": 29.38,
+   "dis": 0.6,
+   "labels": [
+    31.26
+   ]
+  },
+  {
+   "id": "bolsa",
+   "t0": 32.27,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "bento",
+   "t0": 36.190000000000005,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "painel",
+   "t0": 38.05,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "curva",
+   "t0": 39.8,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 46.800000000000004,
+   "dis": 0.45,
+   "labels": []
+  }
+ ]
+}
