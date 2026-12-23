@@ -1,0 +1,151 @@
+{
+ "A": {
+  "enquanto": 0,
+  "lavava": 0.62,
+  "fila": 2.32,
+  "contou": 3.4,
+  "garagem": 4.5,
+  "tinha": 5.04,
+  "quarenta": 5.86,
+  "onibus": 6.34,
+  "doze": 7.66,
+  "litros": 8.26,
+  "diesel": 8.88,
+  "dieselEnd": 9.26,
+  "tiao": 9.64,
+  "mecanico": 10.46,
+  "sessenta": 11.16,
+  "soldava": 12.88,
+  "grade": 13.44,
+  "aco": 14.22,
+  "janelas": 14.74,
+  "parachoque": 15.92,
+  "trilho": 16.8,
+  "trem": 17.4,
+  "frente": 17.84,
+  "viu": 20.04,
+  "caminho": 20.98,
+  "ouro": 21.76,
+  "preto": 21.98,
+  "pediu": 22.8,
+  "blindado": 23.68,
+  "quatrocentos": 24.76,
+  "buscar": 26.84,
+  "filha": 27.36,
+  "valter": 28.58,
+  "respondeu": 28.94,
+  "mundo": 30.66,
+  "patrimonio": 32.08,
+  "empresa": 32.9,
+  "enquanto2": 34.48,
+  "vivo": 35.3,
+  "nenhum": 36.3,
+  "saia": 36.5,
+  "patio": 37.44,
+  "naquela": 38.88,
+  "noite": 39.28,
+  "chamou": 40.52,
+  "galpao": 41.44,
+  "mostrou": 42.34,
+  "mil": 42.86,
+  "grade2": 44.38,
+  "janelas2": 45.46,
+  "pergunta": 46.58,
+  "pegaria": 46.9,
+  "escondido": 48.18,
+  "end": 49.36
+ },
+ "shots": [
+  {
+   "id": "lavando",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    0.62
+   ]
+  },
+  {
+   "id": "frota",
+   "t0": 3.28,
+   "dis": 0.5,
+   "labels": [
+    5.86
+   ]
+  },
+  {
+   "id": "tiao",
+   "t0": 9.190000000000001,
+   "dis": 0.5,
+   "labels": [
+    9.64
+   ]
+  },
+  {
+   "id": "solda",
+   "t0": 12.58,
+   "dis": 0.45,
+   "labels": [
+    13.44
+   ]
+  },
+  {
+   "id": "trilho",
+   "t0": 15.67,
+   "dis": 0.45,
+   "labels": [
+    16.8
+   ]
+  },
+  {
+   "id": "caminho",
+   "t0": 19.59,
+   "dis": 0.55,
+   "labels": [
+    21.76
+   ]
+  },
+  {
+   "id": "pede",
+   "t0": 22.6,
+   "dis": 0.5,
+   "labels": [
+    23.68,
+    24.76
+   ]
+  },
+  {
+   "id": "valter",
+   "t0": 28.43,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "nenhum",
+   "t0": 34.279999999999994,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "chamou",
+   "t0": 38.68,
+   "dis": 0.75,
+   "labels": [
+    38.88
+   ]
+  },
+  {
+   "id": "revela",
+   "t0": 42.190000000000005,
+   "dis": 0.45,
+   "labels": [
+    42.86
+   ]
+  },
+  {
+   "id": "pergunta",
+   "t0": 46.4,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}
