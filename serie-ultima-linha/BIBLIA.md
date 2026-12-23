@@ -59,6 +59,7 @@ Estilo cinematográfico (contorno de nanquim, sombra em 2 tons, luz de recorte, 
 | 03 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep03` |
 | 04 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep04` |
 | 05 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep05` |
+| 06 | produzido (23/12/2026) — não postado | — | `projetos/ultima-linha/ep06` |
 
 ## Regras de produção (22–23/12/2026)
 

@@ -32,6 +32,7 @@ M.sfx('sub_impacto', A['arranhou'], .8)
 M.sfx('coracao', t0['olhos'], .55, n=2, bpm=64)
 M.sfx('respiracao', t0['olhos'] + .3, .5, n=1, sala='tunel')
 M.sfx('clique_lanterna', A['acendeu'], 1.0, sala='tunel')
+M.sfx('varrida', t0['pastel'], .7, d=.45)   # o facho enche a tela (par do motion)
 # alívio
 M.sfx('ofegar_cao', A['viralata'], .6, d=A['pergunta'] - A['viralata'])
 M.sfx('rabo_batendo', A['abanando'], .8, d=A['raboEnd'] - A['abanando'] + .3)

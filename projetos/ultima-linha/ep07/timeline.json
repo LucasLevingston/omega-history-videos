@@ -1,59 +1,59 @@
 {
  "A": {
-  "enfiou": 2.16,
-  "dentro": 3.16,
-  "tunel": 3.8,
-  "lavajato": 4.63,
-  "entre": 5.4,
-  "escovas": 5.99,
-  "gigantesEnd": 6.97,
-  "baixou": 7.36,
-  "porta": 7.95,
-  "aco": 8.55,
-  "deles": 9.58,
-  "marta": 10.21,
-  "baixaEnd": 12.52,
-  "dois": 12.97,
-  "litros": 13.29,
-  "aguaEnd": 14.28,
-  "nove": 14.48,
-  "pacotes": 14.8,
-  "biscoitoEnd": 16.01,
-  "faca": 16.39,
-  "zelia": 17.26,
-  "caixa": 18.04,
-  "nina1": 19.14,
-  "kit": 19.87,
-  "sem": 21.42,
-  "metade": 21.7,
-  "coisasEnd": 22.81,
-  "la": 23.27,
-  "sol": 24.22,
-  "subiu": 24.5,
-  "barulho": 25.46,
-  "passos": 26.14,
-  "correndo": 26.55,
-  "passar": 27.69,
-  "cada": 28.92,
-  "rapidoEnd": 30.27,
-  "entao": 30.72,
-  "arranhou": 31.5,
-  "lataria": 32.18,
-  "dentro2": 32.91,
-  "tunel2End": 33.94,
-  "quando": 34.55,
-  "nina": 35.15,
-  "acendeu": 35.47,
-  "lanterna": 36.11,
-  "cara": 37.34,
-  "viralata": 38.16,
-  "caramelo": 38.71,
-  "abanando": 39.21,
-  "raboEnd": 40.24,
-  "pergunta": 40.69,
-  "cachorro": 41.69,
-  "entrar": 42.19,
-  "end": 43.27
+  "enfiou": 2.06,
+  "dentro": 3.24,
+  "tunel": 3.92,
+  "lavajato": 4.64,
+  "entre": 5.6,
+  "escovas": 6.08,
+  "gigantesEnd": 7.08,
+  "baixou": 7.54,
+  "porta": 8.22,
+  "aco": 8.92,
+  "deles": 9.94,
+  "marta": 10.84,
+  "baixaEnd": 13,
+  "dois": 13.4,
+  "litros": 13.6,
+  "aguaEnd": 14.5,
+  "nove": 14.82,
+  "pacotes": 15.04,
+  "biscoitoEnd": 16.42,
+  "faca": 16.98,
+  "zelia": 17.88,
+  "caixa": 18.9,
+  "nina1": 20,
+  "kit": 20.98,
+  "sem": 22.24,
+  "metade": 22.46,
+  "coisasEnd": 23.5,
+  "la": 24.08,
+  "sol": 25.06,
+  "subiu": 25.26,
+  "barulho": 26.18,
+  "passos": 26.68,
+  "correndo": 27.1,
+  "passar": 28.32,
+  "cada": 29.24,
+  "rapidoEnd": 30.62,
+  "entao": 31.42,
+  "arranhou": 32.5,
+  "lataria": 33.14,
+  "dentro2": 33.8,
+  "tunel2End": 34.68,
+  "quando": 35.6,
+  "nina": 35.92,
+  "acendeu": 36.14,
+  "lanterna": 36.86,
+  "cara": 38.1,
+  "viralata": 38.96,
+  "caramelo": 39.6,
+  "abanando": 40.36,
+  "raboEnd": 41.5,
+  "pergunta": 41.84,
+  "cachorro": 42.84,
+  "entrar": 43.38,
+  "end": 44.64
  },
  "shots": [
   {
@@ -61,99 +61,99 @@
    "t0": 0,
    "dis": 0,
    "labels": [
-    2.16
+    2.06
    ]
   },
   {
    "id": "escovas",
-   "t0": 5.1000000000000005,
+   "t0": 5.3,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "porta",
-   "t0": 7.010000000000001,
+   "t0": 7.19,
    "dis": 0.5,
    "labels": [
-    9.43
+    9.79
    ]
   },
   {
    "id": "marta",
-   "t0": 9.91,
+   "t0": 10.54,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "itens",
-   "t0": 12.620000000000001,
+   "t0": 13.05,
    "dis": 0.5,
    "labels": [
-    13.29,
-    14.8
+    13.6,
+    15.04
    ]
   },
   {
    "id": "faca",
-   "t0": 16.19,
+   "t0": 16.78,
    "dis": 0,
    "labels": []
   },
   {
    "id": "kit",
-   "t0": 19.52,
+   "t0": 20.63,
    "dis": 0,
    "labels": [
-    21.7
+    22.46
    ]
   },
   {
    "id": "sol",
-   "t0": 22.97,
+   "t0": 23.779999999999998,
    "dis": 0.6,
    "labels": [
-    24.22
+    25.06
    ]
   },
   {
    "id": "passos",
-   "t0": 25.21,
+   "t0": 25.93,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "rostos",
-   "t0": 27.44,
+   "t0": 28.07,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "viram",
-   "t0": 31.5,
+   "t0": 32.5,
    "dis": 0,
    "labels": []
   },
   {
    "id": "olhos",
-   "t0": 32.809999999999995,
+   "t0": 33.699999999999996,
    "dis": 0,
    "labels": []
   },
   {
    "id": "lanterna",
-   "t0": 35,
+   "t0": 35.77,
    "dis": 0.25,
    "labels": []
   },
   {
    "id": "pastel",
-   "t0": 36.06,
+   "t0": 36.81,
    "dis": 0.2,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 40.339999999999996,
+   "t0": 41.49,
    "dis": 0.5,
    "labels": []
   }
