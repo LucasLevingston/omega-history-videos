@@ -13,7 +13,7 @@ mix.py de um episódio:
 
 TEMPO: sempre o da voz/timeline (segundos). A folga PAD de 0,2 s é somada aqui dentro.
 M.sfx(nome|array, t, ganho=1, fim=False, longe=0, sala=None, atravessa=False, **opções do efeito)
-    fim=True: o som TERMINA em t (riser). longe=0..1: abafa, afasta. sala='onibus'|'rua'|'quarto': reverberação.
+    fim=True: o som TERMINA em t (riser). longe=0..1: abafa, afasta. sala='onibus'|'rua'|'quarto'|'tunel': reverberação.
     atravessa=True: a cauda não é cortada quando entra num silencio(). As opções estão na assinatura de cada fx_*.
 M.rep(nome, t0, t1, intervalo, ganho, jitter=0.03, **op)   repete (passos, coração...)
 M.amb(nome, t0=0, t1=None, ganho=1, fade=0.6, **op)        t1=None vai até o fim
@@ -25,10 +25,14 @@ M.motion()                      toca os pares sonoros dos efeitos visuais (motio
 M.auto = False                  desliga whoosh nos dissolves e pop nos rótulos
 M.final()                       grava mix/{music,sfx,mix}.wav (sfx inclui ambiente) e imprime as medidas (devolve dict)
 `python3 som.py lista` imprime os efeitos com duração, RMS e pico.
+`python3 som.py valida PROJ` refaz o mix numa pasta temporária (não grava nada em PROJ) e confere com o mix/mix.wav que existe:
+    LUFS, pico, nível de cada efeito contra a voz no momento em que toca, silêncios, pares com o motion.json e sincronia do ataque.
+    Sai com código 1 se houver item em CORRIGIR; CONFERIR = precisa de ouvido/olho (gancho de direção pode ser de propósito).
+SONS DOS EPS. 06–09: fx_* depois de "EPS. 06–09" (d = duração; porta_aco e portao_aco batem em t + d) e ambientes tunel_molhado, rua_dia, garagem, estrada.
 """
 import sys, os, json, re, subprocess, inspect, zlib
 import numpy as np, scipy.io.wavfile as wf
-from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly, lfilter, iirpeak
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 
 __all__ = ['Mix', 'np', 'SR', 'PAD', 'EFEITOS', 'AMBIENTES', 'CLIMAS', 'gerar', 'lp', 'hp', 'bp', 'tt', 'env', 'ruido', 'sen', 'nota']
@@ -110,7 +114,7 @@ def limitar(x, teto, jan=0.012, tp=False):
 
 _ir = {}
 def sala_(x, tipo, umido=None):
-    d, corte, u = {'onibus': (0.35, 3500, .22), 'rua': (1.6, 1800, .30), 'quarto': (0.5, 2600, .2)}[tipo]
+    d, corte, u = {'onibus': (0.35, 3500, .22), 'rua': (1.6, 1800, .30), 'quarto': (0.5, 2600, .2), 'tunel': (1.3, 3200, .3)}[tipo]
     if tipo not in _ir:
         h = lp(ruido(np.random.default_rng(77), d), corte) * np.exp(-tt(d) * 6.9 / d).astype(F)
         h[:int(.006 * SR)] = 0; _ir[tipo] = h / np.sqrt(np.sum(h ** 2))
@@ -393,6 +397,240 @@ MOTION = dict(varrida=-14, folhas=-12, chicote=-13, zoom=-14, dobra=-14, giz=-16
               mola=-15, cintilar=-16, sub_impacto=-10, tique=-15, faisca=-15, contagem=-16, letras=-15, letras_contagem=-15)
 EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in MOTION.items()})
 
+# ================= EPS. 06–09: fuga, lava-jato, rádio, garagem, Pastel =================
+# d = duração do corpo; nos de batida no fim (porta_aco, portao_aco) a batida cai exatamente em t + d.
+def _ress(x, modos):
+    """corpo que ressoa: soma de picos estreitos (freq, Q, ganho)."""
+    return sum(lfilter(*iirpeak(f, q, fs=SR), x) * g for f, q, g in modos).astype(F)
+def _nv(x, g=1.0): return x * F(g / max(nivel(x), 1e-9))
+def _harm(f0, d, forma, fmax=5000, r=None, rouco=0.0):
+    """voz por harmônicos: f0 = curva em Hz; forma = [(freq, largura, ganho)] com freq/ganho em número ou curva."""
+    y = tt(d); f0 = np.broadcast_to(np.asarray(f0, float), y.shape)
+    if rouco: f0 = f0 * (1 + rouco * lento(r, d, .006, -1, 1))
+    fase = TAU * np.cumsum(f0) / SR; x = np.zeros(len(y))
+    for k in range(1, int(fmax / f0.min()) + 1):
+        f = k * f0; a = sum(g / (1 + ((f - c) / (l / 2)) ** 2) for c, l, g in forma) * (f < fmax)
+        x += np.sin(k * fase) * a / k ** .35
+    return x.astype(F)
+def _impulsos(r, d, hz, jit=.35):
+    """trem de impulsos irregular; hz = curva de taxa."""
+    p = np.cumsum(hz + 0 * tt(d)) / SR; p = p + jit * lento(r, d, 1 / max(20, float(np.mean(hz))), -.5, .5)
+    x = np.zeros(len(p), F); i = np.flatnonzero(np.diff(np.floor(np.maximum.accumulate(p))) > 0); x[i] = r.uniform(.35, 1, len(i)); return x
+def _crepita(r, d, taxa, a, b, k=160, forte=3.0):
+    """estalinhos soltos (fogo, gelo, chama): muitos fracos, poucos fortes."""
+    ps = [(estalo(r, .05, a * r.uniform(.8, 1.3), b * r.uniform(.7, 1), k * r.uniform(.6, 1.6)), r.uniform(0, max(.01, d - .05)), r.random() ** forte * 1.6 + .06) for _ in range(max(1, int(d * taxa)))]
+    return cola(ps, d)
+
+def fx_motor_acelera(r, d=3.0, f0=30, f1=62, troca=.62):
+    """ônibus arranca: giro sobe, troca de marcha em troca·d (0 = sem troca), sobe de novo; turbina por cima."""
+    u = tt(d) / d
+    if troca: g = np.where(u < troca, (u / troca) ** .75, .42 + .5 * (np.maximum(u - troca, 0) / (1 - troca)) ** .8); pe = 1 - .75 * _sino_g(u, troca, .035)
+    else: g = u ** .75; pe = np.ones(len(u), F)
+    g = uniform_filter1d(g, int(.09 * SR)); f = f0 + (f1 - f0) * g; f = f * (1 + .012 * lento(r, d, .05, -1, 1))
+    m = np.tanh(1.8 * (serra(f, d) * .7 + serra(f * 2, d, .3) * .5 + serra(f * 3.01, d, .6) * .3))
+    adm = bp(ruido(r, d), 300, 1600) * (.45 + .55 * np.maximum(serra(f * 2, d), 0)) * (.35 + .65 * g)
+    x = lp(m, 380) * .55 + bp(m, 380, 1900) * 1.3 + adm * .9 + sen(f * 27, d) * g ** 2 * .035
+    return (x * pe * (.45 + .55 * g)).astype(F) * env(len(u), .06, .25)
+def _pisada(r, v):
+    """um pé no asfalto; v=1 corrida (seca), v→0 arrastada."""
+    d = .13 + .34 * (1 - v); y = tt(d + .05); f = r.uniform(80, 125)
+    b = sino([f, f * 2.1], [38, 52], [.9, .4], d + .05) * (.35 + .65 * v) + estalo(r, d + .05, 350, 4200, 75) * (.45 + 1.1 * v)
+    ar = bp(ruido(r, d + .05), 700, 3600) * (np.sin(np.pi * np.clip(y / d, 0, 1)) ** 1.5 * (.85 - .6 * v)).astype(F) * lento(r, d + .05, .02, .5, 1)
+    return (b + ar * .8) * env(len(y), .002, .03)
+def fx_corrida_grupo(r, d=5.0, vel=(1.0, .3), n=7):
+    """n pessoas correndo. vel = número (constante) ou (começo, fim): 1 = disparada (~3 passos/s cada), .3 = quase parando, pé arrastado."""
+    va, vb = vel if isinstance(vel, (tuple, list)) else (vel, vel); b = np.zeros(int(SR * (d + .5)), F)
+    for k in range(n):                                                  # o primeiro é o mais perto: dá o compasso
+        t, q, lado, perto = (r.uniform(0, 1 / (.55 + 2.65 * va)), r.uniform(.88, 1.12), r.uniform(.85, 1.15), r.uniform(.4, .85)) if k else (.02, 1.0, 1.03, 1.25)
+        while t < d - .05:
+            v = float(np.clip((va + (vb - va) * t / d) * q, .12, 1.15)); x = _pisada(r, min(v, 1))
+            soma(b, x, t, perto * r.uniform(.7, 1.1) * (.55 + .45 * min(v, 1))); lado = 2 - lado; t += lado / (.55 + 2.65 * v) * r.uniform(.94, 1.06)
+    return b * env(len(b), .01, .3)
+def fx_vento_janela(r, d=4.0, uivo=.5):
+    """vento na fresta da janela; uivo = 0..1 quanto assobia."""
+    g = lento(r, d, .8, .25, 1); u = lento(r, d, .55, 0, 1); n = ruido(r, d); x = bp(n, 180, 900) * g + bp(n, 900, 3200) * g ** 2 * .4
+    ass = sum(sen(f * (1 + .10 * u + .012 * lento(r, d, .07, -1, 1)), d) * a for f, a in ((610, .5), (1225, .16))) + _ress(n, [(700, 14, 1.6)])
+    return (x + ass * (g * u) ** 1.5 * uivo * .9) * env(len(x), .25, .4)
+def fx_fogo(r, d=4.0, forca=1.0):
+    """carro em chamas: sopro grave que lambe + crepitar. forca 0..1.5."""
+    lam = lento(r, d, .11, .35, 1) * lento(r, d, .7, .6, 1); x = bp(ruido(r, d), 70, 420) * lam * 1.2 * forca + bp(ruido(r, d), 420, 1500) * lam ** 2 * .45
+    return (x + _crepita(r, d, 26, 1100, 9000, 170) * 1.9 + _crepita(r, d, 2.2, 350, 3500, 70, 1.2) * 1.2) * env(len(x), .2, .4)
+def fx_calor(r, d=4.0):
+    """camada de calor: ar que treme, zumbido quente e um fio de cigarra ao longe. Para ficar por baixo."""
+    tr = .6 + .4 * sen(5.3 + .8 * lento(r, d, .9, -1, 1), d); x = (sen(196, d) + sen(197.7, d) + .6 * sen(294.6, d) + .5 * sen(393, d) + .3 * sen(589, d)) * .16 * tr
+    cig = bp(ruido(r, d), 4300, 5900, 3) * (.55 + .45 * sen(47, d)) * lento(r, d, 1.1, .3, 1) * .34
+    return (x + cig + bp(ruido(r, d), 400, 1100) * tr * .16) * env(len(x), min(.7, d / 3), min(.7, d / 3))
+def fx_gelo(r, d=1.6, n=14):
+    """estalos finos de gelo se formando: tique agudo que escorrega para baixo; adensa até o fim."""
+    ps = []
+    for k in range(n):
+        q = .09; y = tt(q); f = r.uniform(2600, 6800); t = d * (k + r.random()) / n; t = d * (t / d) ** .75
+        ps.append((sen(f * (1 + .5 * np.exp(-y * 130)), q) * np.exp(-y * r.uniform(60, 130)).astype(F) * .7 + estalo(r, q, 3000, 13000, 260) * .8, min(t, d - .02), r.uniform(.2, 1) ** 1.5))
+    fio = bp(ruido(r, d), 5000, 11000) * _impulsos(r, d, 55, .8).clip(0, 1); fio = bp(fio, 3500, 11000) * 2.2 * (tt(d) / d).astype(F)
+    return cola(ps + [(fio, 0, 1)], d + .12)
+def fx_relogio(r, d=4.0, ritmo=1.0):
+    """tique-taque; ritmo = batidas por segundo; a primeira cai em t."""
+    f = r.uniform(.97, 1.03); T = [_ress(estalo(r, .12, 700, 9000, 260), [(a * f, 22, 2.2), (b * f, 28, 1.6), (430 * f, 9, .9)]) + estalo(r, .12, 2500, 9000, 420) * .5 for a, b in ((2250, 4100), (1750, 3300))]
+    return cola([(T[k % 2], k / ritmo, 1 if k % 2 == 0 else .8) for k in range(max(1, int(np.ceil(d * ritmo - 1e-6))))], max(d, .14))
+_CHAPA = [(168, 9, 1.0), (247, 11, .9), (391, 14, .8), (612, 16, .7), (935, 20, .8), (1480, 24, .75), (2310, 28, .6), (3650, 30, .35)]
+def _pancada_aco(r, f=1.0, cauda=1.0, d=1.1):
+    """pancada em chapa grande: soco grave, modos da chapa, tremor das lâminas."""
+    ex = estalo(r, d, 60, 6000, 95); y = tt(d); corpo = sino([a * f * r.uniform(.98, 1.02) for a, _, _ in _CHAPA], [(7 + 2.2 * k) / cauda for k in range(len(_CHAPA))], [g * .30 for _, _, g in _CHAPA], d)
+    tre = bp(ruido(r, d), 900, 4200) * np.abs(sen(23 * f, d)) ** 3 * (np.exp(-y * 8 / cauda) * np.minimum(y / .02, 1)).astype(F) * .22
+    return sino([62 * f, 118 * f], [13, 18], [.55, .4], d) + corpo * 1.3 + ex * .6 + tre
+def fx_porta_aco(r, d=2.4, abre=False):
+    """porta de enrolar. Desce ganhando velocidade e BATE em t+d. abre=True: sobe no motor, constante, e trava em t+d."""
+    u = tt(d) / d; taxa = (15 + 5 * lento(r, d, .3)) * np.minimum(u / .08, 1) if abre else 7 + 24 * u ** 1.3
+    p = _impulsos(r, d, taxa, .2); la = _ress(lfilter([1], [1, -.985], p) * ruido(r, d), [(a * r.uniform(.96, 1.05), q * .8, g) for a, q, g in _CHAPA]) * 1.6
+    ras = bp(ruido(r, d), 500, 3200) * (.25 + .75 * uniform_filter1d(lfilter([1], [1, -.9992], p).astype(F), 200)) * .28
+    vol = (.75 + .1 * u) if abre else (.35 + .65 * u); x = (la + ras + (lp(serra(94 * np.minimum(u / .06, 1) + 1, d), 700) * .16 if abre else 0)) * vol
+    fim = _pancada_aco(r, 1.25, .5, .7) if abre else _pancada_aco(r, 1.0, 1.1, 1.3)
+    m = nivel(x); return cola([(x.astype(F) * env(len(u), .03, .02), 0, 1), (fim * F(m * (1.5 if abre else 3.2) / nivel(fim)), d, 1)], d + (.7 if abre else 1.3))
+def fx_escova(r, d=4.0, arranque=.9, parada=0.0, hz=2.6):
+    """escova gigante de lava-jato: motor pega em `arranque` s, cerdas batem a cada volta; parada = s finais desacelerando (0 = corta suave)."""
+    y = tt(d); v = np.minimum(y / max(arranque, .02), 1) ** 1.3
+    if parada: v = v * np.clip((d - y) / parada, 0, 1) ** .8
+    fase = TAU * np.cumsum(hz * v) / SR; bate = (.32 + .68 * (.5 + .5 * np.sin(2 * fase)) ** 2.2).astype(F)
+    cer = (bp(ruido(r, d), 500, 1900) + bp(ruido(r, d), 1900, 6500) * .55) * bate * (v ** 1.5).astype(F)
+    mot = lp(serra(50 + 68 * v, d) * .5 + serra(100 + 136 * v, d, .4) * .35, 1100) * (.25 + .75 * v).astype(F) * .42
+    lig = estalo(r, .2, 250, 3500, 45) + sino([150, 420], [24, 36], [.9, .4], .2)
+    return cola([((cer + mot) * env(len(y), .01, .25), .02, 1), (lig, 0, .9)], d + .03)
+def fx_agua_jato(r, d=3.0):
+    """jato de pressão: estouro da válvula, leque de água, respingo no metal."""
+    y = tt(d); e = (np.minimum(y / .03, 1) * (.75 + .5 * np.exp(-y * 6))).astype(F); x = bp(ruido(r, d), 900, 9500) * lento(r, d, .05, .75, 1) * e + bp(ruido(r, d), 180, 700) * lento(r, d, .09, .3, 1) * .55
+    pi = cola([(sen(r.uniform(700, 2100) * (1 + 5 * tt(.05)), .05) * np.exp(-tt(.05) * 85).astype(F), t, r.uniform(.1, .45)) for t in r.uniform(.08, max(.09, d - .05), int(18 * d))], d)
+    return cola([(x * env(len(y), 0, .3), 0, 1), (pi, 0, .8), (estalo(r, .08, 300, 2500, 60), 0, .8)], d)
+def fx_batida_aco(r, n=1, intervalo=.55, forca=1.0):
+    """pancada de fora na porta de aço (mão aberta/ombro); n pancadas irregulares. forca<1 = mais surda."""
+    ps, t = [], 0.0
+    for k in range(n): x = _pancada_aco(r, r.uniform(.88, 1.15), .8); ps.append((x if forca >= 1 else lp(x, 700 + 5000 * forca), t, r.uniform(.7, 1) if k else 1)); t += intervalo * r.uniform(.7, 1.35)
+    return cola(ps, max(q[1] for q in ps) + 1.1)
+def fx_arranhar(r, d=1.6, n=3):
+    """unhas descendo o aço: n puxadas, quatro unhas que prendem e soltam, chapa ressoando."""
+    ps, q = [], d / n
+    for k in range(n):
+        dd = q * r.uniform(.78, .92); u = tt(dd) / dd; v = (np.sin(np.pi * u ** .7) ** .8).astype(F); x = np.zeros(len(u), F); fk = r.uniform(.93, 1.08)
+        for j in range(4):
+            hz = r.uniform(210, 420) * (1.25 - .5 * u) * (.5 + .5 * v); p = _impulsos(r, dd, hz, .5)
+            x += _ress(p, [(m * fk * r.uniform(.97, 1.03), 18, g) for m, g in ((1180, .8), (1930, 1), (2870, 1), (4150, .8), (5600, .5))]) * lento(r, dd, .035, .35, 1) * r.uniform(.6, 1)
+        gui = sen((2450 * fk - 500 * u) * (1 + .01 * lento(r, dd, .012, -1, 1)), dd) * lento(r, dd, .06) ** 3 * .025
+        ps.append(((_nv(x) + _nv(bp(ruido(r, dd), 2200, 7000) * lento(r, dd, .012, .2, 1), .20) + _nv(gui, .28) + _nv(bp(ruido(r, dd), 220, 620), .16)) * v, k * q, r.uniform(.8, 1) if k else 1))
+    return cola(ps, d + .05)
+def fx_latido(r, n=1, gap=.30, tom=1.0):
+    """au! curto e simpático de cachorro médio-pequeno; n latidos; tom>1 = menor."""
+    ps = []
+    for k in range(n):
+        d = r.uniform(.15, .18); y = tt(d); u = y / d; f = 455 * tom * r.uniform(.96, 1.05)
+        f0 = f * (.72 + .5 * np.sin(np.pi * np.clip(u * 1.05, 0, 1)) ** .8 - .16 * u); ab = np.sin(np.pi * u ** .75) ** .8
+        x = _harm(f0, d, [(620 + 680 * ab, 420, 1), (1350 + 650 * ab, 520, .7), (3100, 900, .28)], 7000, r, .035)
+        x = np.tanh(1.3 * x / np.abs(x).max()) + bp(ruido(r, d), 900, 4200) * .16
+        e = (np.minimum(u / .09, 1) * np.minimum((1 - u) / .45, 1) ** 1.4).astype(F)
+        ps.append((x * e, k * (d + gap) * r.uniform(.96, 1.04), 1 if k == 0 else r.uniform(.8, 1)))
+    return sala_(cola(ps, ps[-1][1] + .2), 'onibus', .16)
+def fx_ofegar_cao(r, d=2.4, ritmo=3.8):
+    """arfar feliz, boca aberta: solta (mais claro) e puxa; ritmo = ciclos por segundo."""
+    ps, t = [], 0.0
+    while t < d - .16:
+        c = r.uniform(.92, 1.08) / ritmo
+        for t0, q, fs, g in ((0, .5, [(1150, 1), (2350, .8), (4200, .35)], 1), (.5, .42, [(800, .8), (1700, .8), (3200, .4)], .5)):
+            y = tt(c * q); ps.append((formantes(ruido(r, c * q), fs, .32) * (np.sin(np.pi * (y / (c * q)) ** .6) ** 1.6).astype(F), t + t0 * c, g * r.uniform(.8, 1.1)))
+        t += c
+    return cola(ps, d)
+def fx_rabo_batendo(r, d=1.6, ritmo=4.6, piso='aco'):
+    """rabo no chão; piso='aco' (ônibus/porta) ou 'banco' (estofado, só o baque)."""
+    ps, t = [], 0.0
+    while t < d - .05:
+        f = r.uniform(120, 150); x = sino([f, f * 2.2, f * 3.7], [34, 44, 60], [.9, .5, .25], .2) + estalo(r, .2, 300, 1500, 75) * .8 + bp(ruido(r, .2), 900, 3000) * np.exp(-tt(.2) * 45).astype(F) * .18
+        if piso == 'aco': x += _ress(estalo(r, .2, 200, 3000, 200), [(410, 14, 1.2), (890, 16, .6)])
+        ps.append((x, t, r.uniform(.6, 1))); t += r.uniform(.88, 1.12) / ritmo
+    return cola(ps, d + .15)
+def _tilinta(r, d, n, f, k, dens=1.0):
+    ps = []
+    for q in range(n):
+        b = f * r.choice([1, 1.13, 1.31, 1.52]) * r.uniform(.985, 1.015)
+        ps.append((sino([b, b * 1.47, b * 2.32], [k, k * 1.3, k * 1.9], [.6, .35, .2], .28) + estalo(r, .28, 3500, 12000, 300) * .4, d * ((q + r.random() * .8) / n) ** dens, r.uniform(.35, 1)))
+    return cola(ps, d + .3)
+def fx_chaveiro(r, d=.8):
+    """molho de chaves mexido."""
+    return _tilinta(r, d, max(4, int(d * 15)), 2700, 22) + cola([(bp(ruido(r, d), 2500, 8000) * lento(r, d, .04) ** 2 * .10, 0, 1)], d + .3)
+def fx_coleira(r, d=.7):
+    """plaquinha da coleira: tilintar leve, no passo do cachorro."""
+    return _tilinta(r, d, max(3, int(d * 9)), 3500, 30)
+def fx_radio_chiado(r, d=3.0):
+    """chiado de AM: ruído de banda estreita que respira + estática."""
+    x = bp(ruido(r, d), 350, 3600, 3) * (.65 + .35 * lento(r, d, .25)) + _crepita(r, d, 16, 700, 4000, 220) * 2.2
+    return (bp(x, 300, 3800) + sen(120, d) * .05) * env(len(x), .02, .08)
+_VOG = dict(a=(840, 1450, 2750), e=(560, 2050, 2850), i=(390, 2450, 3050), o=(560, 1020, 2700), u=(410, 880, 2650))
+def fx_radio_voz(r, d=4.0, chiado=.22, f0=205):
+    """voz de mulher no AM, ao longe: sílabas ao acaso, sem palavra nenhuma. chiado = 0..1 quanto a estática cobre."""
+    pt, fr, am, fo, cons, t = [0.0], [f0], [0.0], [_VOG['a']], [], .06; vg = list(_VOG); w = lambda T, f, a, v: (pt.append(max(T, pt[-1] + .001)), fr.append(f), am.append(a), fo.append(v))
+    while t < d - min(.55, d * .4):
+        n = int(r.integers(5, 11))
+        for k in range(n):
+            q = r.uniform(.13, .19) * (1.5 if k == n - 1 else 1)
+            if t + q > d - .05: break
+            v = np.array(_VOG[vg[r.integers(5)]]) * .72 + np.array((560, 1550, 2800)) * .28; ton = k in (1, n - 2) or r.random() < .2
+            f = f0 * (1.16 - .30 * k / n + (.16 if ton else 0) + r.uniform(-.04, .04)); tipo = r.integers(4); a = (1 if ton else .68) * r.uniform(.85, 1)
+            w(t, f * .97, (.04, .30, .34, .10)[tipo], v * (.75, 1.12, 1)); w(t + q * .32, f, a, v); w(t + q * .75, f * .98, a * .85, v); t += q
+            if tipo == 3: cons.append((bp(ruido(r, .08), 1900, 3300) * env(int(.08 * SR), .02, .03), t - q - .03, .5))
+            if tipo == 0: cons.append((estalo(r, .03, 900, 3000, 150), t - q + .015, .5))
+        w(t + .03, fr[-1] * .9, 0, fo[-1]); t += r.uniform(.28, .55); w(t - .03, f0 * 1.1, 0, fo[-1])
+    y = tt(d); cur = lambda c, j=.02: uniform_filter1d(np.interp(y, pt, c), int(j * SR)); fo = np.array(fo)
+    x = _harm(cur(fr, .04) * (1 + .012 * np.sin(TAU * 5.2 * y)), d, [(cur(fo[:, i], .04), l, g) for i, l, g in ((0, 170, 1), (1, 230, .75), (2, 330, .4))], 3600, r, .012) * cur(am).astype(F)
+    x = x / max(nivel(x), 1e-9) * .1; x += cola(cons, d)[:len(x)] * .10
+    x = np.tanh(3.2 * bp(x, 420, 2700, 3) / .3) * .3 * (.55 + .45 * lento(r, d, .7))                        # alto-falante de painel + sinal que vai e vem
+    ch = bp(ruido(r, d), 400, 3300, 2); x = x / max(nivel(x), 1e-9) + ch / nivel(ch) * chiado * (1.2 - .5 * lento(r, d, .7)) + sen(1130 + 8 * lento(r, d, .8), d) * .035
+    return bp(x, 380, 3000, 2) * env(len(x), .03, .1)
+def fx_sintonia(r, d=1.6, acha=True):
+    """girar o botão: chiado varrendo, apito de batimento que desce e sobe, pedaços de estação; acha=True para limpo no fim."""
+    u = tt(d) / d; x = _varre(r, d, 700, 2600, .5, 7) * 1.1 + bp(ruido(r, d), 400, 3400) * .35; ap = np.zeros(len(u), F)
+    for c, l in ((.22, .13), (.55, .10), (.90, .16)): ap += sen(60 + 2600 * np.minimum(np.abs(u - c) / l, 1), d) * _sino_g(u, c, l * .55)
+    voz = fx_radio_voz(r, max(d, .6), 0)[:len(u)]; voz = voz / max(nivel(voz), 1e-9) * .16 * (_sino_g(u, .38, .05) + _sino_g(u, .72, .05))
+    return cola([((bp(x, 350, 3500) * ((1 - .75 * np.clip((u - .85) / .15, 0, 1)) if acha else 1) * .5 + ap * .17 + voz) * env(len(u), .02, .06), 0, 1), (estalo(r, .05, 900, 5000, 130), 0, .35)], d)
+def fx_sinalizador(r, d=4.0):
+    """risca, pega fogo e fica chiando: chama de magnésio com cuspidas."""
+    q = .32; risca = bp(ruido(r, .2), 1800, 7500) * (np.minimum(tt(.2) / .1, 1) * env(int(.2 * SR), .01, .03)).astype(F) * .5; dd = max(d - .22, .3); y = tt(dd)
+    ign = (bp(ruido(r, dd), 250, 1600) * np.exp(-y * 5.5) * 1.6 + lp(ruido(r, dd), 260) * np.exp(-y * 7) * 1.6).astype(F) * np.minimum(y / .015, 1).astype(F)
+    ch = (bp(ruido(r, dd), 1500, 5200) + bp(ruido(r, dd), 5200, 12000) * .6) * lento(r, dd, .03, .6, 1) * lento(r, dd, .3, .7, 1) * np.minimum(y / .12, 1).astype(F) * .5 + bp(ruido(r, dd), 180, 700) * lento(r, dd, .05, .2, 1) * .3
+    return cola([(risca, 0, 1), ((ign + ch + _crepita(r, dd, 14, 1200, 9000, 120) * 1.1) * env(len(y), 0, min(.4, dd / 3)), .22, 1)], d)
+def fx_portao_aco(r, d=3.0, bate=True):
+    """portão de correr pesado: roda no trilho, rangido, e batida no batente em t+d."""
+    u = tt(d) / d; v = (np.minimum(u / .12, 1) * (1 - .25 * u)).astype(F); rod = _ress(_impulsos(r, d, 13 * v + 2, .5) + ruido(r, d) * .012, [(95, 5, 2.2), (185, 7, 2), (430, 12, 1.4), (980, 18, .8), (2100, 24, .4)]) * 1.6
+    tri = bp(ruido(r, d), 130, 900) * v * lento(r, d, .08, .5, 1) * .35
+    fr = 540 * (1 + .22 * lento(r, d, .35, -1, 1)); ran = _harm(fr, d, [(1150, 500, 1), (2500, 700, .6)], 5000, r, .03) * lento(r, d, .22) ** 3 * .22 * v
+    x = (_nv(rod) + _nv(tri, .5) + _nv(ran, .5)) * v * env(len(u), .05, .03); ps = [(x, 0, 1), (estalo(r, .2, 150, 2500, 40), 0, .4)]
+    if bate: f = _pancada_aco(r, .72, 1.5, 1.5); ps.append((f * F(nivel(x) * 3 / nivel(f)), d, 1))
+    return cola(ps, d + (1.5 if bate else .15))
+def fx_gerador(r, d=4.0, partida=False):
+    """gerador a diesel; partida=True: tosse duas vezes e pega (0,9 s)."""
+    y = tt(d); f = 27 * (1 + .02 * lento(r, d, .3, -1, 1)); g = np.ones(len(y), F)
+    if partida: f = f * np.interp(y, [0, .25, .3, .55, .6, 1.0, 1.5], [.45, .5, .4, .55, .5, 1.12, 1]); g = np.interp(y, [0, .04, .22, .3, .34, .52, .6, .75], [0, .8, .7, .15, .8, .7, .3, 1]).astype(F)
+    p = _impulsos(r, d, f, .06); x = _ress(p, [(78, 3, 5), (160, 5, 5), (330, 6, 4), (720, 8, 2.6), (1500, 9, 1.3)]) * 1.8
+    return (x + sen(120, d) * .05 + bp(ruido(r, d), 300, 2200) * (.6 + .4 * sen(f, d)) * .06) * g * env(len(y), .02, .3)
+def fx_holofote(r, d=1.8):
+    """refletor de pátio: chave pesada, estalo do reator e zumbido que firma."""
+    y = tt(d); ch = sino([88, 176, 520, 1310], [16, 20, 34, 50], [1, .6, .35, .2], .5) + estalo(r, .5, 250, 4500, 55) * 1.1
+    z = np.tanh(3 * _hum(d, 120, (1, .5, .45, .3, .25, .2))) * np.minimum(y / .35, 1) * (.6 + .4 * np.exp(-y * 2)) * .16 + bp(ruido(r, d), 2500, 7000) * (sen(120, d) > .4) * .08 * np.exp(-y * 3)
+    return cola([(ch, 0, 1), (estalo(r, .06, 1500, 8000, 120), .09, .6), (z.astype(F) * env(len(y), .02, .5), .05, 1)], d + .06)
+def fx_inventario(r, obj='plastico'):
+    """pousar no banco/mesa. obj: vidro | plastico (garrafa d'água) | metal (faca, lata) | papel (pacote) | caixa (caixa de som, kit) | louca."""
+    baq = lambda f, k, g: sino([f, f * 1.9], [k, k * 1.4], [.8, .35], .16) * F(g) + estalo(r, .16, 200, 1400, 80) * F(g * .7); v = r.uniform(.95, 1.06)
+    if obj == 'vidro': return cola([(sino([1780 * v, 3390 * v, 5480 * v], [20, 28, 40], [.55, .35, .2], .4) + estalo(r, .4, 2500, 11000, 260) * .5, t, g) for t, g in ((0, 1), (.075, .35))] + [(baq(190, 45, .5), 0, 1)], .5)
+    if obj == 'louca': return cola([(sino([1120 * v, 2310 * v, 3870 * v], [26, 34, 48], [.6, .35, .2], .35) + estalo(r, .35, 1500, 8000, 230) * .5, t, g) for t, g in ((0, 1), (.09, .5), (.15, .28), (.19, .15))] + [(baq(170, 45, .5), 0, 1)], .6)
+    if obj == 'metal': return cola([(sino([920 * v, 2140 * v, 3310 * v, 5050 * v], [15, 19, 26, 34], [.4, .5, .4, .25], .45) + estalo(r, .45, 1200, 9000, 180) * .7, t, g) for t, g in ((0, 1), (.06, .45), (.105, .2))] + [(baq(150, 40, .7), 0, 1)], .6)
+    if obj == 'plastico':
+        ag = cola([(sen(r.uniform(320, 620) * (1 + 3.5 * tt(.09)), .09) * np.exp(-tt(.09) * 38).astype(F) * env(int(.09 * SR), .008, .01), t, g) for t, g in ((.05, .4), (.12, .45), (.2, .25))], .32)
+        return cola([(baq(135 * v, 36, 1), 0, 1), (_ress(estalo(r, .16, 300, 5000, 150), [(690 * v, 8, 1.5), (1540 * v, 9, 1.2), (2650, 10, .7)]), 0, 1), (ag, 0, .8)], .4)
+    if obj == 'papel': return cola([(baq(160, 55, .5), .02, 1), (fx_papel(r, .26), 0, 1.6), (_crepita(r, .2, 60, 1800, 9000, 260), 0, .7)], .32)
+    if obj == 'caixa': return cola([(baq(95 * v, 24, 1.3), 0, 1), (_ress(estalo(r, .2, 150, 3000, 120), [(330, 5, 9), (610, 6, 9), (1250, 7, 7)]), 0, 1), (estalo(r, .06, 900, 5000, 140), .05, .4)], .4)
+    raise KeyError(f"inventario: obj '{obj}' não existe (vidro, plastico, metal, papel, caixa, louca)")
+def fx_pratinho(r, obj='louca'): return fx_inventario(r, obj)
+
+EP69 = dict(motor_acelera=-11, corrida_grupo=-12, vento_janela=-17, fogo=-14, calor=-20, gelo=-15, relogio=-15, porta_aco=-9, escova=-13, agua_jato=-15, batida_aco=-8,
+            arranhar=-11, latido=-10, ofegar_cao=-15, rabo_batendo=-14, chaveiro=-15, coleira=-17, radio_chiado=-16, radio_voz=-12, sintonia=-13, sinalizador=-12,
+            portao_aco=-10, gerador=-15, holofote=-11, inventario=-13, pratinho=-14)
+EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in EP69.items()})
+
 def gerar(nome, seed=0, **op):
     """efeito calibrado: nível K = REF + dB da tabela; pico no máximo 18 dB acima disso."""
     if nome not in EFEITOS: raise KeyError(f"efeito '{nome}' não existe. Disponíveis: {', '.join(sorted(EFEITOS))}")
@@ -460,8 +698,32 @@ def amb_cidade_alta(r, d):
         y = tt(.17); l = bp(serra(520 - 900 * y, .17) + ruido(r, .17) * .5, 400, 1300) * np.sin(np.pi * y / .17).astype(F)
         return lp(sala_(cola([(l, k * .33, 1) for k in range(r.integers(2, 4))], 1.2), 'rua', .7), 1100), .22
     return x + _esparso(r, d, 5, cao)
+def amb_tunel_molhado(r, d):
+    """lava-jato fechado: oco grave, goteiras com eco, fio de água no ralo."""
+    def gota():
+        q = .10; y = tt(q); f = r.uniform(650, 1700); return (sen(f * (1 + 4.5 * y), q) * np.exp(-y * 42) * np.minimum(y / .002, 1)).astype(F) + estalo(r, q, 1500, 6000, 260) * .3, r.uniform(.25, 1)
+    g = _esparso(r, d, .75, gota); ralo = bp(ruido(r, d), 500, 1500) * lento(r, d, .05) ** 2 * lento(r, d, 1.5, .3, 1) * .10
+    return sala_(g * .8 + ralo, 'tunel', .75)[:len(g)] + bp(ruido(r, d), 70, 260) * lento(r, d, 2, .6, 1) * .30
+def amb_rua_dia(r, d):
+    """rua vazia sob sol forte: cigarras em ondas, ar parado, um zumbido de inseto que passa."""
+    x = _vento(r, d, 160, 600) * .5; y = tt(d)
+    for k in range(3):
+        f = r.uniform(4200, 5600); am = np.abs(sen(r.uniform(38, 58), d, r.random())) ** 1.5; on = np.clip(.5 + .75 * np.sin(TAU * y / r.uniform(5, 9) + r.uniform(0, 6)), .06, 1).astype(F)
+        x += (bp(ruido(r, d), f * .93, f * 1.07) * .8 + sen(f * (1 + .004 * lento(r, d, .03, -1, 1)), d) * .10) * am * on * r.uniform(.35, .8)
+    q = 1.6; mosca = lambda: (lp(serra(215 * (1 + .06 * lento(r, q, .12, -1, 1)), q), 1600) * np.sin(np.pi * tt(q) / q).astype(F) ** 2, r.uniform(.08, .16))
+    return x + _esparso(r, d, 7, mosca)
+def amb_garagem(r, d):
+    """pátio da garagem à noite: gerador atrás do muro, zumbido de refletor, vento."""
+    g = fx_gerador(r, d); g = sala_(lp(g, 750), 'rua', .5)[:int(SR * d)]; h = np.tanh(3 * _hum(d, 120, (1, .4, .3, .2))) * .10 + bp(ruido(r, d), 2800, 6500) * (sen(120, d) > .6) * .05
+    return g / nivel(g) * .1 + h * .28 + _vento(r, d, 150, 700) * .16 + _grilos(r, d, 2) * .03
+def amb_estrada(r, d):
+    """dentro do ônibus na BR: motor em rotação alta, vento corrido, junta do asfalto em pares."""
+    x = _motor(r, d, 50, 56) + bp(ruido(r, d), 200, 1300) * lento(r, d, .9, .55, 1) * .75 + bp(ruido(r, d), 1300, 3600) * lento(r, d, .6, .3, 1) ** 2 * .16
+    ju = lambda: (cola([(sino([66, 132, 290], [22, 28, 40], [1, .5, .3], .25) + estalo(r, .25, 400, 1800, 45) * .4, t, 1) for t in (0, .17)], .45), r.uniform(.4, .9))
+    return x + _esparso(r, d, 2.2, ju)
 AMBIENTES = {n: (globals()['amb_' + n], db) for n, db in dict(
-    onibus_parado=-27, onibus_andando=-21, rua_madrugada=-24, posto=-23, quarto=-25, cidade_alta=-23).items()}
+    onibus_parado=-27, onibus_andando=-21, rua_madrugada=-24, posto=-23, quarto=-25, cidade_alta=-23,
+    tunel_molhado=-24, rua_dia=-24, garagem=-24, estrada=-21).items()}
 
 # ================= MÚSICA =================
 #               drone pulso cordas motivo ostin trem  ar   pad  piano
@@ -592,7 +854,7 @@ class Mix:
         if not os.path.exists(p): return []
         self._mot = (json.load(open(p)), ganho); self.auto = False; self.estereo = True; return self._mot[0]
     def _toca_motion(self):
-        L, g = self._mot; mudos, n = [], 0
+        L, g = self._mot; mudos, n = [], 0; self._n_mix = len(self._ev)      # daqui para a frente os eventos são do motion.json
         for e in L:
             som = e.get('som')
             if not som or som[0] == '@': continue
@@ -668,7 +930,7 @@ class Mix:
         fx = limitar(fx * F(10 ** (aj / 20)), np.abs(v).max() * .7, .006) * env(N, .002, .25)
         cama = mus + am + fx; mix = v + cama
         # ganho linear + limitador até o alvo; quem confirma é o ebur128 do ffmpeg
-        out = os.path.join(self.P, 'mix'); os.makedirs(out, exist_ok=True); arq = os.path.join(out, 'mix.wav')
+        out = getattr(self, '_saida', None) or os.path.join(self.P, 'mix'); os.makedirs(out, exist_ok=True); arq = os.path.join(out, 'mix.wav')
         grava = lambda p, x: wf.write(p, SR, np.round(np.clip(x, -1, 1) * 32767).astype(np.int16))
         est = lambda m, k: np.stack([m + lado * F(k), m - lado * F(k)], 1) if self.estereo else m     # abre os canais; a soma L+R é o mono de sempre
         est2 = lambda m, k: (lambda z: z * F(min(1, teto / max(np.abs(z).max(), 1e-9))))(est(m, k))
@@ -682,6 +944,7 @@ class Mix:
             if abs(alvo - L) < .3: break
             g *= 10 ** ((alvo - L) / 20)
         grava(os.path.join(out, 'music.wav'), limitar(mus * F(g), teto)); grava(os.path.join(out, 'sfx.wav'), est2(limitar((fx + am) * F(g), teto), g))
+        self._est = dict(v=v, mus=mus, am=am, fx=fx, fala=fala, vr=vr, porta=porta, duck=duck, aj=aj, arq=arq)   # trilhas para o valida
         z = np.zeros(N, bool)
         for a, b, _ in self._sil: z[int(a * SR):int(b * SR)] = True
         R = dict(lufs=L, pico_real=tp, pico=dB(np.abs(y).max()), musica=rel(mus, m), efeitos=rel(fx, at), pico_efeitos=dB(np.abs(fx).max() / np.abs(v).max()),
@@ -697,6 +960,122 @@ def medir(arq):
     s = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', arq, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     s = s[s.rfind('Summary:'):]
     return float(re.search(r'I:\s+(-?[\d.]+|-inf)', s)[1]), float(re.search(r'Peak:\s+(-?[\d.]+|-inf)', s)[1])
+
+# ================= VALIDAÇÃO DE UM EPISÓDIO =================
+ALTO, BAIXO = -8.0, -26.0
+SUBJETIVOS = {'coracao', 'grave', 'riser', 'respiracao', 'whoosh', 'pop', 'calor', 'vento_janela'}      # som sem imagem que é linguagem, não erro
+def valida(proj):
+    """relatório objetivo do mix; devolve (corrigir, conferir)."""
+    import runpy, tempfile, io, contextlib, shutil, traceback
+    proj = os.path.abspath(proj); ruim, ver = [], []; tmp = tempfile.mkdtemp(prefix='valida_'); feitos = []; orig = Mix.final; log = io.StringIO()
+    def final(self, *a, **k):
+        self._saida = tmp; R = orig(self, *a, **k); feitos.append((self, R)); return R
+    arg, dirv, cam = sys.argv, os.getcwd(), list(sys.path); Mix.final = final
+    try:
+        os.chdir(proj); sys.argv = ['mix.py', proj]
+        with contextlib.redirect_stdout(log): runpy.run_path(os.path.join(proj, 'mix.py'), run_name='__main__')
+    except (Exception, SystemExit) as e:
+        if not feitos: traceback.print_exc()
+    finally: sys.argv, Mix.final = arg, orig; os.chdir(dirv); sys.path[:] = cam
+    if not feitos:
+        shutil.rmtree(tmp, ignore_errors=True); print('CORRIGIR: o mix.py não chegou ao M.final() desta biblioteca; nada foi validado'); return ['mix.py não roda'], []
+    M, R = feitos[-1]; E = M._est; v, fx, am, mus, fala, vr = (E[k] for k in ('v', 'fx', 'am', 'mus', 'fala', 'vr')); N = len(v)
+    le = lambda p: (lambda s, x: x.astype(F) / 32768 if x.ndim == 1 else x.mean(1).astype(F) / 32768)(*wf.read(p))
+    novo = le(E['arq']); real = os.path.join(M.P, 'mix', 'mix.wav'); w = int(.05 * SR); nw = N // w; hms = lambda t: f"{t + 1e-6:6.2f}"
+    jan = lambda x: np.mean(kpond(x)[:nw * w].reshape(nw, w) ** 2, 1) + 1e-20
+    print(f"== {os.path.basename(proj)} | tempos da timeline (no arquivo, some {PAD} s)")
+    # 1. arquivo
+    if os.path.exists(real):
+        arq = le(real); L, tp = medir(real); n = min(len(arq), len(novo)); dif = dB(np.sqrt(np.mean((arq[:n] - novo[:n]) ** 2)) / max(np.sqrt(np.mean(novo[:n] ** 2)), 1e-9))
+        igual = dif < -30 and abs(len(arq) - len(novo)) < SR * .05
+        if not igual: ruim.append(f"mix/mix.wav está desatualizado em relação ao mix.py/voz/timeline (diferença {dif:.0f} dB, {len(arq)/SR:.2f}s × {len(novo)/SR:.2f}s): rode o mix.py")
+    else: arq, L, tp, igual = novo, R['lufs'], R['pico_real'], True; ver.append('mix/mix.wav ainda não existe; medi a versão refeita')
+    print(f"ARQUIVO  {L:.1f} LUFS | pico real {tp:.1f} dBTP | {len(arq)/SR:.2f}s | música {R['musica']:.1f} dB, ambiente {R['ambiente']:.1f} dB, tudo sob a voz {R['cama_sob_voz']:.1f} dB (contra a voz)")
+    if abs(L + 14) > .7: ruim.append(f'volume {L:.1f} LUFS, fora de -14 ±0,7')
+    if tp > -.9: ruim.append(f'pico real {tp:.1f} dBTP, acima de -1')
+    if R['cama_sob_voz'] > -7: ruim.append(f"tudo que toca sob a voz soma {R['cama_sob_voz']:.1f} dB: a fala perde clareza (limite -7)")
+    # 2. efeitos contra a voz: cada evento isolado, com o ganho, o abaixamento e os cortes do mix
+    ev_, fl = jan(v), fala[:nw * w].reshape(nw, w).mean(1) > .5; ec = jan(mus + am); gm = 10 ** (E['aj'] / 20) * 10 ** (-1.5 / 20 * E['duck']); it = []
+    for q, (nome, t, x, atr) in enumerate(M._ev):
+        if not atr:
+            for a, b, _ in M._sil:
+                k = int((a - t) * SR)
+                if .05 * SR < k < len(x): x = x.copy(); f = min(k, int(.2 * SR)); x[k - f:k] *= np.linspace(1, 0, f, dtype=F); x[k:] = 0
+        i = int(round(t * SR)); y = x[max(0, -i):]; i = max(i, 0); y = y[:max(0, N - i)]
+        if len(y) < 48: ruim.append(f'{nome} em {t - PAD:.2f}s cai fora do vídeo'); continue
+        y = y * gm[i:i + len(y)]; j0, j1 = i // w, min(nw, -(-(i + len(y)) // w)); z = np.zeros((j1 - j0) * w, F); s = i - j0 * w; m = min(len(y), len(z) - s); z[s:s + m] = y[:m]
+        if j1 <= j0: continue
+        e = np.mean(kpond(z).reshape(-1, w) ** 2, 1) + 1e-20; at = e > e.max() * 10 ** -1.5; f_ = fl[j0:j1] & at
+        viz = slice(max(0, j0 - 20), min(nw, j1 + 20)); vv = ev_[viz][fl[viz]]; sob = f_.sum() * .05 >= .1
+        lv = 10 * np.log10(vv.mean()) if sob and len(vv) else dB(vr); rel = 10 * np.log10(e[f_ if sob else at].mean()) - lv
+        it.append(dict(q=q, nome=nome, t=t, d=len(y) / SR, rel=float(rel), sob=sob, cama=float(10 * np.log10(e[at].mean() / ec[j0:j1][at].mean())), y=y, i=i))
+    gr = []
+    for a in sorted(it, key=lambda a: a['t']):                                                  # repetições seguidas viram uma linha
+        g = next((g for g in reversed(gr) if g[0]['nome'] == a['nome'] and a['t'] - g[-1]['t'] - g[-1]['d'] < .9), None)
+        g.append(a) if g else gr.append([a])
+    print(f"EFEITOS  {len(it)} eventos | nível contra a voz naquele trecho (sob a fala) ou contra a voz média (na pausa); 'cama' = contra música + ambiente")
+    for g in gr:
+        r0, r1 = min(a['rel'] for a in g), max(a['rel'] for a in g); a = g[0]; rs = max((b['rel'] for b in g if b['sob']), default=-99); rp = max((b['rel'] for b in g if not b['sob']), default=-99); marca = ''; onde = f"{a['nome']}{' ×%d' % len(g) if len(g) > 1 else ''} em {a['t'] - PAD:.2f}s"
+        if rs > ALTO: marca = 'ALTO'; ruim.append(f"{onde}: {rs:.1f} dB contra a voz, sob a fala (limite {ALTO:.0f}); baixe o ganho ×{10 ** ((ALTO - 1 - rs) / 20):.2f} ou mude o instante")
+        elif rp > -2: marca = 'alto na pausa'; ver.append(f"{onde}: {rp:.1f} dB na pausa, quase igual à voz")
+        if r1 < BAIXO: marca = 'INAUDÍVEL'; ruim.append(f"{onde}: {r1:.1f} dB, inaudível (piso {BAIXO:.0f}); suba o ganho ×{10 ** ((BAIXO + 6 - r1) / 20):.1f} ou tire")
+        elif max(b['cama'] for b in g) < -9: marca = marca or 'encoberto'; ver.append(f"{onde}: {max(b['cama'] for b in g):.0f} dB abaixo de música + ambiente, encoberto")
+        print(f"  {hms(a['t'] - PAD)}–{g[-1]['t'] + g[-1]['d'] - PAD:6.2f}  {a['nome'][:18]:18s} {'×%d' % len(g) if len(g) > 1 else '':4s} {'fala ' if rs > -99 else 'pausa'} {r1:6.1f} dB{' (até %.1f)' % r0 if r1 - r0 > 1 else '':14s} cama {max(b['cama'] for b in g):+5.0f}  {marca}")
+    # 3. silêncios
+    em = 10 * np.log10(np.mean(novo[:nw * w].reshape(nw, w) ** 2, 1) + 1e-12); q_ = em < -45; k = 0; print('SILÊNCIOS')
+    for a, b, _ in M._sil:
+        s = slice(int(a * SR), int(min(b, M.DUR) * SR)); m = slice(int(a * SR) // w + 1, max(int(a * SR) // w + 2, int(b * SR) // w)); nf = sorted({c['nome'] for c in it if c['t'] < b - .02 and c['t'] + c['d'] > a + .02 and np.abs(fx[s]).max() > 1e-4})
+        fa = float(fl[m].mean()); print(f"  {hms(a - PAD)}–{b - PAD:6.2f}  marcado {b - a:.2f}s | música {dB(np.abs(mus[s]).max()):.0f} dBFS | mix mediano {np.median(em[m]):.0f} dBFS | fala em {100 * fa:.0f}% | efeitos dentro: {', '.join(nf) or 'nenhum'}")
+        if fa < .1 and not nf and np.median(em[m]) > -40: ruim.append(f'silêncio de {a - PAD:.2f}s não é silêncio: mix em {np.median(em[m]):.0f} dBFS')
+        if b - a < .25: ver.append(f'silêncio de {a - PAD:.2f}s dura só {b - a:.2f}s: passa despercebido')
+    while k < nw:
+        if not q_[k]: k += 1; continue
+        j = k
+        while j < nw and q_[j]: j += 1
+        a, b = k * .05, j * .05; k = j
+        if b - a >= .3 and a > .25 and b < M.DUR - .3:
+            decl = any(s0 - .3 < b and s1 + .3 > a for s0, s1, _ in M._sil); print(f"  {hms(a - PAD)}–{b - PAD:6.2f}  real, abaixo de -45 dBFS{'' if decl else '  NÃO MARCADO'}")
+            if not decl: ver.append(f'buraco de {b - a:.2f}s em {a - PAD:.2f}s sem M.silencio(): som morreu sem querer?')
+    # 4. pares com a imagem
+    p = os.path.join(M.P, 'motion.json'); mo = json.load(open(p)) if os.path.exists(p) else None; print('IMAGEM × SOM')
+    if mo is None: ver.append('sem motion.json: pares visuais e sincronia não conferidos')
+    mo = mo or []; pares = []
+    if mo and not M._mot: ruim.append('motion.json existe e o mix.py não chama M.motion(): nenhum efeito visual tem som')
+    n_mot = 0; ini_mot = getattr(M, '_n_mix', len(M._ev))
+    por_q = {a['q']: a for a in it}; toc = [e for e in mo if e.get('som') and e['som'][0] != '@' and not M._no_silencio(e['t'] + PAD)] if M._mot else []
+    for k, e in enumerate(toc):
+        if ini_mot + k in por_q: pares.append((e, por_q[ini_mot + k])); n_mot += 1
+    for e in mo:
+        som, onde = e.get('som'), f"{e['origem']} em {e['t']:.2f}s"
+        if not som: ver.append(f'{onde}: efeito visual sem som (som nulo no motion.json)')
+        elif som[0] == '@':
+            c = [a for a in it if a['nome'] == som[1:] and a['q'] < ini_mot and a['t'] - PAD - .6 <= e['t'] <= a['t'] - PAD + max(.6, a['d'] - .1)]
+            if not c: ruim.append(f'{onde}: a imagem espera {som[1:]} do mix.py e ele não toca ali')
+            else: pares.append((e, min(c, key=lambda a: abs(a['t'] - PAD - e['t']))))
+        elif M._no_silencio(e['t'] + PAD): ver.append(f'{onde}: {som} mudo por cair num silêncio')
+    marcos = [e['t'] for e in mo] + [s['t0'] for s in M.shots] + [float(t) for t in M.A.values() if isinstance(t, (int, float))]
+    soltos = [g[0] for g in gr if g[0]['q'] < ini_mot and g[0]['nome'] not in SUBJETIVOS and min((abs(m - (g[0]['t'] - PAD)) for m in marcos), default=9) > .6]
+    for a in soltos: ver.append(f"{a['nome']} em {a['t'] - PAD:.2f}s: som sem corte, âncora nem efeito visual a menos de 0,6 s; a imagem mostra isso?")
+    print(f"  {len(mo)} efeitos visuais | {n_mot} com som próprio | {sum(1 for e in mo if (e.get('som') or '')[:1] == '@')} pelo mix.py | {len(soltos)} sons sem marco de imagem")
+    # 5. sincronia: procura a forma de onda do efeito no arquivo final (±150 ms)
+    med = fora = 0; fol = int(.15 * SR); alvo_ = np.pad(arq if igual else novo, (fol, fol))
+    for e, a in pares:
+        at = ataque(a['y']); k0 = max(0, int((at - .01) * SR)); mo_ = hp(a['y'][k0:k0 + int(.18 * SR)], 120); i = a['i'] + k0 + fol
+        if len(mo_) < .03 * SR or i + len(mo_) + fol > len(alvo_): continue
+        tr = hp(alvo_[i - fol:i + len(mo_) + fol], 120); c = fftconvolve(tr, mo_[::-1], 'valid'); ac = np.r_[0, np.cumsum(tr.astype(float) ** 2)]; en = np.sqrt(np.maximum(ac[len(mo_):] - ac[:-len(mo_)], 1e-12) * np.sum(mo_ ** 2))
+        c = c[:len(en)] / en[:len(c)]; b = int(np.argmax(np.abs(c)))
+        if abs(c[b]) < .45: continue                                                           # coberto por voz/música: não isolável
+        ms = 1000 * ((i - 2 * fol + b) / SR + (at - k0 / SR) - PAD - e['t']); med += 1
+        if ms < -80 or ms > 120: fora += 1; ver.append(f"{a['nome']} × {e['origem']} em {e['t']:.2f}s: ataque {abs(ms):.0f} ms {'antes' if ms < 0 else 'depois'} da imagem")
+    print(f"  sincronia: {med} de {len(pares)} ataques isoláveis no arquivo final, {med - fora} dentro de -80/+120 ms")
+    for t in [l for l in log.getvalue().splitlines() if l.startswith(('aviso', 'ATENÇÃO'))]: ver.append(t)
+    for tit, l in (('CORRIGIR', ruim), ('CONFERIR', ver)): print(f"{tit}: {len(l) or 'nada'}", *('\n  - ' + x for x in l), sep='')
+    shutil.rmtree(tmp, ignore_errors=True); return ruim, ver
+
+if __name__ == '__main__' and sys.argv[1:2] == ['valida']:
+    if len(sys.argv) < 3: sys.exit('uso: python3 som.py valida PROJ')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import som as _som      # o mix.py importa este mesmo módulo
+    sys.exit(1 if any([_som.valida(p)[0] for p in sys.argv[2:]]) else 0)
 
 if __name__ == '__main__' and sys.argv[1:2] == ['lista']:
     import time

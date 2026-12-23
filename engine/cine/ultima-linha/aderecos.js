@@ -109,3 +109,80 @@ function propMochila(o = {}) {
   s += L('M80,-6 v26', INK, 4) + S('M72,20 h16 v24 q-8,8 -16,0 Z', '#7fc0e8', 3);
   return AD.G('0,108,0,1', s);
 }
+
+// ---------- eps. 06 a 09 ----------
+//   propSinalizador(t,{on,fumaca,ang}) sinalizador de mão 24×150 (chama em cima, em y≈-104); on 0..1; ang = giro do conjunto (só a fumaça continua subindo)
+//   propPrancheta({titulo})            prancheta 150×200 com a escala dos ônibus, clipe e caneta
+//   propGarrafa({nivel})               garrafa de água de 2 L, 78×220; nivel 0..1
+//   propBiscoito({sabor,aberto})       pacote 170×120; sabor 0 polvilho, 1 maisena, 2 água e sal
+//   propKit({aberto})                  caixa de primeiros socorros 220×150; aberto = tampa em pé com gaze, frascos e termômetro
+//   propRadinho(t,{on,amp})            rádio de mão (HT) 70×150 com antena; amp 0..1 = ondas de voz
+//   propLenco({aberto})                lenço azul de bolinhas da Zélia; dobrado (150×90) ou aberto em triângulo
+function propSinalizador(t = 0, o = {}) {
+  const { L, S } = AD, on = +(o.on == null ? 1 : o.on), g = AD.id(), g2 = AD.id(), ang = o.ang || 0, fr = Math.floor(t * 24);
+  const h = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  let s = `<g transform="rotate(${ang})">`;
+  if (on) s += `<radialGradient id="${g}"><stop offset="0" stop-color="#ff5a3a" stop-opacity=".85"/><stop offset=".4" stop-color="#ff2a1a" stop-opacity=".32"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient><radialGradient id="${g2}"><stop offset="0" stop-color="#ff9a8a" stop-opacity=".5"/><stop offset="1" stop-color="#a85a5a" stop-opacity="0"/></radialGradient>`;
+  if (on && o.fumaca !== false) { s += `<g transform="translate(0,-110) rotate(${-ang})">`; for (let i = 0; i < 7; i++) { const q = (t * .5 + i / 7) % 1; s += `<ellipse cx="${Math.sin(i * 2.1 + t) * 16 + q * 46}" cy="${-30 - q * 210}" rx="${20 + q * 46}" ry="${18 + q * 36}" fill="url(#${g2})" opacity="${(on * Math.sin(q * Math.PI) * .8).toFixed(3)}"/>`; } s += '</g>'; }
+  s += obj('M-12,-74 H12 V70 Q12,78 4,78 H-4 Q-12,78 -12,70 Z', '#d8352a', '#8c1d17', 6) + S(rect(-14, 6, 28, 72, 6), '#2b2f3a', 4) + L('M-8,20 H8 M-8,32 H8 M-8,44 H8 M-8,56 H8', '#565c70', 3) + `<rect x="-11" y="-46" width="22" height="26" fill="#f2ead8"/>` + L('M-6,-38 H6 M-6,-32 H6 M-6,-26 H3', '#8c1d17', 2.5) + S(rect(-14, -84, 28, 14, 3), on ? '#ffcf9a' : '#5a4a44', 4);
+  if (on) {
+    const f = .86 + h(fr, 1) * .28, w = (h(fr, 2) - .5) * 12;
+    s += `<circle cy="-112" r="${190 * f}" fill="url(#${g})" opacity="${on}" style="mix-blend-mode:screen"/><g transform="translate(0,-82) scale(${on},${on * f})"><path d="M-15,4 C-34,-26 -20,-52 ${w - 6},-92 C${w + 6},-60 32,-40 15,4 Q0,12 -15,4 Z" fill="#ff3a24"/><path d="M-10,3 C-22,-20 -10,-36 ${w * .6},-62 C10,-40 22,-24 10,3 Q0,8 -10,3 Z" fill="#ff9a6a"/><path d="M-6,2 C-12,-12 -4,-22 ${w * .3},-36 C6,-22 12,-12 6,2 Z" fill="#fff6ec"/></g>`;
+    let fa = '', fb = ''; for (let i = 0; i < 18; i++) { const c = Math.floor(t * 2.6 + i / 18), q = (t * 2.6 + i / 18) % 1, a = (h(i, c) - .5) * 2.6, v = 60 + h(i, c + 9) * 130, x = Math.sin(a) * v * q, y = -100 - Math.cos(a) * v * q + 90 * q * q, d = `M${x.toFixed(1)},${y.toFixed(1)} l${(-Math.sin(a) * 11 * (1 - q)).toFixed(1)},${(Math.cos(a) * 11 * (1 - q)).toFixed(1)} `; if (q < .55) fa += d; else fb += d; }
+    s += L(fa, '#fff0c8', 5) + L(fb, '#ff8a4a', 3.5);
+  }
+  return AD.G('0,-40,0,1', s + '</g>');
+}
+
+function propPrancheta(o = {}) {
+  const { L, S, T } = AD; let s = obj(rect(-75, -100, 150, 200, 10), '#a8713e', '#734a26', 9) + `<path d="M-64,-78 H64 V90 H-64 Z" fill="#cfc8b6" transform="rotate(1.500)"/>` + S(rect(-64, -80, 128, 168, 2), '#f7f3e8', 3);
+  s += T(o.titulo || 'ESCALA DA NOITE', -4, -47, 11.2, '#1d2a3a') + `<rect x="-56" y="-38" width="112" height="14" fill="#ff7a1f"/>` + T('CARRO', -50, -28, 8.5, '#fff', 'start') + T('SAÍDA', 0, -28, 8.5, '#fff') + T('OK', 44, -28, 8.5, '#fff');
+  [['0512', '21:10', 1], ['0877', '21:25', 1], ['1040', '22:00', 0], ['1106', '22:15', 1], ['1204', '22:40', 1]].forEach(([a, b, k], i) => { const y = -10 + i * 18; s += (k ? '' : `<rect x="-58" y="${y - 12}" width="116" height="16" fill="#ffd9d2"/>`) + T(a, -50, y, 11, k ? '#33404f' : '#d8352a', 'start') + T(b, 0, y, 11, '#33404f') + (k ? L(`M38,${y - 5} l4,5 l8,-10`, '#2f8f5a', 3) : L(`M38,${y - 9} l10,9 M48,${y - 9} l-10,9`, '#d8352a', 3)) + L(`M-56,${y + 5} H56`, '#d3ccba', 1.5); });
+  s += S(rect(-34, -112, 68, 26, 6), '#c3cad2', 4.5) + S(rect(-15, -124, 30, 16, 6), '#8f98a0', 4) + L('M-26,-104 H26', '#fff', 3) + `<g transform="translate(64,-6) rotate(4)">${S(rect(-6, -52, 12, 92, 5), '#2f6fd0', 3.5)}${S('M-6,40 H6 L0,54 Z', '#f2ead8', 3)}</g>`;
+  return AD.G('-60,-52,-6,1', s);
+}
+
+function propGarrafa(o = {}) {
+  const { L, S, T } = AD, n = o.nivel == null ? .9 : o.nivel, id = AD.id(), out = 'M-15,-86 V-72 C-18,-56 -39,-50 -39,-26 V-6 Q-34,2 -39,10 V92 Q-39,106 -26,106 L-14,100 L0,106 L14,100 L26,106 Q39,106 39,92 V10 Q34,2 39,-6 V-26 C39,-50 18,-56 15,-72 V-86 Z', y = 104 - 160 * n;
+  return AD.G('0,-4,0,1', `<clipPath id="${id}"><path d="${out}"/></clipPath><path d="${out}" fill="#d6efff" opacity=".45"/><g clip-path="url(#${id})"><path d="M-50,${y} Q0,${y + 5} 50,${y} V120 H-50 Z" fill="#6fc3ee" opacity=".75"/><ellipse cy="${y + 1}" rx="${n > .85 ? 26 : 40}" ry="5" fill="#c8ecff"/><path d="M18,-60 Q50,0 28,110 H50 V-60 Z" fill="#2a6f9e" opacity=".35"/><rect x="-45" y="18" width="90" height="46" fill="#2f7fd0"/><path d="M-45,64 L-20,48 L-6,56 L14,43 L45,62 V64 Z" fill="#f2f8ff" opacity=".9"/></g>` + T('SERRA FRIA', 0, 35, 10, '#fff')
+    + `<path d="${out}" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` + L('M-26,-32 Q-29,-24 -28,-10 M-28,72 V92', '#fff', 6, 'opacity=".9"') + L('M-34,78 H34 M-34,-14 H34', '#4f9cc8', 2.5, 'opacity=".7"') + obj(rect(-19, -108, 38, 25, 5), '#2f7fd0', '#1d528c', 5) + L('M-10,-103 V-89 M0,-103 V-89 M10,-103 V-89', '#8cc0f2', 3) + S(rect(-18, -84, 36, 7, 3), '#e8f4ff', 3));
+}
+
+function propBiscoito(o = {}) {
+  const { L, S, T } = AD, k = ((o.sabor || 0) % 3 + 3) % 3, [c, d, h, n, sub] = [['#f2c230', '#b3861a', '#c8322a', 'POLVILHO', 'DA ROÇA'], ['#d8453a', '#93261f', '#fff3d0', 'MAISENA', 'BOA TARDE'], ['#2f8f7a', '#1c5e50', '#ffe58a', 'ÁGUA E SAL', 'TREM BÃO']][k], id = AD.id();
+  let z = 'M-85,-52 '; for (let i = 0; i < 8; i++) z += `L${-78 + i * 21},${-60} L${-68 + i * 21},${-52} `; z += 'Q78,-10 85,52 '; for (let i = 0; i < 8; i++) z += `L${78 - i * 21},60 L${68 - i * 21},52 `; z += 'Q-78,10 -85,-52 Z';
+  const bis = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})">${k === 0 ? `<circle r="17" fill="#f3dcae" stroke="${INK}" stroke-width="4"/><circle r="6" fill="${d}" stroke="${INK}" stroke-width="3"/>` : S(rect(-18, -14, 36, 28, 5), '#e8b86a', 4) + L('M-9,-5 h0 M0,-5 h0 M9,-5 h0 M-9,5 h0 M0,5 h0 M9,5 h0', '#9a6a2c', 4)}</g>`;
+  let s = o.aberto ? bis(92, -20, 12) + bis(104, 14, -20) : '';
+  s += obj(z, c, d, 10) + `<clipPath id="${id}"><path d="${z}"/></clipPath><g clip-path="url(#${id})"><path d="M-90,-46 H90 M-90,46 H90" stroke="${d}" stroke-width="5"/><ellipse cx="38" cy="22" rx="58" ry="30" fill="#fff" opacity=".18"/><path d="M-60,-40 Q-30,-46 0,-38" stroke="#fff" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/></g>`;
+  s += S('M-68,-24 Q0,-38 68,-24 L64,8 Q0,-4 -64,8 Z', h, 4) + T(n, 0, -4, k === 2 ? 19 : 22, k === 0 ? '#fff' : d) + T(sub, -26, 30, 13, k === 1 ? '#fff3d0' : k === 0 ? '#7a2a14' : '#fff') + bis(44, 26, 14) + T('200 g', -52, 44, 8, '#fff');
+  return AD.G('0,-52,0,1', s);
+}
+
+function propKit(o = {}) {
+  const { L, S, T } = AD, cz = `<g>${S('M-13,-34 H13 V-13 H34 V13 H13 V34 H-13 V13 H-34 V-13 H-13 Z', '#fff', 4.5)}</g>`; let s = '';
+  if (o.aberto) {
+    s += obj('M-104,-56 L-96,-150 Q-94,-160 -84,-160 H84 Q94,-160 96,-150 L104,-56 Z', '#23805a', '#155239', 8) + S('M-90,-64 L-84,-146 H84 L90,-64 Z', '#dfeee6', 4) + `<g transform="translate(0,-108) scale(.7)">${S('M-13,-34 H13 V-13 H34 V13 H13 V34 H-13 V13 H-34 V-13 H-13 Z', '#2fa070', 4.5)}</g>` + T('PRIMEIROS', -54, -120, 9, '#155239') + T('SOCORROS', 54, -120, 9, '#155239');
+    s += S('M-108,-58 H108 V-20 H-108 Z', '#123a2a', 5);
+    s += S('M-94,-30 V-66 Q-94,-76 -78,-76 Q-62,-76 -62,-66 V-30 Z', '#f7f3ea', 4) + `<ellipse cx="-78" cy="-66" rx="9" ry="4" fill="#c9c0ae"/>` + L('M-90,-50 H-66 M-90,-42 H-66', '#d8d0be', 2.5) + S(rect(-52, -88, 28, 60, 6), '#8a4a22', 4) + S(rect(-48, -100, 20, 14, 4), '#f2ead8', 4) + `<rect x="-50" y="-68" width="24" height="22" fill="#f7f3ea"/>` + T('IODO', -38, -54, 6.8, '#8a4a22') + S(rect(-14, -74, 44, 46, 4), '#4a90d8', 4) + T('GAZE', 8, -48, 12, '#fff') + `<g transform="translate(50,-58) rotate(16)">${S(rect(-6, -34, 12, 62, 6), '#eef4f8', 3.5)}${L('M0,-18 V18', '#d8352a', 4)}</g><g transform="translate(82,-52) rotate(-10)">${S(rect(-13, -30, 26, 50, 5), '#f2b8a0', 3.5)}${L('M-6,-14 h0 M6,-14 h0 M-6,0 h0 M6,0 h0 M-6,12 h0 M6,12 h0', '#fff', 7)}</g>`;
+    s += obj('M-110,-34 H110 V62 Q110,76 96,76 H-96 Q-110,76 -110,62 Z', '#2fa070', '#1d6a49', 12) + `<g transform="translate(0,22)">${cz}</g>`;
+  } else s += L('M-34,-76 V-98 Q-34,-106 -26,-106 H26 Q34,-106 34,-98 V-76', INK, 18) + L('M-34,-76 V-98 Q-34,-106 -26,-106 H26 Q34,-106 34,-98 V-76', '#dfeee6', 9) + obj(rect(-110, -76, 220, 152, 16), '#2fa070', '#1d6a49', 12) + L('M-110,-30 H110', INK, 5) + L('M-104,-24 H104', '#155239', 3) + `<g transform="translate(0,16)">${cz}</g>`;
+  s += S(rect(-84, -42, 24, 26, 4), '#d8dde0', 4) + S(rect(60, -42, 24, 26, 4), '#d8dde0', 4) + L('M-96,62 H-40 M-98,-10 V40', '#7fd8b0', 4, 'opacity=".7"') + `<g transform="translate(78,48) rotate(-24)">${S(rect(-24, -8, 48, 16, 7), '#f2b88a', 3)}${L('M-5,-3 h0 M5,-3 h0 M-5,3 h0 M5,3 h0', '#a86a44', 3.5)}</g>`;
+  return AD.G(o.aberto ? '0,0,0,0' : '0,100,0,1', s);
+}
+
+function propRadinho(t = 0, o = {}) {
+  const { L, S, T } = AD, on = o.on == null ? 1 : +o.on, a = +(o.amp || 0); let s = '';
+  if (a) for (let i = 0; i < 3; i++) { const q = (t * 1.6 + i / 3) % 1; s += L(`M${48 + q * 34},${-18 - q * 16} Q${62 + q * 42},8 ${48 + q * 34},${34 + q * 16}`, '#7dffb0', 6, `opacity="${((1 - q) * .8 * a).toFixed(3)}"`); }
+  s += S('M-26,-70 L-23,-168 Q-18,-176 -13,-168 L-10,-70 Z', '#23262f', 4.5) + S(rect(6, -86, 22, 18, 4), '#565c70', 4) + obj('M-35,-72 H35 V66 Q35,76 25,76 H-25 Q-35,76 -35,66 Z', '#f0b02a', '#a87510', 8) + S('M-35,-24 H35 V66 Q35,76 25,76 H-25 Q-35,76 -35,66 Z', '#2b2f3a', 4);
+  s += S(rect(-26, -62, 52, 28, 4), on ? '#7dffb0' : '#40524a', 4) + T('CANAL 7', 0, -44, 10, '#0b3a1f') + (a ? L(`M-20,-39 ${[...Array(9)].map((_, i) => `L${-20 + i * 5},${(-39 + Math.sin(t * 34 + i * 1.8) * 3 * a).toFixed(1)}`).join(' ')}`, '#0b3a1f', 2) : '') + `<circle cx="27" cy="-14" r="4.500" fill="${on ? '#ff4a3a' : '#5a3030'}"/>`;
+  s += L('M-20,2 H20 M-20,12 H20 M-20,22 H20 M-20,32 H20 M-20,42 H20', '#0f1116', 5) + S(rect(-41, -8, 9, 38, 4), '#d8352a', 3.5) + L('M-24,62 H8', '#f0b02a', 4) + L('M-28,-66 H-4', '#ffe09a', 4, 'opacity=".8"');
+  return AD.G('0,-30,0,0', s);
+}
+
+function propLenco(o = {}) {
+  const { L, S } = AD, id = AD.id(), out = o.aberto ? 'M-130,-62 Q0,-40 130,-62 L142,-44 Q80,30 6,96 Q-70,30 -140,-46 Z' : 'M-75,-38 Q0,-50 72,-40 L78,30 Q30,46 -20,38 L-72,44 Z'; let b = '';
+  for (let r = 0; r < 8; r++) for (let i = -6; i <= 6; i++) b += `M${i * 24 + (r % 2) * 12},${-58 + r * 20} h0 `;
+  let s = obj(out, '#3b7be0', '#234f9c', 10) + `<clipPath id="${id}"><path d="${out}"/></clipPath><g clip-path="url(#${id})">${L(b, '#f2f7ff', 8)}</g>`;
+  s += o.aberto ? L('M-116,-40 Q-40,20 4,76 M118,-42 Q60,24 8,76', '#a8c8fa', 3.5, 'stroke-dasharray="8 7"') + L('M-60,-36 Q-30,0 -20,34 M50,-34 Q30,0 24,30', '#234f9c', 4) : L('M-74,2 Q0,-10 76,-4', '#1a3d7c', 5) + L('M-70,8 Q0,-3 74,2 M-66,-30 Q0,-42 66,-32', '#a8c8fa', 3, 'stroke-dasharray="8 7"') + S('M72,-6 L92,8 L78,22 Z', '#3b7be0', 4);
+  return AD.G('0,0,0,1', s);
+}

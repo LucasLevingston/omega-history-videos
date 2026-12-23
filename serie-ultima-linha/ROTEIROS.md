@@ -32,7 +32,7 @@ Com a luz do combustível acesa, o Bento entrou no primeiro posto do Anel Rodovi
 Você arrancaria ou terminaria de encher o tanque?
 
 ### EP. 06 — Catorze graus
-O ônibus escapou do posto com o tanque pela metade e o retrovisor arrancado, e a Marta reparou numa coisa estranha enquanto olhava pra trás: os repetidores corriam no começo e, depois de alguns metros, ficavam lentos, quase parando. O termômetro do painel marcava catorze graus, e o Kauã lembrou que, no centro, perto dos carros pegando fogo, eles andavam bem mais rápido. A conclusão assustou todo mundo, porque o frio deixava os repetidores lentos e o calor deixava rápidos, e o sol nascia às cinco e quarenta e um. Faltava menos de uma hora pra cidade esquentar.
+O ônibus escapou do posto com o tanque pela metade e o retrovisor arrancado, e a Marta reparou numa coisa estranha enquanto olhava pra trás: os repetidores corriam no começo e, depois de alguns metros, ficavam lentos, quase parando. O termômetro do painel marcava catorze graus, e o Kauã lembrou que, no centro, perto dos carros pegando fogo, eles andavam bem mais rápido. A conclusão assustou todo mundo, porque o frio deixava os repetidores lentos e o calor deixava rápidos, e o sol nascia às cinco e quarenta e um. Faltavam menos de duas horas pra cidade esquentar.
 
 Você continuaria dirigindo ou procuraria um esconderijo?
 
@@ -42,7 +42,7 @@ Com o céu clareando, o Bento enfiou o ônibus dentro do túnel de um lava-jato,
 Você deixaria o cachorro entrar no ônibus?
 
 ### EP. 08 — A voz no rádio
-O cachorro ganhou o nome de Pastel e um lenço azul da Dona Zélia, e o dia dentro do túnel passou devagar, com trinta e um graus e repetidores correndo lá fora sem parar. No rádio AM do ônibus, entre os chiados, uma voz de mulher repetia as mesmas coordenadas a cada dez minutos, chamando sobreviventes pra Represa do Rio Manso. O grupo se dividiu na hora, porque a represa era perto e segura, e Ouro Preto era longe e incerta, mas era onde estava a filha do Bento. A discussão parou quando uma das escovas do lava-jato começou a girar sozinha, porque um repetidor tinha encostado no painel de comando.
+O cachorro ganhou o nome de Pastel e um lenço azul da Dona Zélia, e o dia dentro do túnel passou devagar, com trinta e um graus e repetidores correndo lá fora sem parar. No rádio do ônibus, entre os chiados, uma voz de mulher repetia as mesmas coordenadas a cada dez minutos, chamando sobreviventes pra Represa do Rio Manso. O grupo se dividiu na hora, porque a represa era perto e segura, e Ouro Preto era longe e incerta, mas era onde estava a filha do Bento. A discussão parou quando uma das escovas do lava-jato começou a girar sozinha, porque um repetidor tinha encostado no painel de comando.
 
 E você, iria pra represa ou pra Ouro Preto?
 
