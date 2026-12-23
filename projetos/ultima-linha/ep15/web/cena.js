@@ -17,34 +17,51 @@ function anchors() {
   A.pergunta = Wt('voce'); A.mostraria = Wt('mostraria'); A.resto = Wt('resto'); A.end = WORDS[WORDS.length - 1][2];
 }
 
-// ---------- repetidores do frigorífico (avental e touca) ----------
-[['fr1', 'f6'], ['fr2', 'f1'], ['fr3', 'f3']].forEach(([id, b], i) => { CAST[id] = { ...CAST[b], hairStyle: 'chef', capColor: ['#dfe8ee', '#9fb0bc'], top: ['#d8e2e8', '#93a6b4'], topIn: '#7a8c98', pants: [['#4a5a6a', '#2e3a46'], ['#3a4652', '#232c36'], ['#56606a', '#363e46']][i], outfit: 'cozinha', torn: 0, sleeve: null, skin: ['#9fb6ae', '#6c857e'] }; });
+// ---------- copiado do EP. 14 (o mesmo repetidor, a mesma câmara) ----------
+['z1', 'z2', 'z3', 'z4', 'z5', 'z6'].forEach((z, i) => {
+  CAST['fr' + (i + 1)] = { ...CAST[z], hairStyle: i % 3 === 2 ? 'short' : 'touca', capColor: ['#e8eef2', '#aebbc6'], capUp: 8, outfit: undefined, jacket: undefined, shawl: undefined,
+    top: [['#c3cdd6', '#8795a4'], ['#aebfcc', '#718498'], ['#cfd3d2', '#919896']][i % 3], mustache: i === 3, goatee: null, stubble: false };
+});
 
 const MF = 'font-family="MAO"';
 const mao = (x, y, s, size, col = '#1c2a5a', ex = '') => `<text x="${x}" y="${y}" ${MF} font-size="${size}" fill="${col}" stroke="${col}" stroke-width="${(size * 0.028).toFixed(1)}" ${ex}>${s}</text>`;
 
-// geada/gelo por cima de um rosto (cx,cy) raio r
-const gelo = (cx, cy, r, seed) => { const q = rng(seed); q(); let s = ''; for (let i = 0; i < 34; i++) { const a = q() * 6.28, d = r * (0.72 + q() * 0.42), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 1.05, k = 4 + q() * r * 0.09; s += `<path d="M${x},${y - k} L${x + k * 0.5},${y} L${x},${y + k * 1.6} L${x - k * 0.5},${y} Z" fill="#eafaff" opacity=".85"/>`; } return s; };
-// lanterna coberta de papel vermelho
-const luzVerm = (x, y, x2, y2, w, op) => { const d = Math.atan2(y2 - y, x2 - x), nx = -Math.sin(d) * w, ny = Math.cos(d) * w; return `<path d="M${x},${y} L${x2 + nx},${y2 + ny} L${x2 - nx},${y2 - ny} Z" fill="#ff4a3a" opacity="${op}" style="mix-blend-mode:screen"/><ellipse cx="${x2}" cy="${y2}" rx="${w * 1.1}" ry="${w * 1.2}" fill="#ff4a3a" opacity="${op * 0.8}" style="mix-blend-mode:screen"/>`; };
-
-// ---------- 1. câmara fria ----------
-SETS.camara = { ref: { x: 540, y: 960 }, grade: '#1a3a5a', draw: (t, c, o) => {
-  const { P, R, S, G, T, DEFS, glow } = window.CID;
-  let s = DEFS + R(-900, -900, 2900, 3900, '#5f7f9a', 0);
-  s += S([...Array(16)].map((_, i) => `M${-700 + i * 170},-200 V1250`).join(' '), '#4c6a86', 7) + R(-900, -900, 2900, 1140, '#3c566e', 6);
-  // evaporador com ventiladores
-  s += R(190, 250, 700, 190, '#a9bcc9', 8, 24); for (const x of [360, 720]) s += `<circle cx="${x}" cy="345" r="74" fill="#2a3a48" stroke="${INK}" stroke-width="7"/><g transform="translate(${x},345) rotate(${t * 260})"><path d="M0,0 L60,-18 L52,22 Z M0,0 L-14,60 L-46,34 Z M0,0 L-46,-44 L-4,-62 Z" fill="#8fa3b4"/></g>`;
-  // trilho e ganchos
-  s += S('M-900,520 H2000', INK, 26) + S('M-900,520 H2000', '#c3cdd6', 14) + [0, 1, 2, 3, 4, 5, 6].map(i => { const x = 40 + i * 175; return S(`M${x},524 V590 q0,34 26,30 q18,-4 14,-24`, '#c3cdd6', 9); }).join('');
-  // prateleiras com caixas
-  for (const bx of [-190, 990]) for (let j = 0; j < 4; j++) { const y = 660 + j * 170; s += R(bx - 20, y + 118, 320, 20, '#7c8c9a', 5); for (let k = 0; k < 2; k++) s += R(bx + k * 140, y + 10 + (j + k) % 2 * 20, 126, 108 - (j + k) % 2 * 20, '#b39a74', 6, 6) + R(bx + k * 140 + 46, y + 10 + (j + k) % 2 * 20, 34, 34, '#e8ddc0', 3); }
-  s += P('M-900,1250 H2000 V3200 H-900 Z', '#8ca6bb', 7) + S('M-900,1420 H2000 M-900,1750 H2000', '#728ca3', 6);
-  // fileira do fundo
-  for (let i = 0; i < 8; i++) { const x = 60 + i * 140 + (i % 2) * 24; s += drawChar({ who: 'fr' + (1 + i % 3), x, y: 1070 + (i % 3) * 14, scale: 0.34, t: 0, detail: false, light: { dir: [0, -1], rim: '#cfefff', rimW: 7 }, pose: { ...POSES.idle, head: (i % 3 - 1) * 7 }, face: { closed: false, mouth: 0.1, blink: 0 } }); }
-  s += R(-900, 620, 2900, 760, '#cfe8ff', 0, 0, 'opacity=".12"');
-  // bafo de frio
-  for (let i = 0; i < 9; i++) { const q = (t * 0.06 + i / 9) % 1; s += glow(-200 + q * 1500, 1260 + (i % 3) * 70, 260, 'wh', 0.22, 80); }
+const mancha = (x, y, r, op = 0.6) => `<g style="mix-blend-mode:screen">${window.CID.glow(x, y, r, 'rd', op)}</g>`;
+// vapor de respiração / névoa fria rente ao chão
+const nevoa = (t, y, n, seed, op = 0.16) => { const r = rng(seed); r(); let s = ''; for (let i = 0; i < n; i++) { const x = -700 + ((r() * 2500 + t * (10 + r() * 24)) % 2500), yy = y + (r() - 0.5) * 120, rx = 220 + r() * 220; s += `<ellipse cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" rx="${rx}" ry="${50 + r() * 40}" fill="url(#cg_wh)" opacity="${(op * Math.sin(clamp((x + 700) / 2500) * Math.PI)).toFixed(2)}"/>`; } return s; };
+// avental de trabalho (coordenadas do boneco: quadril em 0,0)
+const avental = (x, y, s, mancha_ = 0) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-46,-232 Q0,-300 46,-232" fill="none" stroke="#2f5f74" stroke-width="12"/><path d="M-58,-232 H58 L66,-96 H92 L106,170 Q0,196 -106,170 L-92,-96 H-66 Z" fill="#4f93a8" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-92,-96 H92" stroke="#2f5f74" stroke-width="16"/><path d="M-44,-20 H44 V44 Q0,56 -44,44 Z" fill="none" stroke="#2f5f74" stroke-width="7"/><path d="M-70,-60 Q-82,60 -76,150 M64,110 l16,44" fill="none" stroke="#bfe6f2" stroke-width="7" stroke-linecap="round" opacity=".7"/></g>`;
+// gelo por cima de um repetidor (mesma origem/escala): touca de geada, ombros, pingentes. Não cobre os olhos (y -457..-407).
+const geada = (x, y, s, seed, fino = true) => { const r = rng(seed + 3); r(); let g = '';
+  const placa = d => `<path d="${d}" fill="#eaf8ff" stroke="#7fb4d4" stroke-width="5" stroke-linejoin="round" opacity=".93"/>`;
+  g += placa('M-104,-508 Q-76,-566 -10,-562 Q70,-570 106,-510 L86,-504 L78,-482 L66,-506 L34,-500 L24,-484 L12,-504 L-36,-500 L-48,-474 L-60,-502 Z');
+  g += placa('M-150,-262 Q-96,-312 -52,-276 L-66,-250 L-78,-206 L-90,-250 L-112,-240 L-122,-202 L-134,-242 Z') + placa('M150,-262 Q96,-312 52,-276 L64,-250 L76,-200 L90,-248 L110,-240 L122,-206 L134,-244 Z');
+  if (fino) { g += placa('M-96,-396 q14,18 6,40 l-6,26 l-8,-34 Z') + placa('M94,-392 q-14,18 -6,40 l8,22 l8,-36 Z') + placa('M-36,-308 l10,4 l-4,30 Z M12,-304 l12,-2 l-5,38 Z');
+    for (let i = 0; i < 46; i++) { const u = r(), v = r(); const hx = (u - 0.5) * 190, hy = v < 0.5 ? -520 + v * 90 : -255 + (v - 0.5) * 420; g += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(2 + r() * 6).toFixed(1)}" fill="#fff" opacity="${(0.45 + r() * 0.5).toFixed(2)}"/>`; } }
+  return `<g transform="translate(${x},${y}) scale(${s})">${g}</g>`; };
+// repetidor congelado em pé: nada nele se mexe (sem t nas poses, sem piscar)
+const parado = (i, x, y, s, o = {}) => drawChar({ who: 'fr' + (i % 6 + 1), x, y, scale: s, t: 0, detail: o.detail, legs: o.legs ?? true, light: o.light || { dir: [-0.6, -0.6], rim: '#cfefff', rimW: 9 },
+  pose: { ...POSES.idle, head: ((i * 7) % 5 - 2) * 1.6, uaL: 5, faL: -3, uaR: -5, faR: 3 }, face: { blink: o.blink || 0, look: o.look || [0, 0], turn: o.turn || 0, wide: o.wide ?? 0.25, mouth: o.mouth ?? ((i % 3) ? 0 : 0.15), brow: 'neutral' } })
+  + avental(x, y, s) + geada(x, y, s, i, o.fino ?? s > 0.3);
+// ---------- câmara fria ----------
+SETS.camara = { ref: { x: 540, y: 960 }, grade: '#123a5a', draw: (t, c, o) => {
+  const { R, S, P, T, DEFS, glow } = window.CID;
+  let s = DEFS + R(-900, -900, 2900, 3900, '#23384c', 0);
+  s += S([...Array(20)].map((_, i) => `M${-860 + i * 150},-100 V1010`).join(' '), '#182a3b', 9) + S('M-900,330 H2000 M-900,700 H2000', '#2f4a62', 6);
+  s += R(-900, -900, 2900, 1040, '#131f2e', 8);
+  for (const x of [40, 640]) { s += obj(rect(x, 140, 400, 130, 22), '#8496a6', '#566676', 12); for (const fx of [x + 105, x + 295]) s += `<circle cx="${fx}" cy="205" r="48" fill="#1c2a3a" stroke="${INK}" stroke-width="6"/><path d="M${fx - 40},205 H${fx + 40} M${fx},165 V245" stroke="#4b5d70" stroke-width="8"/>`;
+    s += S([...Array(9)].map((_, i) => `M${x + 30 + i * 42},272 l6,${26 + (i * 37) % 40}`).join(' '), '#dff4ff', 10, 'opacity=".85"'); }
+  s += S('M-900,370 H2000', INK, 26) + S('M-900,370 H2000', '#8b9bab', 13);
+  for (let x = -760; x < 1900; x += 190) s += S(`M${x},378 v54 q0,30 -24,30 q-18,0 -16,-18`, '#9fb0c0', 9);
+  // prateleiras com caixas encostadas na parede do fundo
+  for (let u = 0; u < 6; u++) { const x = -790 + u * 450;
+    for (let n = 0; n < 3; n++) { const y = 990 - n * 140; let bx = x + 16;
+      for (let k = 0; k < 3; k++) { const r = rng(u * 17 + n * 5 + k + 2); r(); const w = 76 + r() * 30, h = 58 + r() * 48; if (r() > 0.14) s += R(bx, y - h, Math.min(w, x + 330 - bx), h, ['#7f6a4c', '#56738a', '#6a5a46'][(u + n + k) % 3], 5, 4) + R(bx + 16, y - h * 0.68, w * 0.45, 16, '#c9d4da', 0); bx += w + 8; }
+      s += R(x, y, 340, 16, '#8b9bab', 5); }
+    s += S(`M${x + 6},580 V1010 M${x + 334},580 V1010`, INK, 20) + S(`M${x + 6},580 V1010 M${x + 334},580 V1010`, '#8b9bab', 10); }
+  if (o.relogio) { s += obj(rect(400, 440, 280, 130, 16), '#d9e2e8', '#98a6b2', 10) + R(422, 462, 236, 86, '#10202c', 5, 8) + T(540, 530, '03:12', 68, '#7dffb0'); }
+  s += P('M-900,1010 H2000 V3200 H-900 Z', '#4a6478', 8) + S([...Array(17)].map((_, i) => `M${540 + (i - 8) * 130},1012 L${540 + (i - 8) * 420},3000`).join(' '), '#385064', 6) + S('M-900,1120 H2000 M-900,1330 H2000 M-900,1660 H2000', '#385064', 6);
+  s += `<path d="M120,1420 l170,-22 M660,1270 l150,12 M380,1760 l260,-30" stroke="#cfeaff" stroke-width="12" stroke-linecap="round" opacity=".35" fill="none"/>`;
   return s; } };
 
 // ---------- 2. porta de carga (fora, madrugada) ----------
@@ -178,14 +195,11 @@ function buildShots() {
   const T2 = A.eles - 0.2, T3 = A.volta - 0.18, T4 = A.encontrou - 0.1, T5 = A.ligado - 0.15, T6 = A.ao - 0.15, T7 = A.quem - 0.2, T8 = A.mecanico - 0.14, T9 = A.nome - 0.08, T10 = A.caminhao - 0.12, T11 = A.valter3 - 0.1, T12 = A.pergunta - 0.18;
 
   SHOTS = [
-    // 1 — o repetidor pisca e não dá um passo
-    { id: 'pisca', t0: 0, set: 'camara', dis: 0, cam: t => camKeys([[0, 560, 790, 1.62], [A.piscou, 545, 745, 2.25], [A.mas, 545, 750, 2.3], [A.passo, 540, 940, 1.18], [T2 + 0.5, 540, 950, 1.14]], t),
-      over: t => { const bl = Math.sin(clamp((t - A.piscou + 0.04) / 0.42) * Math.PI);
-        let s = drawChar({ who: 'fr1', x: 540, y: 1085, scale: 0.74, t: 0, legs: true, light: frio, pose: { ...POSES.idle, head: 3 }, face: { look: [lerp(0, 0.5, vai(A.piscou + 0.45, A.piscou + 0.7, t)), 0], blink: bl, closed: bl > 0.6, mouth: 0.15, brow: 'neutral' } });
-        s += gelo(542, 762, 82, 9);
-        s += luzVerm(-150, 1350, 545, 780, 150, 0.2 + 0.04 * Math.sin(t * 3));
-        // ombro e gorro da Nina em primeiro plano
-        return s; }, labels: [[0.15, 'CÂMARA FRIA']] },
+    // 1 — o mesmo rosto do fim do EP. 14: pisca, mas não dá um passo
+    { id: 'pisca', t0: 0, set: 'camara', dis: 0, cam: t => camKeys([[0, 540, 800, 2.9], [A.mas, 540, 800, 2.75], [A.passo + 0.3, 540, 1040, 1.2], [T2 + 0.5, 540, 1050, 1.15]], t), o: () => ({}),
+      over: t => { const d = t - (A.piscou + 0.02), bl = d < 0 || d > 0.42 ? 0 : d < 0.14 ? d / 0.14 : d < 0.24 ? 1 : 1 - (d - 0.24) / 0.18;
+        const fundo = vai(A.mas, A.passo, t) > 0 ? parado(3, 130, 1080, 0.46) + parado(2, 960, 1090, 0.48) + parado(4, 280, 1010, 0.36) + parado(5, 800, 1010, 0.36) : '';
+        return fundo + parado(0, 540, 1322, 1.3, { wide: 0.7, mouth: 0.12, blink: bl }) + mancha(540 + Math.sin(t * 23) * 7, 765 + Math.sin(t * 19) * 5, 300, 0.55) + nevoa(t, 1700, 6, 41, 0.16); }, labels: [[0.15, 'CÂMARA FRIA']] },
     // 2 — saem com as caixas pela porta de carga
     { id: 'carga', t0: T2, set: 'carga', dis: 0.45, cam: t => camKeys([[T2, 540, 960, 1.22], [A.caixas, 540, 1010, 1.12], [A.carga, 540, 940, 1.04], [T3 + 0.45, 540, 930, 1.02]], t),
       over: t => { const k = clamp((t - T2) / (T3 + 0.4 - T2)), passo = (f) => mix(POSES.walkA, POSES.walkB, (Math.sin(t * 8 + f) + 1) / 2);

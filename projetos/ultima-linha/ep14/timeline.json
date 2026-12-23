@@ -1,56 +1,56 @@
 {
  "A": {
-  "tres": 0.33,
-  "bento": 1.66,
-  "nina": 2.43,
-  "kaua": 3.16,
-  "pastel": 3.85,
-  "entraram": 4.26,
-  "frigorifico": 4.99,
-  "porta": 5.95,
-  "carga": 6.54,
-  "lanternas": 7.64,
-  "cobertas": 8.18,
-  "papel": 8.96,
-  "vermelho": 9.32,
-  "pra": 9.82,
-  "ninguem": 10.1,
-  "luz": 11.01,
-  "fora": 11.52,
-  "dentro": 12.31,
-  "camara": 12.95,
-  "quarenta": 14.05,
-  "repetidores": 14.55,
-  "parados": 15.18,
-  "cobertos": 16.32,
-  "gelo": 17.05,
-  "aventais": 18.47,
-  "trabalho": 19.2,
-  "lado": 20.38,
-  "esperassem": 21.85,
-  "turno": 22.62,
-  "comecar": 22.99,
-  "eles": 23.92,
-  "seis": 24.74,
-  "carne": 25.7,
-  "duas": 26.79,
-  "leite": 27.34,
-  "passando": 28.39,
-  "corpos": 29.48,
-  "respirar": 30.62,
-  "fundo": 31.12,
-  "viagem": 32.6,
-  "nina2": 33.42,
-  "iluminou": 33.74,
-  "rosto": 34.47,
-  "coberto": 34.84,
-  "viu": 36.03,
-  "piscar": 37.03,
-  "pergunta": 37.92,
-  "voltaria": 38.24,
-  "buscar": 39.01,
-  "caixa": 40.02,
-  "end": 40.41
+  "tres": 0.38,
+  "bento": 1.62,
+  "nina": 2.48,
+  "kaua": 3.3,
+  "pastel": 4.12,
+  "entraram": 4.46,
+  "frigorifico": 5.28,
+  "porta": 6.32,
+  "carga": 6.9,
+  "lanternas": 8.06,
+  "cobertas": 8.7,
+  "papel": 9.58,
+  "vermelho": 9.9,
+  "pra": 10.58,
+  "ninguem": 10.9,
+  "luz": 11.8,
+  "fora": 12.2,
+  "dentro": 12.84,
+  "camara": 13.26,
+  "quarenta": 14.68,
+  "repetidores": 15.28,
+  "parados": 16.06,
+  "cobertos": 17.74,
+  "gelo": 18.62,
+  "aventais": 20.28,
+  "trabalho": 20.86,
+  "lado": 22.24,
+  "esperassem": 23.92,
+  "turno": 24.62,
+  "comecar": 24.9,
+  "eles": 25.58,
+  "seis": 26.32,
+  "carne": 27.4,
+  "duas": 28.92,
+  "leite": 29.46,
+  "passando": 30.5,
+  "corpos": 31.56,
+  "respirar": 32.96,
+  "fundo": 33.54,
+  "viagem": 35.08,
+  "nina2": 36.04,
+  "iluminou": 36.34,
+  "rosto": 36.98,
+  "coberto": 37.38,
+  "viu": 39.06,
+  "piscar": 39.92,
+  "pergunta": 41.08,
+  "voltaria": 41.38,
+  "buscar": 42.16,
+  "caixa": 43,
+  "end": 43.64
  },
  "shots": [
   {
@@ -58,87 +58,87 @@
    "t0": 0,
    "dis": 0,
    "labels": [
-    0.33
+    0.38
    ]
   },
   {
    "id": "porta",
-   "t0": 4.109999999999999,
+   "t0": 4.31,
    "dis": 0.45,
    "labels": [
-    4.99
+    5.28
    ]
   },
   {
    "id": "papel",
-   "t0": 7.04,
+   "t0": 7.460000000000001,
    "dis": 0.55,
    "labels": [
-    9.32
+    9.9
    ]
   },
   {
    "id": "fresta",
-   "t0": 9.67,
+   "t0": 10.43,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "camara",
-   "t0": 12.110000000000001,
+   "t0": 12.64,
    "dis": 0.6,
    "labels": [
-    14.05
+    14.68
    ]
   },
   {
    "id": "gelo",
-   "t0": 16.12,
+   "t0": 17.54,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "turno",
-   "t0": 19.93,
+   "t0": 21.79,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "caixas",
-   "t0": 23.770000000000003,
+   "t0": 25.43,
    "dis": 0.5,
    "labels": [
-    24.74,
-    26.79
+    26.32,
+    28.92
    ]
   },
   {
    "id": "corredor",
-   "t0": 28.240000000000002,
+   "t0": 30.35,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "viagem",
-   "t0": 32.15,
+   "t0": 34.629999999999995,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "rosto",
-   "t0": 34.269999999999996,
+   "t0": 36.779999999999994,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "piscou",
-   "t0": 35.910000000000004,
+   "t0": 38.940000000000005,
    "dis": 0,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 37.77,
+   "t0": 40.93,
    "dis": 0.5,
    "labels": []
   }

@@ -8,10 +8,10 @@ function motion() { return {
     camara: { tipo: 'fresta', d: 0.55, y: 800 },
     gelo: { tipo: 'facho', d: 0.5, lado: 1 },
     turno: { tipo: 'dissolve', d: 0.45 },
-    caixas: { tipo: 'enrolar', d: 0.6, op: { d: 0.27 } },
+    caixas: { tipo: 'dissolve', d: 0.45 },
     corredor: { tipo: 'dissolve', d: 0.45 },
     viagem: { tipo: 'dissolve', d: 0.55 },
-    rosto: { tipo: 'facho', d: 0.5, modo: 'cheio', w: [514, 859] },   // o cone sai da lanterna da Nina
+    rosto: { tipo: 'dissolve', d: 0.45 },
     piscou: { tipo: 'corte', d: 0 },
     pergunta: { tipo: 'dissolve', d: 0.5 },
   },

@@ -11,7 +11,7 @@
   "origem": "cue:abre"
  },
  {
-  "t": 0.3,
+  "t": 0.35,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -22,7 +22,7 @@
   "origem": "rotulo:03:00"
  },
  {
-  "t": 4.11,
+  "t": 4.31,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -33,7 +33,7 @@
   "origem": "trans:porta"
  },
  {
-  "t": 5.95,
+  "t": 6.32,
   "som": "@porta_aco",
   "ganho": 1,
   "d": 0.7,
@@ -44,7 +44,7 @@
   "origem": "cue:poeira"
  },
  {
-  "t": 7.04,
+  "t": 7.46,
   "som": "porta_aco",
   "ganho": 0.55,
   "d": 0.6,
@@ -57,7 +57,7 @@
   "origem": "trans:papel"
  },
  {
-  "t": 7.64,
+  "t": 8.06,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -68,7 +68,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 9.29,
+  "t": 9.87,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -79,7 +79,7 @@
   "origem": "rotulo:PAPEL VERMELHO"
  },
  {
-  "t": 9.67,
+  "t": 10.43,
   "som": "papel",
   "ganho": 1,
   "d": 0.55,
@@ -90,7 +90,7 @@
   "origem": "trans:fresta"
  },
  {
-  "t": 12.11,
+  "t": 12.64,
   "som": "fresta_luz",
   "ganho": 1,
   "d": 0.55,
@@ -101,7 +101,7 @@
   "origem": "trans:camara"
  },
  {
-  "t": 14.02,
+  "t": 14.65,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -112,7 +112,7 @@
   "origem": "rotulo:40 REPETIDORES"
  },
  {
-  "t": 16.12,
+  "t": 17.54,
   "som": "varrida",
   "ganho": 1,
   "d": 0.5,
@@ -123,7 +123,7 @@
   "origem": "trans:gelo"
  },
  {
-  "t": 17.05,
+  "t": 18.62,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -134,7 +134,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 19.93,
+  "t": 21.79,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -145,7 +145,7 @@
   "origem": "trans:turno"
  },
  {
-  "t": 22.62,
+  "t": 24.62,
   "som": "@tique",
   "ganho": 1,
   "d": 1,
@@ -156,20 +156,18 @@
   "origem": "cue:anel"
  },
  {
-  "t": 23.77,
-  "som": "porta_aco",
-  "ganho": 0.55,
-  "d": 0.6,
+  "t": 25.43,
+  "som": "sopro",
+  "ganho": 0.7,
+  "d": 0.45,
   "tom": null,
   "pan": null,
-  "tipo": "enrolar",
-  "op": {
-   "d": 0.27
-  },
+  "tipo": "dissolve",
+  "op": {},
   "origem": "trans:caixas"
  },
  {
-  "t": 24.71,
+  "t": 26.29,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -180,7 +178,7 @@
   "origem": "rotulo:6 DE CARNE"
  },
  {
-  "t": 26.76,
+  "t": 28.89,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -191,7 +189,7 @@
   "origem": "rotulo:2 DE LEITE"
  },
  {
-  "t": 28.24,
+  "t": 30.35,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -202,7 +200,7 @@
   "origem": "trans:corredor"
  },
  {
-  "t": 29.48,
+  "t": 31.56,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -213,7 +211,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 30.62,
+  "t": 32.96,
   "som": "@respiracao",
   "ganho": 1,
   "d": 0.45,
@@ -224,7 +222,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 32.15,
+  "t": 34.63,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.55,
@@ -235,18 +233,18 @@
   "origem": "trans:viagem"
  },
  {
-  "t": 34.27,
-  "som": "varrida",
-  "ganho": 1,
-  "d": 0.5,
+  "t": 36.78,
+  "som": "sopro",
+  "ganho": 0.7,
+  "d": 0.45,
   "tom": null,
   "pan": null,
-  "tipo": "facho",
+  "tipo": "dissolve",
   "op": {},
   "origem": "trans:rosto"
  },
  {
-  "t": 37.77,
+  "t": 40.93,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.5,
@@ -257,7 +255,7 @@
   "origem": "trans:pergunta"
  },
  {
-  "t": 40.02,
+  "t": 43,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,

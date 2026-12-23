@@ -50,12 +50,12 @@ SETS.frigo = { ref: { x: 540, y: 960 }, grade: '#141c46', draw: (t, c, o) => {
   const { R, S, P, T, DEFS, glow, moon } = window.CID; const ab = o.aberta || 0;
   let s = DEFS + sky(-900, -900, 2900, 2300) + moon(900, 210, 52) + `<g transform="translate(-200,760) scale(.55)">${cityRow(t, 0, '#19224a')}</g>`;
   s += obj(rect(-500, 380, 2100, 1010), '#a9b7c4', '#6d7b8c', 20) + S([...Array(14)].map((_, i) => `M${-430 + i * 150},400 V1380`).join(' '), '#5b687a', 7) + R(-520, 340, 2140, 56, '#4a5668', 7);
-  s += R(190, 440, 700, 150, '#16324f', 8, 14) + T(540, 545, 'FRIGORÍFICO', 82, '#dff2ff', 'letter-spacing="4"');
+  s += R(270, 510, 540, 140, '#16324f', 8, 14) + T(540, 604, 'FRIGORÍFICO', 62, '#dff2ff', 'letter-spacing="4"');
   // vão e porta de enrolar
-  s += R(230, 660, 620, 730, '#05070d', 0) + mancha(540, 1180, 330, 0.55 * ab);
-  const h = 730 * (1 - ab * 0.94);
-  s += `<clipPath id="cPorta"><rect x="230" y="660" width="620" height="730"/></clipPath><g clip-path="url(#cPorta)">${R(230, 660 + h - 730, 620, 730, '#7b8794', 6)}${S([...Array(12)].map((_, i) => `M230,${660 + h - 730 + i * 62} H850`).join(' '), '#4d5864', 8)}${R(230, 660 + h - 40, 620, 40, '#e8b62a', 6)}${S([...Array(9)].map((_, i) => `M${250 + i * 74},${660 + h - 40} l30,40`).join(' '), INK, 12)}</g>`;
-  s += S('M224,1390 V652 H856 V1390', INK, 34) + S('M224,1390 V652 H856 V1390', '#d9a92a', 18);
+  s += R(230, 720, 620, 670, '#05070d', 0) + mancha(540, 1180, 330, 0.55 * ab);
+  const h = 670 * (1 - ab * 0.94);
+  s += `<clipPath id="cPorta"><rect x="230" y="720" width="620" height="670"/></clipPath><g clip-path="url(#cPorta)">${R(230, 720 + h - 670, 620, 670, '#7b8794', 6)}${S([...Array(12)].map((_, i) => `M230,${720 + h - 670 + i * 56} H850`).join(' '), '#4d5864', 8)}${R(230, 720 + h - 40, 620, 40, '#e8b62a', 6)}${S([...Array(9)].map((_, i) => `M${250 + i * 74},${720 + h - 40} l30,40`).join(' '), INK, 12)}</g>`;
+  s += S('M224,1390 V712 H856 V1390', INK, 34) + S('M224,1390 V712 H856 V1390', '#d9a92a', 18);
   s += P('M-900,1390 H2000 V3200 H-900 Z', '#2b3048', 8) + S('M-900,1520 H2000 M-900,1800 H2000', '#20243a', 7) + S('M180,1400 L40,1900 M900,1400 L1040,1900', '#c9a93a', 14, 'opacity=".45"');
   s += obj(rect(40, 1190, 130, 200, 14), '#3f6a5a', '#28463a', 10) + obj(rect(880, 1230, 170, 160, 10), '#8a6a44', '#5a432a', 10);
   return s + nevoa(t, 1370, 8, 21, 0.14); } };
@@ -70,6 +70,12 @@ SETS.camara = { ref: { x: 540, y: 960 }, grade: '#123a5a', draw: (t, c, o) => {
     s += S([...Array(9)].map((_, i) => `M${x + 30 + i * 42},272 l6,${26 + (i * 37) % 40}`).join(' '), '#dff4ff', 10, 'opacity=".85"'); }
   s += S('M-900,370 H2000', INK, 26) + S('M-900,370 H2000', '#8b9bab', 13);
   for (let x = -760; x < 1900; x += 190) s += S(`M${x},378 v54 q0,30 -24,30 q-18,0 -16,-18`, '#9fb0c0', 9);
+  // prateleiras com caixas encostadas na parede do fundo
+  for (let u = 0; u < 6; u++) { const x = -790 + u * 450;
+    for (let n = 0; n < 3; n++) { const y = 990 - n * 140; let bx = x + 16;
+      for (let k = 0; k < 3; k++) { const r = rng(u * 17 + n * 5 + k + 2); r(); const w = 76 + r() * 30, h = 58 + r() * 48; if (r() > 0.14) s += R(bx, y - h, Math.min(w, x + 330 - bx), h, ['#7f6a4c', '#56738a', '#6a5a46'][(u + n + k) % 3], 5, 4) + R(bx + 16, y - h * 0.68, w * 0.45, 16, '#c9d4da', 0); bx += w + 8; }
+      s += R(x, y, 340, 16, '#8b9bab', 5); }
+    s += S(`M${x + 6},580 V1010 M${x + 334},580 V1010`, INK, 20) + S(`M${x + 6},580 V1010 M${x + 334},580 V1010`, '#8b9bab', 10); }
   if (o.relogio) { s += obj(rect(400, 440, 280, 130, 16), '#d9e2e8', '#98a6b2', 10) + R(422, 462, 236, 86, '#10202c', 5, 8) + T(540, 530, '03:12', 68, '#7dffb0'); }
   s += P('M-900,1010 H2000 V3200 H-900 Z', '#4a6478', 8) + S([...Array(17)].map((_, i) => `M${540 + (i - 8) * 130},1012 L${540 + (i - 8) * 420},3000`).join(' '), '#385064', 6) + S('M-900,1120 H2000 M-900,1330 H2000 M-900,1660 H2000', '#385064', 6);
   s += `<path d="M120,1420 l170,-22 M660,1270 l150,12 M380,1760 l260,-30" stroke="#cfeaff" stroke-width="12" stroke-linecap="round" opacity=".35" fill="none"/>`;
@@ -96,7 +102,7 @@ function buildShots() {
 
   SHOTS = [
     // 1 — os quatro chegam, um por nome
-    { id: 'chegada', t0: 0, set: 'frigo', dis: 0, cam: t => camKeys([[0, 540, 860, 0.98], [A.bento, 500, 1170, 1.34], [T2 + 0.5, 590, 1175, 1.46]], t), o: () => ({ aberta: 0 }),
+    { id: 'chegada', t0: 0, set: 'frigo', dis: 0, cam: t => camKeys([[0, 540, 860, 0.98], [A.bento, 500, 1085, 1.32], [T2 + 0.5, 590, 1085, 1.36]], t), o: () => ({ aberta: 0 }),
       over: t => { const entra = (a, x0, x1) => { const k = clamp((t - a + 0.55) / 0.75); return { x: lerp(x0, x1, easeOut(k)), k }; };
         const b = entra(A.bento, -250, 330), n = entra(A.nina, -330, 545), ka = entra(A.kaua, -300, 760), pa = entra(A.pastel, -200, 935);
         const ps = (e, f) => e.k < 1 ? anda(t, f) : P('idle', t, f);
@@ -105,19 +111,19 @@ function buildShots() {
           vivo(t, 'kaua', ka.x, 1200, 0.45, { light: LL, pose: ps(ka, 4), ang: 14, len: 280, face: { turn: 0.2 + 0.4 * Math.sin(t * 4), look: [Math.sin(t * 4), -0.3], wide: 0.5, brow: 'fear' } }) +
           cao(t, pa.x, 1400, 0.5, { pose: pa.k < 1 ? 'correndo' : 'sentado', rabo: 1 }); }, labels: [[A.tres, '03:00']] },
     // 2 — a porta de carga sobe e eles entram
-    { id: 'porta', t0: T2, set: 'frigo', dis: 0.45, cam: t => camKeys([[T2, 540, 1010, 1.15], [A.porta, 540, 1110, 1.34], [T3 + 0.4, 540, 1140, 1.55]], t), o: t => ({ aberta: vai(T2 + 0.1, A.porta, t) }),
+    { id: 'porta', t0: T2, set: 'frigo', dis: 0.45, cam: t => camKeys([[T2, 540, 1010, 1.15], [A.porta, 540, 1085, 1.3], [T3 + 0.4, 540, 1085, 1.34]], t), o: t => ({ aberta: vai(T2 + 0.1, A.porta, t) }),
       over: t => { const k = vai(A.porta - 0.2, T3 + 0.3, t);
         return vivo(t, 'bento', lerp(250, 370, k), 1190, lerp(0.46, 0.4, k), { pose: anda(t, 0), face: { turn: 0.5, look: [0.8, 0] }, ang: -6, len: 320 }) +
           vivo(t, 'kaua', lerp(820, 690, k), 1190, lerp(0.45, 0.39, k), { flip: true, light: LV, pose: anda(t, 3), face: { turn: 0.5, look: [0.8, 0], wide: 0.4 }, ang: -6, len: 300 }) +
           vivo(t, 'nina', lerp(520, 540, k), 1205, lerp(0.47, 0.38, k), { pose: anda(t, 1.5), face: { turn: lerp(-0.4, 0.3, k), look: [lerp(-0.7, 0.3, k), 0] }, hx: 130, ang: -10, len: 260 }) +
-          cao(t, lerp(110, 420, k), lerp(1420, 1385, k), 0.45, { pose: 'correndo' }); }, labels: [[A.frigorifico, 'PORTA DE CARGA']] },
+          cao(t, lerp(270, 450, k), lerp(1420, 1385, k), 0.45, { pose: 'correndo' }); }, labels: [[A.frigorifico, 'PORTA DE CARGA']] },
     // 3 — papel vermelho na boca da lanterna
     { id: 'papel', t0: T3, set: 'camara', dis: 0.55, cam: t => camKeys([[T3, 590, 900, 1.75], [A.papel, 620, 920, 2.05], [T4 + 0.4, 625, 912, 2.2]], t), o: () => ({}),
       over: t => { const k = vai(A.papel - 0.3, A.vermelho, t), x = 480, y = 1150, s = 0.85, hx = 150, hy = -250;
         const lx = x + (hx + 100) * s, ly = y + (hy + 16) * s;
         return `<rect x="-900" y="-900" width="2900" height="3900" fill="#050816" opacity=".35"/>` +
-          vivo(t, 'nina', x, y, s, { hx, hy, papel: k, facho: 0, pose: { ...P('idle', t, 0, { head: 8 }), ...RIG.arm('L', lerp(150, 235, k), lerp(-360, -265, k)) }, light: k > 0.5 ? LV : LL, face: { turn: 0.55, look: [0.8, 0.4], brow: 'neutral', mouth: 0.05 } }) +
-          (k < 0.85 ? facho(lx, ly, 2, 560, (1 - k) * 0.55).replace(new RegExp(RED, 'g'), '#fff0b8') : facho(lx, ly, 2, 620, vai(0.85, 1, k))) + mancha(lx, ly, 190, 0.8 * k); }, labels: [[A.vermelho, 'PAPEL VERMELHO']] },
+          vivo(t, 'nina', x, y, s, { hx, hy, papel: 1, facho: 0, pose: { ...P('idle', t, 0, { head: 8 }), ...RIG.arm('L', lerp(150, 235, k), lerp(-360, -265, k)) }, light: LV, face: { turn: 0.55, look: [0.8, 0.4], brow: 'neutral', mouth: 0.05 } }) +
+          facho(lx, ly, 2, 620, 0.75 + 0.25 * k) + mancha(lx, ly, 190, 0.8); }, labels: [[A.vermelho, 'PAPEL VERMELHO']] },
     // 4 — Kauã abafa a lanterna com o papel: a fresta da porta dá pra rua
     { id: 'fresta', t0: T4, set: 'camara', dis: 0.45, cam: t => camKeys([[T4, 560, 960, 1.4], [A.luz, 590, 965, 1.52], [T5 + 0.4, 600, 960, 1.6]], t), o: () => ({}),
       over: t => { const tapa = vai(A.pra, A.luz + 0.1, t), olha = vai(A.fora - 0.25, A.fora + 0.1, t), x = 410, y = 1110, s = 0.66, hx = 170, hy = -175;
@@ -160,7 +166,7 @@ function buildShots() {
         const leva = (who, x, f, face, txt) => { const q = passo(f); return drawChar({ who, x, y: 1045, scale: 0.56, t, detail: true, light: LV, pose: { ...q, ...RIG.arm('L', -92, -92), ...RIG.arm('R', 92, -92), front: 1, torso: 2 }, face: { blink: blinkAt(t, f), breath: 0.25 * p, ...face } }) + caixa(x, 1045 - 52 * 0.56, 150, txt, txt === 'CARNE' ? ['#9fc0d4', '#62849c'] : ['#d8b274', '#96743f']); };
         const xb = lerp(230, 410, k), xk = lerp(560, 720, k);
         s += leva('bento', xb, 0.3, { turn: 0.5, look: [0.8, -0.1], brow: 'worry', mouth: 0 }, 'CARNE') + leva('kaua', xk, 1.3, { turn: lerp(0.5, -0.1, 1 - p), look: [lerp(0.2, 0.9, 1 - p), -0.4], brow: 'fear', wide: 0.8, mouth: 0, sweat: 0.6 }, 'LEITE');
-        s += cao(t, lerp(70, 210, k), 1262, 0.56, { pose: p > 0.5 ? 'em pe' : 'sentado', rabo: 0 });
+        s += cao(t, lerp(300, 430, k), 1335, 0.46, { pose: p > 0.5 ? 'em pe' : 'sentado', rabo: 0 });
         return s + mancha(lerp(300, 800, k), 760, 260, 0.45) + nevoa(t, 1300, 7, 74, 0.17); }, labels: [] },
     // 10 — última viagem: a Nina vira a lanterna
     { id: 'viagem', t0: T10, set: 'camara', dis: 0.55, cam: t => camKeys([[T10, 470, 900, 1.3], [A.nina2, 480, 890, 1.45], [A.iluminou + 0.3, 610, 880, 1.3], [T11 + 0.4, 680, 870, 1.38]], t), o: () => ({}),
