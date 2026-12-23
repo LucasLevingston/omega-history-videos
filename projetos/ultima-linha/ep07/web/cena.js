@@ -23,7 +23,7 @@ function buildShots() {
   function vai2(t, k) { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return lerp(k[i - 1][1], k[i][1], (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); return k[k.length - 1][1]; }
   // grupo no túnel. s = susto 0..1 (todos viram pro mesmo lado)
   const grupo = (t, s, m = 0) => { const L = (a, b) => lerp(a, b, s), br = s > 0.3 ? 'fear' : 'worry';
-    const f = (ph, lx, ly, tu) => ({ look: [L(lx, -1), L(ly, 0.35)], turn: L(tu, -0.65), brow: br, wide: L(0.15, 0.8), mouth: 0.22 * s, blink: s > 0.2 ? 0 : blinkAt(t, ph) });
+    const f = (ph, lx, ly, tu) => ({ look: [L(lx, -1), L(ly, 0.35)], turn: L(tu, -0.65), brow: br, wide: L(0.15, 0.8), mouth: 0.22 * s, smile: -0.8 * s, blink: s > 0.2 ? 0 : blinkAt(t, ph) });
     return { marta: { pose: P('idle', t, 0.4), face: f(0.9, 0.7, -0.1, 0.35) }, zelia: { pose: mix(P('idle', t, 1.7), P('hug', t, 1.7), s), face: { ...f(0.3, 0.3, -0.5, 0.1), brow: s > 0.3 ? 'fear' : 'neutral' } },
       bento: { pose: mix(P('idle', t, 2.6), P('finger', t, 2.6, { faR: 6, uaR: -8 }), m), face: f(1.4, -0.3, -0.4, -0.1) }, nina: { pose: P('hug', t, 3.3), face: f(2.1, -0.6, -0.3, -0.3) }, kaua: { pose: mix(P('idle', t, 4.4), P('shrink', t * 1.6, 4.4), Math.max(s, 0.4 * m)), face: { ...f(0.1, -0.8, -0.4, -0.4), brow: 'fear' } } }; };
   const treme = (c, t, t0, a) => { const d = t - t0, k = d > 0 ? a * Math.exp(-d * 6) : 0; return { ...c, x: c.x + Math.sin(t * 83) * k, y: c.y + Math.sin(t * 71) * k }; };
@@ -33,7 +33,7 @@ function buildShots() {
     + R(-900, 330, 1190, 380, '#1c2a3a', 10, 26) + S('M60,360 L-60,680 M150,360 L30,680', '#5f7890', 14, 'opacity=".5"') + R(-900, 1010, 1290, 120, '#2f6fd0', 6) + S('M-900,1150 H390', '#f2b33a', 14) + R(318, 880, 50, 100, '#c0303a', 6, 10)
     + S('M150,1180 l-26,150 M190,1172 l-28,166 M230,1172 l-28,166 M270,1180 l-24,146', '#4a5462', 13) + S('M154,1184 l-26,142 M194,1176 l-28,158 M234,1176 l-28,158 M274,1184 l-24,138', '#ffffff', 5)
     + R(-900, -900, 1296, 2310, 'url(#e7l)', 0) + R(-900, -900, 1296, 2310, '#03040a', 0, 0, `opacity="${(0.95 * (1 - k)).toFixed(2)}"`);
-  const MAO = t => { const k = vai(A.cachorro - 0.25, A.cachorro + 0.25, t); return [lerp(120, 236, k), lerp(-30, -168 + 9 * Math.sin(t * 7), k), 1]; };   // a mão da Nina vai fazer carinho
+  const MAO = t => { const k = vai(A.cachorro - 0.25, A.cachorro + 0.25, t); return [lerp(120, 270, k), lerp(-30, -276 + 9 * Math.sin(t * 7), k), 1]; };   // a mão da Nina vai fazer carinho
   const TF = A.faca - 0.2, TP = A.barulho - 0.25, T1 = A.entre - 0.3, T2 = A.baixou - 0.35, T3 = A.marta - 0.3, T4 = A.dois - 0.35, T5 = A.kit - 0.35, T6 = A.la - 0.3, T7 = A.passar - 0.25, T8 = A.arranhou, T9 = A.dentro2 - 0.1, T10 = A.nina - 0.15, T11 = A.lanterna - 0.05, T12 = A.pergunta - 0.35;
   // Pastel: congela com a luz na cara, inclina a cabeça e desanda a abanar o rabo
   const dog = t => { const fel = vai(A.viralata - 0.25, A.caramelo, t); return { pose: 'em pe', rabo: 0.35 + 1.65 * fel, face: { alerta: 1 - 0.45 * fel, look: [lerp(-0.5, 0, vai(T11 + 0.5, T11 + 0.9, t)), 0], turn: lerp(-0.3, 0, fel), inclina: 0.8 * vai(A.cara, A.cara + 0.35, t) * (1 - vai(A.caramelo + 0.1, A.caramelo + 0.5, t)) - 0.6 * vai(A.abanando + 0.1, A.abanando + 0.5, t), ofega: 0.15 + 0.85 * fel, blink: blinkAt(t, 0.5) } }; };
@@ -63,18 +63,20 @@ function buildShots() {
       o: t => ({ sol: 0.12, luz: 0.5 - 0.1 * vai(A.entao - 0.3, A.entao + 0.4, t), gente: grupo(t, 0, vai(A.cada, A.cada + 0.5, t)) }),
       // vultos dos corredores cortando a faixa de sol, cada vez mais juntos
       over: t => { let s = ''; for (let i = 0; i < 16; i++) { const u = i / 15, c0 = lerp(T7 - 0.2, A.rapidoEnd + 0.1, 1 - Math.pow(1 - u, 1.6)), q = (t - c0) / lerp(0.6, 0.28, u); if (q > 0 && q < 1) s += R(lerp(-500, 1500, q), -200, 300, 2300, '#060a18', 0, 0, `opacity="${(0.42 * Math.sin(q * Math.PI)).toFixed(2)}" transform="skewX(-8)"`); } return s; } },
-    { id: 'viram', t0: T8, set: 'tunel', dis: 0, cam: t => treme(camKeys([[T8, 538, 950, 1.25], [T8 + 0.22, 536, 930, 1.34], [T9 + 0.2, 470, 920, 1.48]], t), t, T8, 18),
+    { id: 'viram', t0: T8, set: 'tunel', dis: 0, cam: t => treme(camKeys([[T8, 540, 950, 1.04], [T8 + 0.22, 540, 940, 1.1], [T9 + 0.2, 540, 940, 1.12]], t), t, T8, 18),
       o: t => ({ sol: 0.12, luz: 0.42 - 0.34 * vai(A.lataria, T9, t), gente: grupo(t, vai(T8 + 0.02, T8 + 0.3, t)) }),
       over: t => R(-900, -900, 2900, 3800, '#04050c', 0, 0, `opacity="${(0.72 * vai(A.lataria, T9, t)).toFixed(2)}"`) },
     { id: 'olhos', t0: T9, set: 'cao', dis: 0, cam: t => camKeys([[T9, 640, 1090, 1.25], [T10 + 0.2, 680, 1060, 1.75]], t), o: t => ({ facho: 0, olhos: false, pastel: dog(t) }), over: t => { const [x, y] = LAVAJATO.rostoCao(dog(t)), e = vai(T9 + 0.12, T9 + 0.4, t), b = Math.max(0.08, 1 - blinkAt(t, 0) - (Math.abs(t - T9 - 0.95) < 0.07 ? 0.9 : 0));
         return R(-900, -900, 2900, 3800, '#03040a', 0, 0, 'opacity="0.9"') + `<g opacity="${e.toFixed(2)}">` + [-1, 1].map(q => glow(x + q * 40, y, 54, 'am', 0.8) + `<ellipse cx="${x + q * 40}" cy="${y}" rx="12" ry="${(14 * b).toFixed(1)}" fill="#ffe9a0"/>`).join('') + '</g>'; } },
     { id: 'lanterna', t0: T10, set: 'tunel', dis: 0.25, cam: t => camKeys([[T10, 560, 960, 1.3], [T11 + 0.2, 610, 965, 1.5]], t),
-      o: t => { const on = t >= A.acendeu ? 1 : 0; return { sol: 0.12, luz: 0.1 + 0.25 * on, bento: false, gente: { nina: { x: 420, y: 1530, s: 1.0, pose: mix(P('idle', t), P('flash', t, 0, { uaR: -22, faR: -66, head: 2 }), vai(T10 - 0.3, A.acendeu - 0.05, t)), prop: propLanterna({ on }).replace(/<\/g>\s*$/, (on ? `<g transform="translate(74,0)" opacity=".8">${feixeLanterna(0, 1100, { abre: 0.5 })}</g>` : '') + '</g>'), face: { look: [0.9, 0.2], turn: 0.5, brow: on ? 'fear' : 'worry', wide: 0.3 + 0.5 * on, mouth: 0.2 * on, blink: 0 } } } }; } },
+      o: t => { const on = t >= A.acendeu ? 1 : 0; return { sol: 0.12, luz: 0.1 + 0.25 * on, bento: false, gente: { nina: { x: 420, y: 1530, s: 1.0, pose: mix(P('idle', t), P('flash', t, 0, { uaR: -22, faR: -66, head: 2 }), vai(T10 - 0.3, A.acendeu - 0.05, t)), prop: propLanterna({ on }).replace(/<\/g>\s*$/, (on ? `<g transform="translate(74,0)" opacity=".8">${feixeLanterna(0, 1100, { abre: 0.5 })}</g>` : '') + '</g>'), face: { look: [0.9, 0.2], turn: 0.5, brow: on ? 'fear' : 'worry', wide: 0.3 + 0.5 * on, mouth: 0.2 * on, blink: 0 } } } }; },
+      over: t => t < A.acendeu ? R(-900, -900, 2900, 3800, '#03040a', 0, 0, 'opacity="0.65"') : '' },
     { id: 'pastel', t0: T11, set: 'cao', dis: 0.2, cam: t => camKeys([[T11, 660, 1060, 1.3], [A.cara, 680, 1050, 1.75], [A.viralata, 680, 1050, 1.8], [A.abanando, 590, 1130, 1.25], [T12 + 0.4, 570, 1120, 1.35]], t),
       o: t => ({ facho: vai(T11 - 0.25, T11 + 0.4, t), calor: vai(A.cara, A.caramelo, t), pastel: dog(t) }), over: t => lataria(vai(T11 - 0.25, T11 + 0.35, t)) },
     { id: 'pergunta', t0: T12, set: 'cao', dis: 0.5, cam: t => camKeys([[T12, 510, 1090, 1.12], [A.end + 0.8, 520, 1080, 1.27]], t),
       o: t => ({ facho: 1, calor: 1, pastel: { pose: 'sentado', x: 740, y: 1500, s: 1.3, flip: true, rabo: 1.6, face: { alerta: 0.6, look: [0.2, -0.1], ofega: 0.9, inclina: 0.7 * vai(A.cachorro - 0.1, A.cachorro + 0.3, t), blink: blinkAt(t, 0.8) } } }),
-      over: t => lataria(1) + drawChar({ who: 'nina', x: 340, y: 1440, scale: 1.1, t, pose: { ...P('idle', t), ...RIG.arm('R', ...MAO(t)) }, face: { look: [0, 0], turn: 0, smile: 0.7, mouth: speaking(t), blink: blinkAt(t) }, light: { dir: [0.7, -0.6], rim: '#ffe9b0', rimW: 8 } }) },
+      over: t => lataria(1) + drawChar({ who: 'nina', x: 340, y: 1440, scale: 1.1, t, pose: { ...P('idle', t), ...RIG.arm('R', ...MAO(t)) }, face: { look: [0, 0], turn: 0, smile: 0.7, mouth: 0, blink: blinkAt(t) }, light: { dir: [0.7, -0.6], rim: '#ffe9b0', rimW: 8 } }) },
   ];
-  EP.thumb = { shot: 'pastel', t: A.abanando, cam: { x: 650, y: 1050, z: 1.3, r: 0 }, l1: 'TEM ALGO', l2: 'NO TÚNEL' };
+  const tc = A.dentro2 + 0.6, [ex, ey] = LAVAJATO.rostoCao(dog(tc));
+  EP.thumb = { shot: 'olhos', t: tc, cam: { x: ex, y: ey - 40 / 2.8, z: 2.8, r: 0 }, l1: 'TEM ALGO', l2: 'NO TÚNEL' };
 }

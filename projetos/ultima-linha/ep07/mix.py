@@ -23,8 +23,8 @@ M.sfx('inventario', A['faca'], .7, obj='metal')
 M.sfx('inventario', A['caixa'], .7, obj='caixa')
 M.sfx('inventario', A['kit'], .7, obj='caixa')
 # passos na rua, cada vez mais rápidos, atrás da porta
-M.sfx('corrida_grupo', t0['passos'], .45, longe=.55, d=A['cada'] - t0['passos'], vel=.9)
-M.sfx('corrida_grupo', A['cada'] - .2, .6, longe=.45, d=A['entao'] - A['cada'] + .1, vel=(.9, 1.4))
+M.sfx('corrida_grupo', t0['passos'], 1.0, longe=.35, d=A['cada'] - t0['passos'], vel=.9)
+M.sfx('corrida_grupo', A['cada'] - .2, 1.1, longe=.35, d=A['entao'] - A['cada'] + .1, vel=(.9, 1.4))
 # o susto: silêncio total, arranhão seco com grave, escuro
 M.silencio(A['entao'] - .05, A['cara'], volta=1.6)
 M.sfx('arranhar', A['arranhou'], 1.0, sala='tunel', atravessa=True)
