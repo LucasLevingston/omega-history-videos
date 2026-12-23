@@ -255,6 +255,13 @@
     L.sort((a, b) => a.t - b.t); const e = L.filter(x => ENTRADA.has(x.tipo)); for (let i = 1; i < e.length; i++) if (e[i].t - e[i - 1].t < 0.395 && e[i].t - e[i - 1].t > 0.05) console.log(`LIMITE: ${e[i - 1].origem} e ${e[i].origem} a ${(e[i].t - e[i - 1].t).toFixed(2)} s`);
     for (let i = 2; i < e.length; i++) if (e[i].t - e[i - 2].t <= 0.05) console.log('LIMITE: 3 entradas juntas em ' + e[i].t);
     const fam = new Set(Object.values(D.trans).map(x => x.tipo).filter(x => x !== 'dissolve' && x !== 'corte')); if (fam.size > 4) console.log('LIMITE: famílias de transição', [...fam].join(' ')); return L; }
+  // ---------- quarentena (ep. 10): cinco faixas de isolamento cruzam de lados alternados, fecham o quadro e arrancam ----------
+  T.fita = (a, b, k) => { const c = k < 0.5, u = c ? k / 0.5 : (k - 0.5) / 0.5; let s = '';
+    for (let i = 0; i < 6; i++) { const at = i * 0.07, q = clamp((u - at) / (1 - 5 * 0.07)), m = i % 2 ? -1 : 1, dx = c ? -m * 1800 * (1 - easeOut(q)) : m * 1800 * q * q, y = -20 + i * 390;
+      let z = ''; for (let x = -900; x < 1980; x += 150) z += `M${x},-200 h70 l-70,400 h-70 Z `; const id = novo('v');
+      s += `<g transform="translate(${f1(540 + dx)},${y}) rotate(-8) translate(-540,0)"><clipPath id="${id}"><rect x="-240" y="-205" width="1560" height="410"/></clipPath><rect x="-240" y="-205" width="1560" height="410" fill="#f2c230"/><g clip-path="url(#${id})"><path d="${z}" fill="#17181e" opacity=".22"/><path d="${z}" fill="#17181e" transform="translate(0,-330)"/><path d="${z}" fill="#17181e" transform="translate(0,330)"/></g><rect x="-240" y="-205" width="1560" height="410" fill="none" stroke="${INK}" stroke-width="10"/></g>`; }
+    return (c ? a() : b()) + s; };
+  DT.fita = 0.5; SOM.fita = ['fita', 1];
   window.motionTimeline = motionTimeline;
   window.MOT = { get on() { return on; }, init, cena, legenda, spring, stagger, entra, sai, tela, escopo, T, C, larg };
 })();

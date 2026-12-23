@@ -677,6 +677,12 @@ EP69 = dict(motor_acelera=-11, corrida_grupo=-12, vento_janela=-17, fogo=-14, ca
             portao_aco=-10, gerador=-15, holofote=-11, inventario=-13, pratinho=-14)
 EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in EP69.items()})
 
+def fx_fita(r, d=.5):
+    """fita de isolamento (ep. 10): guincho do rolo desenrolando até cobrir (0,5·d), estalo e o arranco."""
+    def rasgo(q, f0, f1): x = _varre(r, q, f0, f1) * (lento(r, q, .006, .15, 1) ** 2); return x * env(len(x), .004, .03)
+    return cola([(rasgo(.5 * d, 900, 4200), 0, 1), (estalo(r, .09, 500, 6000, 70), .48 * d, 1.1), (rasgo(.45 * d, 4200, 1200), .54 * d, .8)], d + .1)
+EFEITOS['fita'] = (fx_fita, -13)
+
 def gerar(nome, seed=0, **op):
     """efeito calibrado: nível K = REF + dB da tabela; pico no máximo 18 dB acima disso."""
     if nome not in EFEITOS: raise KeyError(f"efeito '{nome}' não existe. Disponíveis: {', '.join(sorted(EFEITOS))}")

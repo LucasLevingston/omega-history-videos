@@ -1,0 +1,158 @@
+{
+ "A": {
+  "respondeu": 0.6,
+  "ninguem": 1.44,
+  "ninguemEnd": 1.76,
+  "porque": 2.18,
+  "mordido": 2.96,
+  "tras": 4.54,
+  "homem": 5.8,
+  "colete": 6.22,
+  "abriu": 7.18,
+  "portao": 7.84,
+  "era": 8.82,
+  "valter": 9.2,
+  "gerente": 10.14,
+  "descontado": 10.98,
+  "salario": 11.88,
+  "minuto": 13.12,
+  "atraso": 13.82,
+  "anos": 15.44,
+  "agora": 16.7,
+  "mandava": 17,
+  "vinte": 17.7,
+  "vinte2": 40.26,
+  "sobreviventes": 18.68,
+  "garagem": 20.04,
+  "regra": 21.62,
+  "simples": 22.26,
+  "todo": 23.62,
+  "hora": 25.78,
+  "trancado": 26.1,
+  "onibus": 27.26,
+  "portas": 29.54,
+  "lacradas": 30,
+  "fora": 30.8,
+  "antes": 31.54,
+  "patio": 32.48,
+  "aceitou": 34.36,
+  "nina": 35.44,
+  "reclamou": 35.64,
+  "dona": 36.92,
+  "pediu": 37.52,
+  "copo": 38.42,
+  "faltando": 39.76,
+  "minutos": 40.66,
+  "quarentena": 41.9,
+  "marta": 43.02,
+  "segurou": 43.4,
+  "pulso": 44.02,
+  "encontrou": 45.54,
+  "riscos": 46.52,
+  "tresR": 46.1,
+  "vermelhos": 47.08,
+  "dele": 48.46,
+  "pergunta": 49.02,
+  "contaria": 49.34,
+  "viu": 51.66,
+  "end": 51.88
+ },
+ "shots": [
+  {
+   "id": "resposta",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "ficou",
+   "t0": 2.08,
+   "dis": 0.45,
+   "labels": [
+    2.96
+   ]
+  },
+  {
+   "id": "portao",
+   "t0": 4.68,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "valter",
+   "t0": 8.620000000000001,
+   "dis": 0.45,
+   "labels": [
+    9.2
+   ]
+  },
+  {
+   "id": "contracheque",
+   "t0": 10.99,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "manda",
+   "t0": 16.52,
+   "dis": 0.55,
+   "labels": [
+    18.68
+   ]
+  },
+  {
+   "id": "regra",
+   "t0": 21.37,
+   "dis": 0.45,
+   "labels": [
+    21.62
+   ]
+  },
+  {
+   "id": "trancado",
+   "t0": 25.48,
+   "dis": 0.45,
+   "labels": [
+    25.78
+   ]
+  },
+  {
+   "id": "lacre",
+   "t0": 29.189999999999998,
+   "dis": 0.35,
+   "labels": []
+  },
+  {
+   "id": "aceitou",
+   "t0": 33.96,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "agua",
+   "t0": 36.09,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "relogio",
+   "t0": 39.58,
+   "dis": 0.5,
+   "labels": [
+    40.26
+   ]
+  },
+  {
+   "id": "pulso",
+   "t0": 42.800000000000004,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 48.84,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}

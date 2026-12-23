@@ -66,3 +66,14 @@ Arquivos novos (cada equipe só no seu): Personagens → personagem.js, aderecos
 - Ep. 08: túnel em penumbra com frestas de sol; Pastel COM lenço azul; painel de comando do lado de FORA da porta; só UMA escova gira, e só no fim; nada de números de coordenadas nem dona da voz.
 - Ep. 09: abre de dia, escova girando; segunda noite; na saída o Kauã passa rente às cerdas (sem destaque); portão fechado até o fim; NÃO escrever o nome Válter na tela.
 - Em todos: celular do Kauã apagado; caixa de som inteira; faca com a Zélia; sempre o mesmo lado sem retrovisor.
+
+---
+# Eps. 10 a 12 (direção)
+
+Cenário novo: `engine/cine/ultima-linha/set-patio.js` (`SETS.patio`: pátio por dentro, noite ou manhã, vista 'fundo' com galpão/lavador/fila ou 'portao' com guarita à esquerda; 1040 de lado com `selado` 0..1 e `grade`; `gente` 0..23; opções no cabeçalho). Carregar no cena.html depois de set-garagem.js e antes do cena.js. Elenco extra: sob1..sob6.
+
+## EP. 10 — Quarentena (~21:35 → ~22:15, noite, 14 °C)
+1 `onibus`: continuação do 09, Bento responde (luz vermelha baixando) · 2 `curva` (lembrança): Osvaldo sumindo na neblina · 3 `garagem`: portão abre, o homem de colete na abertura · 4 `patio` portão: Válter de frente; nome na tela só quando narrado · 5 contracheque com carimbo DESCONTADO · 6 `patio`: os 23 e o Válter · 7 Válter dita a regra · 8 1040 no pátio com o grupo nas janelas · 9 portas lacradas (fita, corrente, cadeado) · 10 Bento aceita, Nina reclama · 11 Zélia e o copo d'água · 12 `painel` 22:15, FALTAM 20 MIN · 13 braço do Kauã: Marta segura, três riscos retos (arranhão, nunca arco de dentes) · 14 pergunta: Bento.
+
+## EP. 11 e 12 (apoio de cenário)
+11: `patio` com `selado` indo de 1 a 0 (abrindo as portas), Kauã dentro do 1040, crachás. 12: `patio` `hora:'manha'`, `onibus:{balde:true}` (Bento lavando); à noite `onibus:{grade:true}`, `galpao:1`, `solda:1` (Tião).
