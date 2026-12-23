@@ -1,0 +1,152 @@
+{
+ "A": {
+  "pastel": 1.84,
+  "lenco": 2.84,
+  "azul": 3.26,
+  "zelia": 4.54,
+  "dia": 5.04,
+  "tunel": 5.84,
+  "devagar": 6.86,
+  "trinta": 7.68,
+  "repetidores": 9.1,
+  "correndo": 10.04,
+  "pararEnd": 11.66,
+  "radio": 12.52,
+  "entre": 13.88,
+  "chiados": 14.38,
+  "voz": 15.46,
+  "mulher": 15.84,
+  "repetia": 16.22,
+  "mesmas": 17.08,
+  "coord": 17.52,
+  "dez": 18.84,
+  "minutosEnd": 19.74,
+  "chamando": 20.1,
+  "represa": 22.22,
+  "mansoEnd": 23.32,
+  "grupo": 24.5,
+  "dividiu": 25,
+  "horaEnd": 25.84,
+  "represa2": 26.4,
+  "perto": 27.3,
+  "seguraEnd": 28.42,
+  "ouro": 28.74,
+  "longe": 29.46,
+  "incertaEnd": 30.88,
+  "mas": 31.26,
+  "filha": 32.58,
+  "bentoEnd": 33.62,
+  "discussao": 34.5,
+  "parou": 35.02,
+  "uma": 35.68,
+  "escovas": 36.08,
+  "comecou": 37.74,
+  "girar": 38.44,
+  "sozinhaEnd": 39.48,
+  "porque": 39.74,
+  "repetidor": 40.1,
+  "encostado": 41,
+  "painel": 41.8,
+  "comandoEnd": 42.86,
+  "pergunta": 43.72,
+  "voce": 43.9,
+  "q_represa": 45.28,
+  "q_ouro": 46.3,
+  "end": 47.04
+ },
+ "shots": [
+  {
+   "id": "lenco",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    1.84
+   ]
+  },
+  {
+   "id": "horas",
+   "t0": 4.64,
+   "dis": 0.55,
+   "labels": [
+    5.14,
+    6.86
+   ]
+  },
+  {
+   "id": "rua",
+   "t0": 7.38,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "radio",
+   "t0": 12.17,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "escuta",
+   "t0": 15.340000000000002,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "nota",
+   "t0": 17.22,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "represa",
+   "t0": 19.85,
+   "dis": 0.65,
+   "labels": [
+    22.22
+   ]
+  },
+  {
+   "id": "divide",
+   "t0": 24.2,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "mapa",
+   "t0": 25.95,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "foto",
+   "t0": 31.060000000000002,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "discussao",
+   "t0": 33.519999999999996,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "escova",
+   "t0": 35.63,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "fora",
+   "t0": 39.690000000000005,
+   "dis": 0,
+   "labels": [
+    39.89
+   ]
+  },
+  {
+   "id": "pergunta",
+   "t0": 43.42,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}
