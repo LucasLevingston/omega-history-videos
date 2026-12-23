@@ -1,0 +1,161 @@
+{
+ "A": {
+  "enfiou": 2.16,
+  "dentro": 3.16,
+  "tunel": 3.8,
+  "lavajato": 4.63,
+  "entre": 5.4,
+  "escovas": 5.99,
+  "gigantesEnd": 6.97,
+  "baixou": 7.36,
+  "porta": 7.95,
+  "aco": 8.55,
+  "deles": 9.58,
+  "marta": 10.21,
+  "baixaEnd": 12.52,
+  "dois": 12.97,
+  "litros": 13.29,
+  "aguaEnd": 14.28,
+  "nove": 14.48,
+  "pacotes": 14.8,
+  "biscoitoEnd": 16.01,
+  "faca": 16.39,
+  "zelia": 17.26,
+  "caixa": 18.04,
+  "nina1": 19.14,
+  "kit": 19.87,
+  "sem": 21.42,
+  "metade": 21.7,
+  "coisasEnd": 22.81,
+  "la": 23.27,
+  "sol": 24.22,
+  "subiu": 24.5,
+  "barulho": 25.46,
+  "passos": 26.14,
+  "correndo": 26.55,
+  "passar": 27.69,
+  "cada": 28.92,
+  "rapidoEnd": 30.27,
+  "entao": 30.72,
+  "arranhou": 31.5,
+  "lataria": 32.18,
+  "dentro2": 32.91,
+  "tunel2End": 33.94,
+  "quando": 34.55,
+  "nina": 35.15,
+  "acendeu": 35.47,
+  "lanterna": 36.11,
+  "cara": 37.34,
+  "viralata": 38.16,
+  "caramelo": 38.71,
+  "abanando": 39.21,
+  "raboEnd": 40.24,
+  "pergunta": 40.69,
+  "cachorro": 41.69,
+  "entrar": 42.19,
+  "end": 43.27
+ },
+ "shots": [
+  {
+   "id": "entrada",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    2.16
+   ]
+  },
+  {
+   "id": "escovas",
+   "t0": 5.1000000000000005,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "porta",
+   "t0": 7.010000000000001,
+   "dis": 0.5,
+   "labels": [
+    9.43
+   ]
+  },
+  {
+   "id": "marta",
+   "t0": 9.91,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "itens",
+   "t0": 12.620000000000001,
+   "dis": 0.5,
+   "labels": [
+    13.29,
+    14.8
+   ]
+  },
+  {
+   "id": "faca",
+   "t0": 16.19,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "kit",
+   "t0": 19.52,
+   "dis": 0,
+   "labels": [
+    21.7
+   ]
+  },
+  {
+   "id": "sol",
+   "t0": 22.97,
+   "dis": 0.6,
+   "labels": [
+    24.22
+   ]
+  },
+  {
+   "id": "passos",
+   "t0": 25.21,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "rostos",
+   "t0": 27.44,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "viram",
+   "t0": 31.5,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "olhos",
+   "t0": 32.809999999999995,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "lanterna",
+   "t0": 35,
+   "dis": 0.25,
+   "labels": []
+  },
+  {
+   "id": "pastel",
+   "t0": 36.06,
+   "dis": 0.2,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 40.339999999999996,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}

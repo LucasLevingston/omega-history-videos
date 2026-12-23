@@ -385,6 +385,30 @@ def fx_letras(r, d=.4):
     return cola(ps + [(_tac(r, 1700 * f * r.uniform(.9, 1.12)), .075 + k * .031 * r.uniform(.85, 1.15), .42 * (1 - .06 * k)) for k in range(7)], .4)
 def fx_letras_contagem(r, d=.8): return cola([(fx_letras(r), 0, .8), (fx_contagem(r, d, .1), 0, .8)], d + .1)
 
+# --- frio × calor (ep. 06): transições brasas, geada, palma e racha ---
+def _crepitar(r, d, n, a, b): return [(estalo(r, .05, a, b, r.uniform(120, 260)), d * r.random(), r.uniform(.2, .8)) for _ in range(n)]
+def fx_brasas(r, d=.5):
+    """a imagem queima: estouro de faísca, labareda que cresce e estalinhos."""
+    u = tt(d) / d; f = r.uniform(.92, 1.1); lam = (np.minimum(u / .04, 1) * (.35 + .65 * np.sin(np.pi * u ** .8))).astype(F)
+    x = (bp(ruido(r, d), 90, 520) * 1.3 + _varre(r, d, 500 * f, 2600 * f) * .8) * lam * lento(r, d, .05, .55, 1)
+    return cola([(x * env(len(x), .003, .08), 0, 1), (estalo(r, .08, 900, 9000, 80), 0, .8)] + _crepitar(r, d, 16, 1500, 10000), d + .12)
+def fx_geada(r, d=.6):
+    """gelo fecha: tique de vidro, cristais que adensam até 0,5·d, trava, e derrete em ar com três gotas."""
+    h = .5 * d; y = tt(h); ran = bp(ruido(r, h), 3000, 11000) * _impulsos(r, h, 90, .8).clip(0, 1) * (.3 + .7 * y / h).astype(F) * 3 + _varre(r, h, 1500, 6000) * .5 * (y / h).astype(F)
+    ps = [(sino([2900, 4700, 7100], [40, 55, 70], [.5, .35, .2], .15), 0, .8), (estalo(r, .05, 2500, 12000, 150), 0, .8), (ran, 0, 1), (sino([1450, 3300, 5200], [18, 26, 40], [.5, .4, .2], .3) + estalo(r, .3, 600, 6000, 60) * .6, h, .9)]
+    ps += [(sen(f * (1 + .5 * np.exp(-tt(.09) * 60)), .09) * np.exp(-tt(.09) * 45).astype(F), h + d * a, .3) for a, f in ((.16, 1500), (.27, 1150), (.4, 1750))]
+    m = d - h; return cola(ps + [(_varre(r, m, 3800, 700) * (1 - tt(m) / m).astype(F), h, .5)], d + .2)
+def fx_palma(r, d=.6):
+    """mão no vidro molhado: sopro que embaça, quatro passadas com guincho de pele e gotas."""
+    y = tt(d); q = np.clip((y / d - .1) / .86, 0, 1); v = lp((.2 + .8 * np.abs(np.sin(np.pi * q * 3.6)) ** .7).astype(F), 60); f = r.uniform(.94, 1.07)
+    x = bp(ruido(r, d), 500, 3000) * v * .7 + sen((820 + 520 * v) * f, d) * v ** 5 * .16 * (.6 + .4 * np.sign(sen(70, d))) + bp(ruido(r, d), 250, 1200) * np.exp(-y * 14).astype(F) * .9
+    return cola([(x * env(len(x), .004, .07), 0, 1), (estalo(r, .07, 180, 1300, 60), 0, .8)] + [(sen(r.uniform(1100, 2000) * (1 + 6 * tt(.05)), .05) * np.exp(-tt(.05) * 90).astype(F), d * r.uniform(.2, .9), .15) for _ in range(5)], d + .06)
+def fx_racha(r, d=.45):
+    """a tela trinca (0 a 0,4·d), parte com um golpe em 0,4·d e as metades escorregam."""
+    c = .4 * d; m = d - c; w = tt(m) / m
+    ps = [(estalo(r, .09, 1200, 12000, 70) + sino([2100, 3900, 6100], [45, 60, 80], [.4, .3, .2], .09), 0, 1)] + [(estalo(r, .05, 1500, 11000, 160), c * (k + .6 * r.random()) / 7, .35 + .08 * k) for k in range(1, 7)]
+    return cola(ps + [(sino([62, 124, 260], [14, 20, 34], [1, .5, .3], .35) + estalo(r, .35, 250, 5000, 40) * .8, c, 1.1), (_varre(r, m, 900, 3200) * np.sin(np.pi * w ** .7).astype(F), c, .8)], d + .22)
+
 # nome: (função, nível em dB em relação à voz com ganho 1)
 EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
     catraca=-9, tosse=-10, passo_onibus=-13, clique_lanterna=-11, porta_pneumatica=-10, botao=-10, bipe=-13,
@@ -394,7 +418,8 @@ EFEITOS = {n: (globals()['fx_' + n], db) for n, db in dict(
     motor_desliga=-11, alarme_carro=-20).items()}
 EFEITOS['tosse_abafada'] = EFEITOS['tosse']
 MOTION = dict(varrida=-14, folhas=-12, chicote=-13, zoom=-14, dobra=-14, giz=-16, apagador=-16, giz_curto=-16, lampada=-14, pano_umido=-14, sopro=-16,
-              mola=-15, cintilar=-16, sub_impacto=-10, tique=-15, faisca=-15, contagem=-16, letras=-15, letras_contagem=-15)
+              mola=-15, cintilar=-16, sub_impacto=-10, tique=-15, faisca=-15, contagem=-16, letras=-15, letras_contagem=-15,
+              brasas=-14, geada=-14, palma=-14, racha=-12)
 EFEITOS.update({n: (globals()['fx_' + n], db) for n, db in MOTION.items()})
 
 # ================= EPS. 06–09: fuga, lava-jato, rádio, garagem, Pastel =================

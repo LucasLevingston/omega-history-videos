@@ -1,0 +1,131 @@
+{
+ "A": {
+  "escapou": 0.86,
+  "postoEnd": 2.06,
+  "tanque": 2.38,
+  "metade": 3,
+  "retro": 4.12,
+  "arrancado": 4.62,
+  "marta": 5.96,
+  "reparou": 6.32,
+  "estranha": 7.52,
+  "olhava": 8.84,
+  "tras": 10.1,
+  "repet": 11.02,
+  "corriam": 11.54,
+  "comecoEnd": 12.8,
+  "metros": 14.28,
+  "ficavam": 14.8,
+  "lentos": 15.6,
+  "quase": 16.5,
+  "parando": 16.92,
+  "parandoEnd": 17.46,
+  "termo": 18.2,
+  "catorze": 19.9,
+  "kaua": 21.38,
+  "lembrou": 21.76,
+  "centro": 22.82,
+  "fogo": 25,
+  "andavam": 26.06,
+  "rapido": 27.24,
+  "conclusao": 27.94,
+  "assustou": 28.7,
+  "porque": 30.28,
+  "frio": 31.04,
+  "lentos2": 32.54,
+  "calor": 33.62,
+  "rapidos": 34.46,
+  "sol": 35.66,
+  "nascia": 35.92,
+  "cinco": 36.74,
+  "faltavam": 38.92,
+  "menos": 39.54,
+  "horas": 40.38,
+  "esquentar": 41.4,
+  "pergunta": 42.38,
+  "dirigindo": 43.3,
+  "ou": 44.06,
+  "esconderijo": 45.9,
+  "end": 46.62
+ },
+ "shots": [
+  {
+   "id": "fuga",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "braco",
+   "t0": 3.87,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "marta",
+   "t0": 5.76,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "perseguicao",
+   "t0": 10.62,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "painel",
+   "t0": 17.9,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "kaua",
+   "t0": 21.08,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "centro",
+   "t0": 22.47,
+   "dis": 0.6,
+   "labels": [
+    22.82
+   ]
+  },
+  {
+   "id": "medo",
+   "t0": 27.59,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "friocalor",
+   "t0": 30.080000000000002,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "nascente",
+   "t0": 35.36,
+   "dis": 0.7,
+   "labels": [
+    36.64
+   ]
+  },
+  {
+   "id": "hora",
+   "t0": 38.67,
+   "dis": 0.45,
+   "labels": [
+    39.54
+   ]
+  },
+  {
+   "id": "pergunta",
+   "t0": 42.080000000000005,
+   "dis": 0.45,
+   "labels": []
+  }
+ ]
+}
