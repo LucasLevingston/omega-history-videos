@@ -1,0 +1,169 @@
+{
+ "A": {
+  "escova": 0.26,
+  "barulhenta": 0.68,
+  "atraiu": 1.34,
+  "rua": 2.06,
+  "inteiraEnd": 2.76,
+  "grupo": 3.24,
+  "sair": 4.32,
+  "noite": 5.2,
+  "esfriou": 5.46,
+  "repetidores": 6.6,
+  "lentos": 8,
+  "novoEnd": 8.94,
+  "bento": 10.22,
+  "ideia": 11.12,
+  "motorista": 12.06,
+  "teriaEnd": 12.86,
+  "garagem": 13.44,
+  "gabriel": 15.02,
+  "muro": 16.16,
+  "portao": 17.06,
+  "aco": 17.66,
+  "doze": 18.14,
+  "litros": 18.84,
+  "dieselEnd": 19.9,
+  "chegaram": 20.94,
+  "portao2": 21.68,
+  "fechado": 22.38,
+  "mas": 23.3,
+  "luzes": 23.82,
+  "acesas": 25.14,
+  "gente": 26.5,
+  "guarita": 27.78,
+  "guaritaEnd": 28.24,
+  "homem": 29.16,
+  "colete": 29.52,
+  "apontou": 30.48,
+  "sinalizador": 31.42,
+  "brisaEnd": 33.12,
+  "fez": 33.74,
+  "perg": 34.38,
+  "pergEnd": 34.94,
+  "voz": 35.68,
+  "conhecia": 36.52,
+  "bemEnd": 37.66,
+  "quantos": 38.46,
+  "mordidos": 39.72,
+  "mordidosEnd": 40.32,
+  "pergunta": 41.14,
+  "falaria": 41.62,
+  "verdade": 42.14,
+  "sobre": 42.48,
+  "osvaldo": 43.14,
+  "end": 43.68
+ },
+ "shots": [
+  {
+   "id": "escova",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "porta",
+   "t0": 1.24,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "cerdas",
+   "t0": 2.86,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "anoitece",
+   "t0": 4.17,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "saida",
+   "t0": 6.25,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "ideia",
+   "t0": 9.92,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "todos",
+   "t0": 11.71,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "planta",
+   "t0": 13.139999999999999,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "placa",
+   "t0": 19.849999999999998,
+   "dis": 0.5,
+   "labels": [
+    20.099999999999998
+   ]
+  },
+  {
+   "id": "portao",
+   "t0": 21.43,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "luzes",
+   "t0": 23.2,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "guarita",
+   "t0": 26.1,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "colete",
+   "t0": 28.91,
+   "dis": 0.3,
+   "labels": []
+  },
+  {
+   "id": "sinalizador",
+   "t0": 30.43,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "reconhece",
+   "t0": 35.48,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "quantos",
+   "t0": 38.34,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "banco",
+   "t0": 40.36,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 42.04,
+   "dis": 0,
+   "labels": []
+  }
+ ]
+}

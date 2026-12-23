@@ -262,12 +262,14 @@
     const w = Math.sin(t * 1.5), vx = 540, vy = 1060, sc = 1.08, gy = vy - 226 * sc + w * 3, gx = vx + 4;
     f += glow(vx, 640, 560, 'rd', 0.3 * pu, 620);
     f += drawChar({ who: VALTER(), light: on ? LV : LH, x: vx, y: vy, scale: sc, legs: false, t, pose: { ...POSES.idle, ...RIG.arm('L', -34, -196), ...RIG.arm('R', 40, -190), front: 1, torso: w * 0.5, head: 2 + w * 0.6, headY: -4, ...(o.pose || {}) }, face: { brow: 'angry', look: [0, 0.25], mouth: o.boca ?? 0, blink: blinkAt(t), ...(o.face || {}) } });
-    // sinalizador de mão visto de frente, em escorço, com as duas mãos
-    let p = obj('M-46,0 L-34,150 H34 L46,0 Z', '#2b2f3a', '#15171d', 8) + P('M-92,42 Q-104,86 -74,126 Q-20,148 24,130 L34,58 Q-20,24 -92,42 Z', sk[0], 8) + S('M-84,72 Q-30,54 24,78 M-84,98 Q-30,82 22,104', sk[1], 6) + P('M92,36 Q108,78 80,114 Q30,134 -8,114 L-14,52 Q30,22 92,36 Z', sk[0], 8) + S('M84,62 Q40,46 -8,68 M82,86 Q36,72 -6,92', sk[1], 6);
-    p += `<circle cy="9" r="60" fill="#8c1d17" stroke="${INK}" stroke-width="10"/><circle r="58" fill="#d8352a" stroke="${INK}" stroke-width="8"/><circle r="44" fill="${on > 0.05 ? '#ffcf9a' : '#f2ead8'}" stroke="${INK}" stroke-width="6"/><circle r="32" fill="${on > 0.05 ? '#ff5a40' : '#5a4a44'}" stroke="${INK}" stroke-width="5"/>` + S('M-41,-30 A51,51 0 0 1 9,-50', '#ff9a8a', 7);
-    if (on > 0.05) { p += `<circle r="${Q(22 + 9 * pu)}" fill="#fff3e8"/>` + S([...Array(12)].map((_, i) => { const a = i * 0.5236 + Math.floor(t * 15) * 0.7, l = 92 + 62 * Math.abs(Math.sin(i * 7.1 + Math.floor(t * 15))); return `M${Q(Math.cos(a) * 52)},${Q(Math.sin(a) * 52)} L${Q(Math.cos(a) * l)},${Q(Math.sin(a) * l)}`; }).join(' '), '#ffb09a', 5, `opacity="${Q(pu * 90) / 100}"`); }
+    // sinalizador de mão em escorço: tubo vermelho apontado pra nós, dois punhos pequenos fechados no cabo
+    let p = obj('M-34,0 L-27,230 Q0,242 27,230 L34,0 Z', '#d8352a', '#8c1d17', 8) + S('M-18,36 L-13,100', '#ff9a8a', 7) + P('M-28,212 L-27,232 Q0,244 27,232 L28,212 Z', '#2b2f3a', 6);
+    const punho = y => G(0, y, 1, P('M-38,-20 Q-44,0 -36,22 Q0,32 34,22 Q46,2 38,-20 Q0,-30 -38,-20 Z', sk[0], 7) + S('M-12,-22 Q-16,0 -12,25 M10,-23 Q8,0 11,25', sk[1], 4) + P('M36,-16 Q10,-24 -10,-12 Q-12,0 2,0 Q22,-6 38,0 Z', sk[0], 5), 0);
+    p += punho(136) + `<g transform="translate(0,186) scale(-1,1)">${punho(0)}</g>`;
+    p += `<circle r="38" fill="#8c1d17" stroke="${INK}" stroke-width="8"/><circle r="28" fill="${on > 0.05 ? '#ffcf9a' : '#f2ead8'}" stroke="${INK}" stroke-width="5"/><circle r="17" fill="${on > 0.05 ? '#ff5a40' : '#5a4a44'}" stroke="${INK}" stroke-width="4"/>`;
+    if (on > 0.05) { p += `<circle r="${Q(22 + 9 * pu)}" fill="#fff3e8"/>` + S([...Array(12)].map((_, i) => { const a = i * 0.5236 + Math.floor(t * 15) * 0.7, l = 66 + 52 * Math.abs(Math.sin(i * 7.1 + Math.floor(t * 15))); return `M${Q(Math.cos(a) * 34)},${Q(Math.sin(a) * 34)} L${Q(Math.cos(a) * l)},${Q(Math.sin(a) * l)}`; }).join(' '), '#ffb09a', 5, `opacity="${Q(pu * 90) / 100}"`); }
     f += G(gx, gy, 1.12, p);
-    if (on > 0.05) { f += glow(gx, gy, 430, 'rd', 0.75 * pu) + glow(gx, gy, 150, 'wh', 0.8 * pu);
+    if (on > 0.05) { f += glow(gx, gy, 430, 'rd', 0.45 * pu) + glow(gx, gy, 66, 'wh', 0.7 * pu);
       for (let i = 0; i < 9; i++) { const k = (t * 0.28 + i / 9) % 1; f += glow(gx + 130 + Math.sin(k * 6 + i * 2) * 40 + k * 200, gy - 30 - k * 640, 60 + k * 150, 'rd', (1 - k) * k * 2 * on); }
       f += S([...Array(16)].map((_, i) => { const k = (t * (0.9 + (i % 5) * 0.13) + i * 0.177) % 1, a = i * 2.4; return `M${Q(gx + Math.cos(a) * k * 300)},${Q(gy + Math.sin(a) * k * 200 + k * k * 240)} l${Q(Math.cos(a) * 9)},9`; }).join(' '), '#ffd0a8', 5, `opacity="${on}"`); }
     f += sacos(-60, 1150, 1230, 2, 88, 6) + P('M-300,1224 H1400 V1262 H-300 Z', '#59617e', 7) + P('M-300,1262 H1400 V1500 H-300 Z', '#7780a2', 7) + (on ? glow(gx, 1180, 620, 'rd', 0.4 * pu, 130) : '');
