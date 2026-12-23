@@ -1,5 +1,5 @@
 // ÚLTIMA LINHA — EP. 06 "Catorze graus". Azul = frio, lento; laranja = calor, rápido. O coração é o plano `perseguicao`.
-EP.n = '06'; EP.tag = 'EP. 06/45';
+EP.n = '06';
 keywords(['escapou', 'metade', 'retrovisor', 'arrancado', 'estranha', 'corriam', 'lentos', 'parando', 'catorze', 'graus', 'centro', 'fogo', 'rapido', 'conclusao', 'assustou', 'frio', 'calor', 'rapidos', 'sol', 'cinco', 'quarenta', 'duas', 'horas', 'esquentar', 'dirigindo', 'esconderijo']);
 
 function anchors() {

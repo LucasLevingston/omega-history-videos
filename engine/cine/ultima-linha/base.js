@@ -1,6 +1,6 @@
 // base.js — biblioteca comum da série ÚLTIMA LINHA (tirada do EP. 02). Carregar DEPOIS de personagem.js e ANTES de set-*.js e cena.js.
 // Contrato: SETS.<nome> = { draw:(t, c, o) => svg, ref:{x,y}, grade:'#cor', shake:bool }. render(t) é determinístico: mesmo t = mesmo quadro.
-const EP = { n: '00', tag: 'EP. 00/45', thumb: null };   // cena.js preenche: EP.n, EP.tag, EP.thumb = {shot, t, cam, l1, l2}
+const EP = { n: '00', tag: '', thumb: null };   // cena.js preenche: EP.n, EP.tag, EP.thumb = {shot, t, cam, l1, l2}
 const SETS = {};
 const A = {};            // âncoras de tempo (segundos), preenchidas por anchors() do cena.js; A.pergunta = início da pergunta final, A.end = fim
 let SHOTS = [];          // preenchido por buildShots() do cena.js
@@ -312,7 +312,7 @@ function caption(t) {
     return `<g transform="translate(540,1270) scale(${sc})"><text text-anchor="middle" font-family="M9" font-size="78" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke">${words}</text>${mk ? mk.svg() : ''}</g>`; }
   return '';
 }
-const epTag = () => `<g transform="translate(${W - 70},150)"><rect x="-210" y="-42" width="210" height="58" rx="8" fill="#0d0a12" opacity=".75" stroke="#ffb02e" stroke-width="3"/><text x="-105" y="0" text-anchor="middle" font-family="M9" font-size="32" fill="#ffb02e" letter-spacing="2">${EP.tag}</text></g>`;
+const epTag = () => `<g transform="translate(${W - 70},150)"><rect x="-270" y="-42" width="270" height="58" rx="8" fill="#0d0a12" opacity=".75" stroke="#ffb02e" stroke-width="3"/><text x="-135" y="0" text-anchor="middle" font-family="M9" font-size="32" fill="#ffb02e" letter-spacing="2">EPISÓDIO ${Number(EP.n)}</text></g>`;
 
 
 // ---------- quadro final ----------
@@ -339,7 +339,7 @@ window.thumb = () => {
   const T = (txt, y, size, fill) => `<text x="540" y="${y}" text-anchor="middle" font-family="M9" font-size="${Math.min(size, 940 / (txt.length * 0.72))}" fill="${fill}" stroke="#120b16" stroke-width="20" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
   s += `<g transform="translate(540,330)"><rect x="-230" y="-52" width="460" height="74" rx="10" fill="#120b16" stroke="#ffb02e" stroke-width="4"/><text y="2" text-anchor="middle" font-family="M9" font-size="44" fill="#ffb02e" letter-spacing="4">ÚLTIMA LINHA</text></g>`;
   s += T(T0.l1, 500, 108, '#ffffff') + T(T0.l2, 630, 140, '#ff9a1f');
-  s += `<g transform="translate(540,1470) rotate(-3)"><rect x="-210" y="-58" width="420" height="84" fill="#120b16" stroke="#ff4a3a" stroke-width="5"/><text y="4" text-anchor="middle" font-family="M9" font-size="50" fill="#fff">${EP.tag}</text></g>`;
+  s += `<g transform="translate(540,1470) rotate(-3)"><rect x="-210" y="-58" width="420" height="84" fill="#120b16" stroke="#ff4a3a" stroke-width="5"/><text y="4" text-anchor="middle" font-family="M9" font-size="50" fill="#fff">EPISÓDIO ${Number(EP.n)}</text></g>`;
   s += `<text x="540" y="1585" text-anchor="middle" font-family="M9" font-size="36" letter-spacing="6" fill="#e9e4dc" stroke="#120b16" stroke-width="10" paint-order="stroke">NEW OMEGA HISTORY</text>`;
   document.getElementById('root').innerHTML = s;
 };

@@ -1,5 +1,5 @@
 // ÚLTIMA LINHA — EP. 07 "O lava-jato". Escovas SEMPRE paradas (giro 0). Pastel sem lenço, dentro do túnel e fora do ônibus. Sem sol até "o sol subiu".
-EP.n = '07'; EP.tag = 'EP. 07/45';
+EP.n = '07';
 keywords(['clareando', 'tunel', 'lava-jato', 'escovas', 'gigantes', 'porta', 'aco', 'marta', 'inventario', 'baixa', 'dois', 'litros', 'nove', 'pacotes', 'faca', 'caixa', 'som', 'kit', 'metade', 'sol', 'passos', 'correndo', 'rapido', 'arranhou', 'lataria', 'dentro', 'acendeu', 'lanterna', 'vira-lata', 'caramelo', 'rabo', 'cachorro', 'onibus']);
 
 function anchors() {

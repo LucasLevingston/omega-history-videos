@@ -1,5 +1,5 @@
 // ÚLTIMA LINHA — EP. 04 "Três por cento" (03:20 → 03:40). Usa engine/cine/ultima-linha/{base,aderecos,set-onibus,set-cidade}.js
-EP.n = '04'; EP.tag = 'EP. 04/45';
+EP.n = '04';
 EP.thumb = { shot: 'celular', t: 9.55, cam: { x: 545, y: 850, z: 1.42, r: -3.01 }, l1: 'A ÚLTIMA', l2: 'MENSAGEM', o: () => ({ bat: 3, msg: 1, dead: 0 }) };
 keywords(['porta', 'osvaldo', 'retrovisor', 'celular', 'três', 'cento', 'última', 'mensagem', 'mãe', 'meia', 'rede', 'caiu', 'mapa', 'único', 'lugar', 'ouro', 'preto', 'noventa', 'oito', 'quilômetros', 'filha', 'júlia', 'dormia', 'avó', 'nina', 'dj', 'caixa', 'som', 'seis', 'horas', 'atrair', 'longe', 'grupo', 'primeira', 'plano', 'luz', 'combustível', 'acendeu', 'painel']);
 

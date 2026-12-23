@@ -1,5 +1,5 @@
 // ÚLTIMA LINHA — EP. 03 "A ronda". Só direção: âncoras, planos e o cenário da lembrança (SETS.shopping).
-EP.n = '03'; EP.tag = 'EP. 03/45';
+EP.n = '03';
 keywords(['parado', 'escuro', 'marta', 'marca', 'dentes', 'humanos', 'trancado', 'catraca', 'dez', 'minutos', 'tossir', 'levantou', 'lanterna', 'ida', 'volta', 'rondas', 'shopping', 'faca', 'ideia', 'porta', 'curva', 'sozinho', 'ronda', 'aberto']);
 
 WORDS.forEach(w => { w[0] = w[0].replace(/:/g, ''); });   // a legenda comum não tira os dois-pontos

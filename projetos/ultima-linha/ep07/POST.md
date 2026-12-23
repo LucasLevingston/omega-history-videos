@@ -1,21 +1,21 @@
-# ÚLTIMA LINHA — EP. 07 "O lava-jato"
+# ÚLTIMA LINHA — Episódio 7 "O lava-jato"
 
-**Título (YouTube Shorts):** Tem algo dentro do túnel 🧟🔦 | ÚLTIMA LINHA EP. 07
+**Título (YouTube Shorts):** Tem algo dentro do túnel 🧟🔦 | ÚLTIMA LINHA Episódio 7
 
 ## TikTok
 Trancados num lava-jato, com eles correndo do lado de fora… e alguém arranhou a lataria por DENTRO do túnel 🔦
 Você deixaria ele entrar no ônibus? Comenta 👇
-EP. 07/45 — segue pra ver o próximo
+Episódio 7 — segue pra ver o próximo
 🎙️ Voz: Lucas por iluucasz (CC BY 4.0)
 #UltimaLinha #NewOmegaHistory #Zumbi #ApocalipseZumbi #Suspense #SerieDeTerror #Animacao #fyp #foryou
 
 ## Instagram (Reels)
-EP. 07/45 — O lava-jato 🔦
+Episódio 7 — O lava-jato 🔦
 
 O céu clareou e o Bento escondeu o ônibus entre as escovas gigantes de um lava-jato. Dois litros de água, nove pacotes de biscoito e um kit pela metade: é tudo o que eles têm. Lá fora, os passos correm cada vez mais rápido. E então alguém arranhou a lataria, do lado de dentro.
 
 Você deixaria ele entrar no ônibus? Comenta 👇
-Segue o perfil pra não perder o EP. 08.
+Segue o perfil pra não perder o Episódio 8.
 
 🎙️ Voz: Lucas por iluucasz (CC BY 4.0)
 
@@ -25,7 +25,7 @@ Segue o perfil pra não perder o EP. 08.
 O sol subiu e o barulho de passos correndo tomou a rua. Trancado com o grupo no túnel de um lava-jato, o Bento achou que estava seguro… até alguém arranhar a lataria por dentro. A Nina acendeu a lanterna.
 
 Você deixaria ele entrar no ônibus? Comenta aqui 👇
-ÚLTIMA LINHA — série em 45 episódios. Inscreva-se pra ver o EP. 08.
+ÚLTIMA LINHA. Inscreva-se pra ver o Episódio 8.
 
 🎙️ Voz: Lucas por iluucasz (CC BY 4.0)
 

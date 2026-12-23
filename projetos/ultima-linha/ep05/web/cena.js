@@ -1,5 +1,5 @@
 // ÚLTIMA LINHA — EP. 05 "O frentista". Metrônomo do episódio: o vai e vem do pano (CIC s por ida e volta, fase presa ao relógio; o mix.py usa o mesmo valor).
-EP.n = '05'; EP.tag = 'EP. 05/45';
+EP.n = '05';
 keywords(['combustivel', 'posto', 'frentista', 'trabalhando', 'pano', 'outro', 'rasgado', 'brancos', 'oposto', 'silencio', 'litros', 'visor', 'vigiava', 'vinte', 'celular', 'zelia', 'sinal', 'alto', 'musica', 'neto', 'toque', 'parou', 'rosto', 'deles', 'loja', 'viraram', 'arrancaria', 'terminaria', 'tanque']);
 const CIC = 1.6, TAU = Math.PI * 2, META = 40;   // 40 L ≈ 98 km até Ouro Preto; faltam 20 = metade
 

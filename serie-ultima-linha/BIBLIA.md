@@ -66,3 +66,5 @@ Estilo cinematográfico (contorno de nanquim, sombra em 2 tons, luz de recorte, 
 
 - Muita ambientação e caracterização: elenco detalhado em `engine/cine/personagem.js`, adereços e cenários em `engine/cine/ultima-linha/`, direção de cena em `DIRECAO.md`.
 - Trabalho dividido entre agentes: especialistas, um diretor por episódio, um agente exclusivo de motion (efeito visual + som, `web/motion.js`) e um revisor.
+
+- (23/12/2026, pedido do usuário) Nunca escrever "/45": na tela, na capa, no título e nas legendas vai só "Episódio X" (ex.: "Episódio 7"). Não citar o total de episódios ao público.
