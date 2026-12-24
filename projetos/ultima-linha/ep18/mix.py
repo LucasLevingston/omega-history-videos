@@ -17,7 +17,7 @@ M.amb('onibus_parado', t0['pergunta'])
 
 M.sfx('relogio', .1, .6)
 M.sfx('tique', A['quarenta'], .7)
-M.sfx('papel', A['costurou'], .4)
+M.sfx('papel', A['costurou'], .8)
 M.sfx('chaveiro', A['faca'], .35)
 M.sfx('sintonia', A['radio'] - .1, .55)
 M.sfx('radio_voz', A['novela'] - .1, .3)

@@ -11,7 +11,18 @@
   "origem": "cue:abre"
  },
  {
-  "t": 1.92,
+  "t": 0.27,
+  "som": "letras",
+  "ganho": 1,
+  "d": 0.4,
+  "tom": null,
+  "pan": null,
+  "tipo": "rotulo",
+  "op": {},
+  "origem": "rotulo:MORDIDA"
+ },
+ {
+  "t": 2.32,
   "som": "@tique",
   "ganho": 1,
   "d": 0.9,
@@ -22,7 +33,7 @@
   "origem": "cue:anel"
  },
  {
-  "t": 6.08,
+  "t": 6.65,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -33,7 +44,7 @@
   "origem": "trans:costura"
  },
  {
-  "t": 6.23,
+  "t": 6.8,
   "som": "@papel",
   "ganho": 1,
   "d": 0.45,
@@ -44,7 +55,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 8.53,
+  "t": 9.44,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -55,7 +66,7 @@
   "origem": "trans:faca"
  },
  {
-  "t": 9.11,
+  "t": 9.84,
   "som": "@chaveiro",
   "ganho": 1,
   "d": 0.45,
@@ -66,7 +77,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 10.8,
+  "t": 11.92,
   "som": "sintonia",
   "ganho": 0.8,
   "d": 0.5,
@@ -77,7 +88,7 @@
   "origem": "trans:radio"
  },
  {
-  "t": 12.45,
+  "t": 13.72,
   "som": "@sintonia",
   "ganho": 1,
   "d": 0.45,
@@ -88,7 +99,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 14.43,
+  "t": 16.21,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -99,7 +110,7 @@
   "origem": "rotulo:NOVELA DAS SEIS"
  },
  {
-  "t": 15.74,
+  "t": 17.64,
   "som": "folhas",
   "ganho": 1,
   "d": 0.6,
@@ -110,7 +121,7 @@
   "origem": "trans:sobe"
  },
  {
-  "t": 19.46,
+  "t": 21.34,
   "som": "@clique_lanterna",
   "ganho": 1,
   "d": 0.8,
@@ -121,7 +132,7 @@
   "origem": "cue:anel"
  },
  {
-  "t": 20.23,
+  "t": 21.97,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.6,
@@ -132,7 +143,7 @@
   "origem": "trans:liga"
  },
  {
-  "t": 20.99,
+  "t": 22.87,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -143,7 +154,7 @@
   "origem": "rotulo:MADRUGADA"
  },
  {
-  "t": 22.53,
+  "t": 24.4,
   "som": "@motor_acelera",
   "ganho": 1,
   "d": 0.22,
@@ -154,7 +165,7 @@
   "origem": "cue:flash"
  },
  {
-  "t": 24.01,
+  "t": 25.55,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -165,7 +176,7 @@
   "origem": "rotulo:1040 BLINDADO"
  },
  {
-  "t": 24.64,
+  "t": 26.28,
   "som": "varrida",
   "ganho": 1,
   "d": 0.55,
@@ -176,7 +187,7 @@
   "origem": "trans:quem"
  },
  {
-  "t": 28.87,
+  "t": 31.08,
   "som": "@portao_corre",
   "ganho": 1,
   "d": 0.55,
@@ -187,7 +198,7 @@
   "origem": "trans:portao"
  },
  {
-  "t": 30.74,
+  "t": 32.84,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -198,7 +209,7 @@
   "origem": "trans:valter"
  },
  {
-  "t": 33.39,
+  "t": 35.54,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.55,
@@ -209,7 +220,7 @@
   "origem": "trans:retrovisor"
  },
  {
-  "t": 33.91,
+  "t": 36.1,
   "som": "mola",
   "ganho": 0.48,
   "d": 0.45,
@@ -220,7 +231,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 37,
+  "t": 38.99,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.5,
@@ -231,7 +242,7 @@
   "origem": "trans:xale"
  },
  {
-  "t": 37.57,
+  "t": 39.64,
   "som": "mola",
   "ganho": 0.48,
   "d": 0.45,
@@ -242,7 +253,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 40.05,
+  "t": 42.76,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.6,

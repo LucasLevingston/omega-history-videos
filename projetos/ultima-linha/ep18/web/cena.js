@@ -150,7 +150,10 @@ SETS.saida18 = { ref: { x: 540, y: 960 }, grade: '#16204a', draw: (t, c, o) => {
   let s = patioBase(t, c, { vista: 'portao', portao: o.portao || 0 });
   const sc = lerp(0.82, 0.42, k), y = lerp(1560, 1190, k);
   s += cone(`M${600 - 200 * sc},${y - 250 * sc} L${600 + 200 * sc},${y - 250 * sc} L850,820 H350 Z`, 'am', 0.16);
-  s += window.GAR.tras(t, 600, y + Math.sin(t * 17) * 2, sc, { lit: 0.4, freio: 0.2 });
+  const yb = y + Math.sin(t * 17) * 2;
+  s += window.GAR.tras(t, 600, yb, sc, { lit: 0.4, freio: 0.2 });
+  const grade = [-200, -135, -70, 0, 70, 135, 200].map(x => `M${x},-674 V-432`).join(' ') + ' M-254,-600 H254 M-254,-515 H254';
+  s += window.CID.G(600, yb, sc, S(grade, INK, 15) + S(grade, '#8d97ac', 7));
   return s; } };
 
 // ---------- 10. o Válter fica gritando ----------
@@ -175,8 +178,8 @@ SETS.espelho = { ref: { x: 540, y: 960 }, grade: '#14204a', draw: (t, c, o) => {
   let v = R(0, 300, 1100, 560, '#1c2756', 0) + moon(240, 470, 34) + G(-200, 800, 0.4, cityRow(t, 0, '#202a58')) + R(0, 800, 1100, 90, '#5c6488', 6) + R(0, 880, 1100, 300, '#2c3249', 5);
   const sc = lerp(0.98, 0.64, k), bx = 525 - 345 * sc, by = lerp(790, 780, k) - 780 * sc;
   const zq = sstep(A.janela - 0.4, A.janela + 0.6, t);
-  const zel = boneco('zelia', t, { x: 345, y: 1040, scale: 0.62, off: 1.2, legs: false, light: { dir: [0, -1], rim: '#ffe2b0', rimW: 8 }, pose: { ...POSES.idle, head: lerp(6, -2, zq), ...br([-40, -90], [lerp(30, 100, zq), lerp(-90, -230 + 8 * Math.sin(t * 3), zq)]), front: 1 }, face: { look: [0, 0], brow: 'neutral', smile: 0.3 } });
-  v += G(bx, by, sc, bus88(t, { janela: zel }) + xale(345, 912, 1.05, t));
+  const zel = boneco('zelia', t, { x: 345, y: 1000, scale: 0.62, off: 1.2, legs: false, light: { dir: [0, -1], rim: '#ffe2b0', rimW: 8 }, pose: { ...POSES.idle, head: lerp(6, -2, zq), ...br([-40, -90], [lerp(30, 100, zq), lerp(-90, -230 + 8 * Math.sin(t * 3), zq)]), front: 1 }, face: { look: [0, 0], brow: 'neutral', smile: 0.3 } });
+  v += G(bx, by, sc, bus88(t, { janela: zel + window.CID.R(250, 846, 190, 14, '#b9c0c9', 5, 4) + `<g style="filter:brightness(1.3) saturate(1.25)">${xale(345, 857, 0.62, t)}</g>` }));
   // névoa e riscos do escapamento
   for (let i = 0; i < 8; i++) { const q = (t * 0.35 + i / 8) % 1; v += `<circle cx="${525 + (i % 2 ? 1 : -1) * (60 + q * 400)}" cy="${1090 - q * 60}" r="${30 + q * 80}" fill="#9aa4b8" opacity="${(0.26 * Math.sin(q * Math.PI)).toFixed(2)}"/>`; }
   s += clip(d, v) + P(d, 'none', 46, 'style="stroke:#2a2d33"') + P(d, 'none', 9) + S('M140,420 L330,400 L130,700', '#fff', 18, 'opacity=".09"');
@@ -188,15 +191,14 @@ function buildShots() {
   const vai = (a, b, t) => sstep(a, b, t);
   const T2 = A.costurou - 0.15, T3 = A.deu - 0.12, T4 = A.pediu - 0.1, T5 = A.ela - 0.2, T6 = A.pediu2 - 0.1, T7 = A.ainda - 0.15, T8 = A.com - 0.12, T9 = A.atravessou - 0.1, T10 = A.enquanto - 0.1, T11 = A.pelo - 0.2, T12 = A.xale - 0.25, T13 = A.pergunta - 0.18;
   SHOTS = [
-    { id: 'conta', t0: 0, set: 'banco', dis: 0, cam: t => camKeys([[0, 455, 850, 1.75], [A.contar, 470, 850, 1.62], [A.quarenta, 590, 880, 1.22], [A.usou, 580, 890, 1.2], [T2 + 0.4, 520, 870, 1.4]], t), labels: [] },
+    { id: 'conta', t0: 0, set: 'banco', dis: 0, cam: t => camKeys([[0, 455, 850, 1.75], [A.contar, 470, 850, 1.62], [A.quarenta, 590, 880, 1.22], [A.usou, 580, 890, 1.2], [T2 + 0.4, 520, 870, 1.4]], t), labels: [[0.3, 'MORDIDA']] },
     { id: 'costura', t0: T2, set: 'costura', dis: 0.45, cam: t => camKeys([[T2, 650, 950, 1.5], [A.jaqueta, 630, 960, 1.35], [T3 + 0.3, 560, 1030, 1.12]], t), o: t => ({ k: lerp(0.12, 1, clamp((t - T2) / (T3 - T2 - 0.1))) }) },
     // 3 — a faca vai de cabo pro Kauã
     { id: 'faca', t0: T3, set: 'patio', dis: 0.45, cam: t => camKeys([[T3, 540, 910, 1.3], [A.faca, 540, 940, 1.5], [A.kaua, 580, 920, 1.45], [T4 + 0.4, 600, 910, 1.48]], t), o: () => ({ hora: 'noite', onibus: false, galpao: 0.5, texto: false }),
-      over: t => { const k = vai(A.deu - 0.05, A.faca + 0.1, t), pega = vai(A.kaua - 0.2, A.kaua + 0.15, t);
-        let s = boneco('zelia', t, { x: 315, y: 1140, scale: 0.72, off: 0.3, frio: 1, light: LE, pose: resp('idle', t, 0, { head: 4, torso: 4 * k, ...br([-55, -70], [lerp(60, 225, k), lerp(-90, -165, k)]) }), face: { look: [0.8, -0.3], turn: 0.4, brow: 'neutral', smile: 0.15, mouth: 0.04 } });
-        s += boneco('kaua', t, { x: 775, y: 1140, scale: 0.72, off: 1.7, frio: 1, light: LL, pose: resp('idle', t, 1, { head: lerp(8, 2, pega), ...br([lerp(-60, -215, pega), lerp(-70, -165, pega)], [55, -70]) }), face: { look: [-0.7, lerp(0.7, -0.2, pega)], turn: -0.4, brow: 'worry', wide: 0.35, mouth: 0.14 } });
-        const fx = lerp(lerp(370, 500, k), 605, pega), fy = lerp(985, 930, k);
-        s += `<g transform="translate(${fx},${fy}) rotate(${-90}) scale(0.95)">${propFaca()}</g>`;
+      over: t => { const k = vai(A.deu - 0.05, A.faca + 0.1, t), pega = vai(A.kaua - 0.2, A.kaua + 0.15, t), dele = pega > 0.5;
+        // a faca é adereço da mão: primeiro na da Zélia (braço esticado até o Kauã), depois na do Kauã
+        let s = boneco('zelia', t, { x: 315, y: 1140, scale: 0.72, off: 0.3, frio: 1, light: LE, prop: dele ? null : propFaca(), propRot: lerp(0, 90, k), pose: resp('idle', t, 0, { head: 4, torso: 4 * k, ...br([-55, -70], [lerp(60, 300, k), lerp(-90, -235, k)]) }), face: { look: [0.8, -0.3], turn: 0.4, brow: 'neutral', smile: 0.15, mouth: 0.04 } });
+        s += boneco('kaua', t, { x: 775, y: 1140, scale: 0.72, off: 1.7, frio: 1, light: LL, propL: dele ? propFaca() : null, propLRot: 90, pose: resp('idle', t, 1, { head: lerp(8, 2, pega), ...br([lerp(-60, -290, pega), lerp(-70, -235, pega)], [55, -70]) }), face: { look: [-0.7, lerp(0.7, -0.2, pega)], turn: -0.4, brow: 'worry', wide: 0.35, mouth: 0.14 } });
         return s; }, labels: [] },
     // 4 — o rádio no ônibus vazio
     { id: 'radio', t0: T4, set: 'radio88', dis: 0.5, cam: t => camKeys([[T4, 500, 900, 1.12], [A.radio, 590, 965, 1.4], [A.vazio, 530, 910, 1.14], [A.novela, 560, 955, 1.34], [T5 + 0.45, 570, 960, 1.4]], t),
