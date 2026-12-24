@@ -1,0 +1,139 @@
+{
+ "A": {
+  "tiao": 0.28,
+  "ligou": 0.6,
+  "seis": 0.97,
+  "blindados": 1.7,
+  "fechou": 2.43,
+  "buraco": 3.03,
+  "muro": 3.67,
+  "parachoque": 4.81,
+  "contra": 5.44,
+  "parachoque2": 5.85,
+  "enquanto": 6.71,
+  "nina": 7.4,
+  "subia": 7.72,
+  "telhado": 8.31,
+  "caixa": 9.23,
+  "tocava": 10.28,
+  "musica": 10.69,
+  "volume": 11.33,
+  "outro": 12.38,
+  "patio": 13.3,
+  "horda": 14.32,
+  "mudou": 14.69,
+  "atras": 16.2,
+  "garagem": 17.66,
+  "quase": 18.12,
+  "silencio": 19.07,
+  "novo": 19.8,
+  "foi": 20.6,
+  "pastel": 21.56,
+  "preso": 22.34,
+  "errado": 23.25,
+  "latindo": 24.57,
+  "dona": 25.62,
+  "zelia": 25.94,
+  "passou": 26.31,
+  "baixo": 26.99,
+  "buscar": 28.5,
+  "cachorro": 29.09,
+  "ela": 30.07,
+  "voltou": 30.34,
+  "colo": 31.85,
+  "xale": 32.82,
+  "vermelho": 33.14,
+  "rasgado": 33.64,
+  "ombro": 34.32,
+  "pergunta": 35.16,
+  "teria": 35.48,
+  "buscar2": 36.12,
+  "end": 37.15
+ },
+ "shots": [
+  {
+   "id": "tiao",
+   "t0": 0,
+   "dis": 0,
+   "labels": [
+    0.2
+   ]
+  },
+  {
+   "id": "muro",
+   "t0": 2.39,
+   "dis": 0.45,
+   "labels": [
+    3.67
+   ]
+  },
+  {
+   "id": "telhado",
+   "t0": 6.65,
+   "dis": 0.55,
+   "labels": [
+    8.31
+   ]
+  },
+  {
+   "id": "musica",
+   "t0": 10.18,
+   "dis": 0,
+   "labels": [
+    11.33
+   ]
+  },
+  {
+   "id": "horda",
+   "t0": 14.120000000000001,
+   "dis": 0.5,
+   "labels": [
+    14.370000000000001
+   ]
+  },
+  {
+   "id": "silencio",
+   "t0": 17.21,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "pastel",
+   "t0": 20.520000000000003,
+   "dis": 0,
+   "labels": [
+    23.25
+   ]
+  },
+  {
+   "id": "zelia",
+   "t0": 25.02,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "baixo",
+   "t0": 27.29,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "voltou",
+   "t0": 29.82,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "xale",
+   "t0": 32.27,
+   "dis": 0.4,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 35.019999999999996,
+   "dis": 0.5,
+   "labels": []
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "A": {
+  "zelia": 0.6,
+  "sabia": 0.97,
+  "contar": 1.33,
+  "quarenta": 2.02,
+  "minutos": 2.52,
+  "ninguem": 3.66,
+  "usou": 4.52,
+  "costurou": 6.23,
+  "jaqueta": 6.92,
+  "rasgada": 7.37,
+  "deu": 8.65,
+  "faca": 9.11,
+  "kaua": 10.39,
+  "pediu": 10.9,
+  "nina": 11.54,
+  "radio": 12.45,
+  "vazio": 13.46,
+  "novela": 14.46,
+  "seis": 15.15,
+  "ela": 15.94,
+  "entrou": 16.22,
+  "sozinha": 16.63,
+  "pediu2": 18.13,
+  "trancassem": 18.77,
+  "porta": 19.54,
+  "ainda": 20.38,
+  "madrugada": 21.02,
+  "ligou": 22.53,
+  "mil": 23.08,
+  "blindado": 24.04,
+  "com": 24.76,
+  "kaua2": 25.22,
+  "marta": 25.95,
+  "nina2": 26.73,
+  "tiao": 27.46,
+  "pastel": 28.15,
+  "atravessou": 28.97,
+  "portao": 29.74,
+  "enquanto": 30.84,
+  "valter": 31.52,
+  "gritava": 31.93,
+  "pelo": 33.59,
+  "retrovisor": 33.91,
+  "ultima": 34.91,
+  "viu": 36.51,
+  "xale": 37.25,
+  "vermelho": 37.57,
+  "janela": 38.3,
+  "parado": 39.35,
+  "pergunta": 40.23,
+  "saido": 40.92,
+  "end": 42.82
+ },
+ "shots": [
+  {
+   "id": "conta",
+   "t0": 0,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "costura",
+   "t0": 6.08,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "faca",
+   "t0": 8.530000000000001,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "radio",
+   "t0": 10.8,
+   "dis": 0.5,
+   "labels": [
+    14.46
+   ]
+  },
+  {
+   "id": "sobe",
+   "t0": 15.74,
+   "dis": 0.6,
+   "labels": []
+  },
+  {
+   "id": "tranca",
+   "t0": 18.029999999999998,
+   "dis": 0,
+   "labels": []
+  },
+  {
+   "id": "liga",
+   "t0": 20.23,
+   "dis": 0.6,
+   "labels": [
+    21.02,
+    24.04
+   ]
+  },
+  {
+   "id": "quem",
+   "t0": 24.64,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "portao",
+   "t0": 28.869999999999997,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "valter",
+   "t0": 30.74,
+   "dis": 0.45,
+   "labels": []
+  },
+  {
+   "id": "retrovisor",
+   "t0": 33.39,
+   "dis": 0.55,
+   "labels": []
+  },
+  {
+   "id": "xale",
+   "t0": 37,
+   "dis": 0.5,
+   "labels": []
+  },
+  {
+   "id": "pergunta",
+   "t0": 40.05,
+   "dis": 0.6,
+   "labels": []
+  }
+ ]
+}

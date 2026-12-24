@@ -1,0 +1,32 @@
+// EP. 16 — a folha da lista vira a página, a chuva bate na lente, o pisca do carro troca o plano, a trinca quebra a tela. Nada no silêncio antes do muro ceder.
+function motion() { return {
+  trans: {
+    patio: { tipo: 'folha', d: 0.55 },
+    gotas: { tipo: 'dissolve', d: 0.45 },
+    bh: { tipo: 'gotas', d: 0.6 },
+    carro: { tipo: 'dissolve', d: 0.55 },
+    alarme: { tipo: 'corte', d: 0 },
+    descem: { tipo: 'pisca_alerta', d: 0.55 },
+    muro: { tipo: 'dissolve', d: 0.45 },
+    tras: { tipo: 'gotas', d: 0.6 },
+    setenta: { tipo: 'rachadura', d: 0.5 },
+    hora: { tipo: 'rachadura', d: 0.55, p: [250, 1520], seed: 77 },
+    cede: { tipo: 'corte', d: 0 },
+    pergunta: { tipo: 'folha', d: 0.55 },
+  },
+  cues: [
+    { t: 0, tipo: 'abre' },
+    { t: A.correndo, tipo: 'chave' },
+    { t: A.lista, tipo: 'chave', som: '@papel' },
+    { t: A.gritaria, tipo: 'chave', tom: -2 },
+    { t: A.chuva, tipo: 'chave', tom: 2 },
+    { t: A.disparar, tipo: 'pulso', w: [126, 933], r: 90, d: 0.8, som: '@alarme_carro' },
+    { t: A.alarme, tipo: 'chave', som: '@alarme_carro' },
+    { t: A.centenas, tipo: 'chave', tom: -2 },
+    { t: A.contra, tipo: 'soco', f: 0.04, som: '@batida_aco' },
+    { t: A.setenta, tipo: 'cintilo', w: [690, 830], r: 80 },
+    { t: A.cedeu, tipo: 'impacto', f: 0.06, som: '@sub_impacto' },
+    { t: A.onibus, tipo: 'chave' },
+    { t: A.escritorio, tipo: 'chave', tom: 2 },
+  ],
+}; }

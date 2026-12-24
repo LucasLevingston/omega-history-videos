@@ -723,6 +723,39 @@ def fx_folha(r, d=.55):
     return cola([(x, 0, 1), (estalo(r, .09, 700, 7000, 60), .86 * d, .7)], d + .1)
 EFEITOS['folha'] = (fx_folha, -14)
 
+# ----- ep. 17: para-choques, ondas da caixa de som/latido e o xale -----
+def fx_parachoque(r, d=.55):
+    """trilhos correndo, pancada de ferro em 0,42·d e o arrasto abrindo."""
+    u = tt(.4 * d) / (.4 * d); ida = _varre(r, .4 * d, 250, 1500) * (u ** 1.6).astype(F)
+    volta = _varre(r, .4 * d, 1500, 300); volta = volta * env(len(volta), .02, .12)
+    return cola([(ida, 0, .7), (estalo(r, .22, 90, 3200, 24), .42 * d, 1.2), (estalo(r, .12, 1200, 5200, 40), .43 * d, .6), (volta, .58 * d, .6)], d + .2)
+EFEITOS['parachoque'] = (fx_parachoque, -12)
+
+def fx_onda_som(r, d=.55):
+    """grave de caixa de som e o ar da onda abrindo."""
+    y = tt(.3); b = (sen(50 + 110 * np.exp(-y * 22), .3) * np.exp(-y * 11)).astype(F)
+    u = tt(d) / d; ar = _varre(r, d, 400, 3600) * (np.sin(np.pi * u ** .8) ** 1.3).astype(F)
+    return cola([(b, 0, 1), (ar, 0, .7)], d + .1)
+EFEITOS['onda_som'] = (fx_onda_som, -14)
+
+def fx_xale(r, d=.6):
+    """lã grossa passando: farfalhar grave e macio."""
+    u = tt(d) / d; x = _varre(r, d, 350, 2200) * (np.sin(np.pi * u ** .75) ** 1.2).astype(F) * (lento(r, d, .02, .4, 1) ** 2)
+    return cola([(x, 0, 1)], d + .08)
+EFEITOS['xale'] = (fx_xale, -15)
+
+# ----- ep. 16: gotas na lente e pisca-alerta -----
+def fx_gotas_tela(r, d=.6):
+    """pingos estouram na lente, cada vez mais juntos, e um chiado de água fecha."""
+    def pingo(): q = .09; t = tt(q); return (sen(r.uniform(700, 1600) * (1 + 7 * t), q) * np.exp(-t * 55)).astype(F) + estalo(r, q, 1500, 8000, 150) * .5
+    ps = [(pingo(), d * .75 * (i / 11) ** .8, r.uniform(.4, 1)) for i in range(12)]
+    return cola(ps + [(_varre(r, d, 2500, 6000) * _sino_g(tt(d) / d, .7, .25), 0, .35)], d + .12)
+def fx_pisca_alerta(r, d=.55):
+    """relé do pisca: dois tique-taques com um bipe curto, nos clarões (.22·d e .58·d)."""
+    def tac(f): return sino([f, f * 2.3], [90, 130], [.6, .3], .09) + estalo(r, .09, 900, 6000, 160) * .6
+    return cola([(tac(620), .22 * d, 1), (tac(470), .4 * d, .6), (tac(620), .58 * d, 1), (tac(470), .78 * d, .6)], d + .1)
+EFEITOS.update({'gotas_tela': (fx_gotas_tela, -14), 'pisca_alerta': (fx_pisca_alerta, -13)})
+
 # ----- ep. 15: piscada, gaveta, sintonia -----
 def fx_piscada(r, d=.45):
     """pálpebras: fecham (0 a .44·d) num tapa macio e abrem com um sopro."""
