@@ -1,137 +1,135 @@
 {
  "A": {
-  "tiao": 0.28,
-  "ligou": 0.6,
-  "seis": 0.97,
-  "blindados": 1.7,
-  "fechou": 2.43,
-  "buraco": 3.03,
-  "muro": 3.67,
-  "parachoque": 4.81,
-  "contra": 5.44,
-  "parachoque2": 5.85,
-  "enquanto": 6.71,
-  "nina": 7.4,
-  "subia": 7.72,
-  "telhado": 8.31,
-  "caixa": 9.23,
-  "tocava": 10.28,
-  "musica": 10.69,
-  "volume": 11.33,
-  "outro": 12.38,
-  "patio": 13.3,
-  "horda": 14.32,
-  "mudou": 14.69,
-  "atras": 16.2,
-  "garagem": 17.66,
-  "quase": 18.12,
-  "silencio": 19.07,
-  "novo": 19.8,
-  "foi": 20.6,
-  "pastel": 21.56,
-  "preso": 22.34,
-  "errado": 23.25,
-  "latindo": 24.57,
-  "dona": 25.62,
-  "zelia": 25.94,
-  "passou": 26.31,
-  "baixo": 26.99,
-  "buscar": 28.5,
-  "cachorro": 29.09,
-  "ela": 30.07,
-  "voltou": 30.34,
-  "colo": 31.85,
-  "xale": 32.82,
-  "vermelho": 33.14,
-  "rasgado": 33.64,
-  "ombro": 34.32,
-  "pergunta": 35.16,
-  "teria": 35.48,
-  "buscar2": 36.12,
-  "end": 37.15
+  "tiao": 0.32,
+  "ligou": 0.64,
+  "seis": 1.02,
+  "blindados": 1.92,
+  "fechou": 3.28,
+  "buraco": 3.88,
+  "muro": 4.46,
+  "parachoque": 5.82,
+  "contra": 6.5,
+  "parachoque2": 6.8,
+  "enquanto": 7.82,
+  "nina": 8.4,
+  "subia": 8.56,
+  "telhado": 9.2,
+  "caixa": 10.04,
+  "tocava": 11.18,
+  "musica": 11.6,
+  "volume": 12.36,
+  "outro": 13.62,
+  "patio": 14.46,
+  "horda": 15.84,
+  "mudou": 16.14,
+  "atras": 17.76,
+  "garagem": 19.44,
+  "quase": 20.02,
+  "silencio": 21.02,
+  "novo": 21.66,
+  "foi": 22.2,
+  "pastel": 22.96,
+  "preso": 23.68,
+  "errado": 24.5,
+  "latindo": 26.28,
+  "dona": 27.82,
+  "zelia": 27.98,
+  "passou": 28.54,
+  "baixo": 29.3,
+  "buscar": 30.94,
+  "cachorro": 31.54,
+  "ela": 32.34,
+  "voltou": 32.44,
+  "colo": 33.76,
+  "xale": 34.92,
+  "vermelho": 35.24,
+  "rasgado": 35.78,
+  "ombro": 36.5,
+  "pergunta": 37.74,
+  "teria": 38.06,
+  "buscar2": 38.6,
+  "end": 39.46
  },
  "shots": [
   {
    "id": "tiao",
    "t0": 0,
    "dis": 0,
-   "labels": [
-    0.2
-   ]
+   "labels": []
   },
   {
    "id": "muro",
-   "t0": 2.39,
+   "t0": 3.2399999999999998,
    "dis": 0.45,
    "labels": [
-    3.67
+    4.46
    ]
   },
   {
    "id": "telhado",
-   "t0": 6.65,
+   "t0": 7.760000000000001,
    "dis": 0.55,
    "labels": [
-    8.31
+    9.2
    ]
   },
   {
    "id": "musica",
-   "t0": 10.18,
+   "t0": 11.08,
    "dis": 0,
    "labels": [
-    11.33
+    12.36
    ]
   },
   {
    "id": "horda",
-   "t0": 14.120000000000001,
+   "t0": 15.64,
    "dis": 0.5,
    "labels": [
-    14.370000000000001
+    15.89
    ]
   },
   {
    "id": "silencio",
-   "t0": 17.21,
+   "t0": 18.990000000000002,
    "dis": 0.6,
    "labels": []
   },
   {
    "id": "pastel",
-   "t0": 20.520000000000003,
+   "t0": 22.12,
    "dis": 0,
    "labels": [
-    23.25
+    24.5
    ]
   },
   {
    "id": "zelia",
-   "t0": 25.02,
+   "t0": 27.22,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "baixo",
-   "t0": 27.29,
+   "t0": 29.6,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "voltou",
-   "t0": 29.82,
+   "t0": 32.09,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "xale",
-   "t0": 32.27,
+   "t0": 34.370000000000005,
    "dis": 0.4,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 35.019999999999996,
+   "t0": 37.6,
    "dis": 0.5,
    "labels": []
   }

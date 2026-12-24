@@ -6,6 +6,12 @@ keywords(['tiao', 'seis', 'blindados', 'buraco', 'para-choque', 'nina', 'telhado
 CAST.tiao = { ...CAST.valter, skin: ['#a96f4c', '#7a4c32'], hair: ['#b9b6b0', '#7e7a74'], hairHi: '#e8e5df', brow: '#8e8a84', top: ['#3f5a66', '#283c46'], topIn: '#c9a05a', seam: '#6f8f9c', pants: ['#3f5a66', '#283c46'], shoe: ['#4a3424', '#2a1c12'], eye: '#1a0e08', eye2: '#6a4426',
   hairStyle: 'cap', capColor: ['#7a4a2e', '#52301c'], capUp: 10, goatee: null, mustache: true, gray: '#dcd8d0', stubble: true, scowl: 0, lid: .26, wrinkles: 2, outfit: 'macacao', badge: false, build: 1.08 };
 
+// horda própria do episódio: gente sem nome, sem os penteados, acessórios ou roupas do elenco
+[['short', ['#8d8f86', '#5c5e57'], 'jaqueta', '#3a3a34'], ['bald', ['#9a7b4f', '#665032'], 'suspensorio', '#2a2420'], ['messy', ['#55606b', '#353d46'], null, '#4a3a2a'],
+  ['bald', ['#77694f', '#4e4432'], 'blazer', '#1c1a18'], ['short', ['#6d4b45', '#46302c'], null, '#8a8a84'], ['messy', ['#9aa0a6', '#666c72'], 'jaqueta', '#7a5a34']].forEach(([hairStyle, top, outfit, h], i) => {
+  CAST['z' + (i + 1)] = { skin: ['#9fb08c', '#6c7d5e'], hair: [h, '#141412'], top, topIn: '#33332e', pants: ['#3c3f44', '#25272b'], shoe: ['#2a2420', '#120e0c'], eye: '#fff', hairStyle, outfit, build: [1, 1.12, .94, 1.06, .96, 1.02][i], zombie: true };
+});
+
 function anchors() {
   A.tiao = Wt('tiao'); A.ligou = Wt('ligou'); A.seis = Wt('seis'); A.blindados = Wt('blindados'); A.fechou = Wt('fechou'); A.buraco = Wt('buraco'); A.muro = Wt('muro');
   A.parachoque = Wt('para-choque'); A.contra = Wt('contra'); A.parachoque2 = Wt('para-choque', 2); A.enquanto = Wt('enquanto'); A.nina = Wt('nina'); A.subia = Wt('subia'); A.telhado = Wt('telhado'); A.caixa = Wt('caixa');
@@ -81,10 +87,9 @@ SETS.rua17 = { ref: { x: 540, y: 960 }, grade: '#14204a', draw: (t, c, o) => {
   const { P, R, S, G, T, DEFS, glow, cone } = window.CID;
   let s = DEFS + R(-1200, -900, 3400, 2400, '#161e42', 0) + G(-300, 760, 0.55, cityRow(t, 0, '#1d2850'));
   s += P('M-1200,900 H2200 V3200 H-1200 Z', '#262c44', 7) + S('M-1200,1350 H2200', '#3a4262', 8);
-  s += blind(t, 90, 930, 0.6, 1, 0.3) + blind(t, 740, 930, 0.6, 2, 0.3) + blind(t, -560, 930, 0.6, 3, 0.3) + blind(t, 1390, 930, 0.6, 4, 0.3);
+  for (const [i, x] of [[3, -1150], [1, -30], [2, 1100], [4, 2230]]) s += blind(t, x, 1060, 1.0, i, 0.3);
   // o som vem de longe, à direita
   for (let i = 0; i < 4; i++) { const q = (t * 0.9 + i / 4) % 1, r = 60 + q * 520; s += `<path d="M${1120 - r * 0.8},${430 - r * 0.45} Q${1120 - r * 1.25},${480 + r * 0.1} ${1120 - r * 0.7},${520 + r * 0.55}" fill="none" stroke="#39ff9c" stroke-width="10" stroke-linecap="round" opacity="${(0.75 * (1 - q) * (o.som ?? 1)).toFixed(2)}"/>`; }
-  s += `<g transform="translate(1000,360) rotate(${8 * Math.sin(t * 9)}) scale(.55)">${propCaixaSom(t, { on: 1 })}</g>`;
   s += respingos(t, 1000, 1800, 34, -200, 1500);
   return s; } };
 
@@ -131,7 +136,7 @@ function buildShots() {
     // 1 — Tião dá a partida; os seis acendem
     { id: 'tiao', t0: 0, set: 'fila', dis: 0, cam: t => camKeys([[0, 690, 975, 2.5], [A.ligou, 680, 975, 2.3], [A.blindados + 0.1, 540, 1010, 1.04], [T2 + 0.4, 540, 1010, 1.0]], t),
       o: t => ({ on: [0, 1, 2, 3, 4, 5].map(i => i === 0 ? vai(A.ligou - 0.05, A.ligou + 0.15, t) : vai(A.seis - 0.05 + (i - 1) * 0.11, A.seis + 0.1 + (i - 1) * 0.11, t)), face: { brow: 'worry', look: [lerp(0.7, 0, vai(A.ligou, A.seis, t)), lerp(0.5, 0, vai(A.ligou, A.seis, t))], mouth: 0.2 * vai(A.ligou, A.ligou + 0.2, t), blink: blinkAt(t, 0.4) } }),
-      hud: t => chuva(t, 0.3), labels: [[0.2, '02:14']] },
+      hud: t => chuva(t, 0.3), labels: [] },
     // 2 — fecham o buraco, para-choque contra para-choque
     { id: 'muro', t0: T2, set: 'brecha', dis: 0.45, cam: t => camKeys([[T2, 300, 940, 0.95], [A.buraco, 420, 930, 1.0], [A.parachoque - 0.35, 540, 950, 1.05], [A.parachoque + 0.25, 540, 1010, 1.9], [A.parachoque2 + 0.2, 540, 1025, 2.05], [T3 + 0.45, 540, 1025, 2.12]], t),
       o: t => ({ k: clamp((t - T2) / (A.parachoque + 0.1 - T2)) }),
@@ -156,11 +161,13 @@ function buildShots() {
         return v; },
       hud: t => chuva(t, 0.34), labels: [[A.volume, 'VOLUME MÁXIMO']] },
     // 5 — a horda muda de direção
-    { id: 'horda', t0: T5, set: 'rua17', dis: 0.5, cam: t => camKeys([[T5, 500, 1000, 1.28], [A.mudou, 520, 990, 1.2], [A.atras + 0.2, 600, 900, 1.05], [T6 + 0.5, 700, 870, 1.02]], t),
+    { id: 'horda', t0: T5, set: 'rua17', dis: 0.5, cam: t => camKeys([[T5, 500, 1000, 1.28], [A.mudou, 520, 990, 1.22], [A.atras + 0.2, 600, 960, 1.12], [T6 + 0.5, 690, 950, 1.1]], t),
       o: t => ({ som: vai(T5, A.mudou, t) }),
-      over: t => { let v = ''; const L = [[120, 1000, .34], [330, 1015, .35], [560, 995, .34], [800, 1020, .36], [980, 1000, .34], [30, 1120, .45], [300, 1150, .46], [620, 1130, .47], [900, 1160, .46], [150, 1330, .62], [520, 1360, .64], [860, 1340, .62]];
-        L.forEach(([x, y, z], i) => { const tv = A.mudou + (i * 37 % 11) * 0.06, vira = t > tv, x2 = x + (vira ? (t - tv) * (110 + z * 110) : 0);
-          v += horda(t, i, x2, y - 405 * z + (vira ? 0 : -(t - T5) * 7), z, { back: !vira, look: vira ? [0.9, -0.3] : [0, 0], light: vira ? LM : LL }); });
+      over: t => { let v = ''; 
+        // [x, pés, escala]: a mais alta (0.38) ainda fica abaixo do teto dos ônibus
+        const L = [[120, 1085, .24], [330, 1095, .25], [560, 1080, .24], [800, 1100, .25], [980, 1085, .24], [30, 1150, .29], [300, 1165, .3], [620, 1145, .29], [900, 1175, .3], [150, 1270, .37], [520, 1290, .38], [860, 1275, .37]];
+        L.forEach(([x, y, z], i) => { const tv = A.mudou + (i * 37 % 11) * 0.06, vira = t > tv, x2 = x + (vira ? (t - tv) * (80 + z * 180) : 0);
+          v += horda(t, i, x2, y - 405 * z + (vira ? 0 : -(t - T5) * 4), z, { back: !vira, look: vira ? [0.9, -0.3] : [0, 0], light: vira ? LM : LL }); });
         return v; }, hud: t => chuva(t, 0.3), labels: [[A.horda + 0.05, 'LADO DE FORA']] },
     // 6 — a garagem quase em silêncio
     { id: 'silencio', t0: T6, set: 'brecha', dis: 0.6, cam: t => camKeys([[T6, 545, 1080, 1.18], [A.silencio, 540, 1085, 1.27], [T7, 535, 1090, 1.36]], t), o: () => ({ k: 1, gente: false }),
@@ -174,30 +181,32 @@ function buildShots() {
     // 7 — Pastel preso do lado errado (corte seco)
     { id: 'pastel', t0: T7, set: 'fora', dis: 0, cam: t => camKeys([[T7, 540, 990, 1.65], [A.preso, 545, 985, 1.5], [A.errado + 0.2, 540, 950, 1.06], [A.latindo - 0.1, 540, 950, 1.06], [A.latindo + 0.25, 545, 985, 1.45], [T8 + 0.4, 545, 980, 1.55]], t),
       over: t => { let v = ''; const vem = vai(A.latindo, T8 + 0.4, t), m = t > A.latindo - 0.05 ? Math.max(0, Math.sin((t - A.latindo) * 17)) : (t > A.pastel && t < A.pastel + 0.3 ? Math.sin((t - A.pastel) * 10) : 0);
-        v += horda(t, 1, lerp(-110, 40, vem), 1000, 0.6, { look: [0.9, 0.2] }) + horda(t, 4, lerp(1220, 1060, vem), 985, 0.62, { flip: true, look: [0.9, 0.2] });
+        v += horda(t, 1, lerp(-110, 40, vem), 1040, 0.48, { look: [0.9, 0.2] }) + horda(t, 4, lerp(1220, 1060, vem), 1032, 0.5, { flip: true, look: [0.9, 0.2] });
         const olha = vai(A.preso, A.errado, t), x = lerp(470, 560, vai(T7, A.preso, t));
         v += window.PASTEL.draw({ x, y: 1170 - m * 14, scale: 1.25, t, lenco: true, flip: t > A.errado - 0.1 && t < A.latindo - 0.2, pose: t < A.preso ? 'correndo' : 'em pe', rabo: 0, vel: 0.9, light: LL, riscos: false, face: { alerta: 1, mouth: m, ofega: 0.5 * (1 - m), triste: 0.5 * olha, look: [0.3, -0.3], nod: -12 * m } });
         if (m > 0.3) v += S(`M${x + 210},${830} l60,-34 M${x + 222},${880} l72,-4 M${x + 208},${930} l58,30`, '#fff4e0', 10);
         return v; }, hud: t => chuva(t, 0.34), labels: [[A.errado, 'LADO DE FORA']] },
     // 8 — Dona Zélia decide
-    { id: 'zelia', t0: T8, set: 'dentro', dis: 0.45, cam: t => camKeys([[T8, 540, 850, 1.55], [A.zelia + 0.15, 540, 840, 1.75], [A.passou, 540, 880, 1.6], [T9 + 0.3, 540, 960, 1.4]], t),
+    { id: 'zelia', t0: T8, set: 'dentro', dis: 0.45, cam: t => camKeys([[T8, 540, 940, 1.42], [A.zelia + 0.15, 540, 950, 1.5], [A.passou, 540, 990, 1.4], [T9 + 0.3, 540, 1050, 1.3]], t),
       over: t => { const olha = vai(T8, A.dona + 0.2, t), vai_ = vai(A.passou - 0.05, T9 + 0.1, t);
-        return bic('zelia', t, { x: 540, y: 1185 + 170 * vai_, scale: 0.8, off: 0.3, light: LE, pose: { ...mix(P('idle', t, 1, { head: -2 }), { ...P('idle', t, 1, { torso: 14, head: 10 }), ...braco([-90, -40], [90, -40]) }, vai_), front: 1 }, face: { look: [lerp(-0.9, 0, vai(A.zelia, A.zelia + 0.3, t)) - 0.6 * vai_, 0.1 + 0.5 * vai_], turn: lerp(-0.4, 0, vai(A.zelia, A.zelia + 0.3, t)), brow: olha > 0.5 ? 'worry' : 'neutral', lid: 0.25, mouth: 0.05 } }); },
+        return bic('zelia', t, { x: 540, y: 975 + 102 * vai_, scale: 0.65, off: 0.3, light: LE, pose: { ...mix(P('idle', t, 1, { head: -2 }), { ...P('idle', t, 1, { torso: 14, head: 10 }), ...braco([-90, -40], [90, -40]), thL: 55, shL: -105, thR: -55, shR: 105 }, vai_), front: 1 }, face: { look: [lerp(-0.9, 0, vai(A.zelia, A.zelia + 0.3, t)) - 0.6 * vai_, 0.1 + 0.5 * vai_], turn: lerp(-0.4, 0, vai(A.zelia, A.zelia + 0.3, t)), brow: olha > 0.5 ? 'worry' : 'neutral', lid: 0.25, mouth: 0.05 } }); },
       hud: t => chuva(t, 0.28), labels: [] },
     // 9 — por baixo do para-choque (vista do lado do cachorro)
-    { id: 'baixo', t0: T9, set: 'fora', dis: 0.45, cam: t => camKeys([[T9, 540, 980, 1.3], [A.buscar, 520, 990, 1.2], [A.cachorro + 0.3, 440, 1020, 1.3], [T10 + 0.4, 430, 1020, 1.34]], t),
-      over: t => { const sai = vai(T9 - 0.1, A.cachorro - 0.2, t), pega = vai(A.buscar - 0.1, A.cachorro + 0.1, t), s = lerp(0.62, 0.82, sai);
+    { id: 'baixo', t0: T9, set: 'fora', dis: 0.45, cam: t => camKeys([[T9, 520, 1060, 1.1], [A.buscar, 500, 1065, 1.14], [A.cachorro + 0.3, 465, 1070, 1.22], [T10 + 0.4, 460, 1070, 1.24]], t),
+      over: t => { const sai = vai(T9 - 0.1, A.cachorro - 0.2, t), pega = vai(A.buscar - 0.1, A.cachorro + 0.1, t);
         // traseira de um blindado e frente do outro, enormes; embaixo, o vão
         let v = R(-500, 700, 2100, 520, '#0b1024', 0) + glow(540, 1070, 330, 'am', 0.55, 160);
         for (const x0 of [-520, 546]) v += R(x0, -200, 1060, 910, '#e9ecef', 12, 46) + R(x0 + (x0 < 0 ? 560 : 120), 150, 370, 290, '#101c2c', 10, 24) + S([1, 2, 3, 4].map(i => `M${x0 + (x0 < 0 ? 560 : 120) + i * 74},150 v290`).join(' '), INK, 18) + S([1, 2, 3, 4].map(i => `M${x0 + (x0 < 0 ? 560 : 120) + i * 74},150 v290`).join(' '), '#8a909c', 9) + R(x0, 500, 1060, 90, '#2f6fd0', 7) + S(`M${x0},612 h1060`, '#f2b33a', 14);
         v += [[240, '2041'], [850, '1040']].map(([x, n]) => T(x, 566, n, 62, '#fff', 'letter-spacing="6"')).join('');
         for (const x of [-60, 1140]) v += `<circle cx="${x}" cy="1010" r="170" fill="#17181e" stroke="${INK}" stroke-width="12"/><circle cx="${x}" cy="1010" r="80" fill="#8a92a0" stroke="${INK}" stroke-width="10"/>`;
-        const x = lerp(660, 610, sai), y = lerp(1150, 1250, sai);
-        v += `<clipPath id="cChao"><rect x="-600" y="-600" width="2300" height="1780"/></clipPath><g clip-path="url(#cChao)">` + bic('zelia', t, { x, y, scale: s, legs: false, off: 0.3, light: LE, pose: { ...P('idle', t, 1, { torso: -14, head: 12 }), ...braco([lerp(-90, -300, pega), lerp(-90, -130, pega)], [70, -40]), front: 1 }, face: { look: [-0.8, 0.2], turn: -0.35, brow: 'worry', mouth: 0.15 + 0.2 * Math.abs(Math.sin(t * 7)) * pega } }) + '</g>';
+        // de quatro, de lado: tronco quase deitado, coxas e braços no chão, rosto erguido pro cachorro
+        const zs = 0.68, x = lerp(790, 655, sai), chao = 1225, y = chao - 232 * zs, passo = Math.sin(t * 7) * (1 - sai), TR = -78;
+        const rasteja = { ...P('idle', t, 1), torso: TR, head: 68 + 2 * Math.sin(t * 2), thL: 10 - TR + 14 * passo, shL: -100, thR: 4 - TR - 14 * passo, shR: -94,
+          uaL: lerp(-TR - 8 * passo, -TR + 62, pega), faL: lerp(0, 18, pega), haL: 0, uaR: -TR - 6 + 8 * passo, faR: 0, lado: 1, front: 1 };
+        v += bic('zelia', t, { x, y, scale: zs, off: 0.3, light: LE, pose: rasteja, face: { look: [-0.8, 0.1], turn: -0.55, brow: 'worry', mouth: 0.15 + 0.2 * Math.abs(Math.sin(t * 7)) * pega } });
         // para-choques de trilho (soldados pelo Tião), emendados no meio
         for (const x0 of [-520, 556]) v += R(x0, 640, 1044, 80, '#8a5a44', 10, 16) + R(x0, 732, 1044, 46, '#5c3a2c', 9, 12) + [...Array(10)].map((_, i) => `<circle cx="${x0 + 60 + i * 102}" cy="680" r="13" fill="#c3cad2" stroke="${INK}" stroke-width="5"/>`).join('');
-        const mx = x - lerp(100, 210, pega) * s;
-        v += window.PASTEL.draw({ x: lerp(170, 250, pega), y: 1225, scale: 0.95, t, lenco: true, pose: 'em pe', rabo: lerp(0.3, 2, pega), light: LL, face: { alerta: lerp(1, 0.3, pega), ofega: 0.6, look: [0.8, 0], mouth: t < A.buscar ? Math.max(0, Math.sin((t - T9) * 14)) * 0.8 : 0 } });
+        v += window.PASTEL.draw({ x: lerp(150, 190, pega), y: 1225, scale: 0.85, t, lenco: true, pose: 'em pe', rabo: lerp(0.3, 2, pega), light: LL, face: { alerta: lerp(1, 0.3, pega), ofega: 0.6, look: [0.8, 0], mouth: t < A.buscar ? Math.max(0, Math.sin((t - T9) * 14)) * 0.8 : 0 } });
         return v; }, hud: t => chuva(t, 0.3), labels: [] },
     // 10 — ela volta com o Pastel no colo
     { id: 'voltou', t0: T10, set: 'dentro', dis: 0.45, cam: t => camKeys([[T10, 540, 1000, 1.08], [A.voltou, 540, 970, 1.2], [A.colo + 0.1, 540, 930, 1.5], [T11 + 0.4, 540, 915, 1.6]], t),

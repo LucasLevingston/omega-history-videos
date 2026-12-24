@@ -16,7 +16,7 @@ function motion() { return {
   },
   cues: [
     { t: 0, tipo: 'abre' },
-    { t: A.seis, tipo: 'chave', som: '@motor_acelera' },
+    { t: A.seis, tipo: 'chave' },
     { t: A.blindados, tipo: 'chave', tom: -2 },
     { t: A.buraco, tipo: 'chave', tom: 2 },
     { t: A.parachoque + 0.15, tipo: 'soco', f: 0.035, som: '@batida_aco' },
@@ -27,7 +27,7 @@ function motion() { return {
     { t: A.latindo, tipo: 'ondas', w: [665, 760], r0: 100, r1: 280, d: 0.9, som: '@latido' },
     { t: A.latindo + 0.02, tipo: 'tremor', f: 0.025, som: '@latido' },
     { t: A.zelia, tipo: 'chave', tom: 2 },
-    { t: A.cachorro, tipo: 'coracao', w: [250, 930], n: 3, d: 1.1, som: 'cintilar', ganho: 0.6 },
+    { t: A.cachorro, tipo: 'coracao', w: [250, 930], n: 3, d: 1.1, som: 'cintilar', ganho: 1.3 },
     { t: A.xale, tipo: 'chave' },
     { t: A.rasgado, tipo: 'cintilo', w: [668, 935], r: 70, som: '@sub_impacto' },
   ],
