@@ -260,7 +260,7 @@ function buildShots() {
     { id: 'porta', t0: T11, set: 'escritorio', dis: 0, cam: t => camKeys([[T11, 760, 850, 1.25], [A.parado, 790, 820, 1.42], [A.porta2 + 0.2, 815, 790, 1.6], [A.olhando, 800, 800, 1.55], [A.kaua2, 620, 870, 1.22], [T12 + 0.4, 610, 870, 1.24]], t), o: () => ({ porta: 1, colete: false }),
       over: t => { const luz = vai(A.parado - 0.1, A.porta2 + 0.2, t), v = vai(A.olhando - 0.2, A.kaua2, t);
         let s = bic('valter', t, { x: 905, y: 1040, scale: 0.7, off: 0.7, light: { dir: [-0.8, -0.3], rim: '#ffd9a0', rimW: 12 }, pose: P('idle', t, 1.4, { head: lerp(3, -6, v), ...braco([-95, -20], [95, -20]) }), face: { brow: 'angry', look: [-0.85, 0.25], turn: -0.4, lid: 0.3, mouth: 0.05, smile: -0.35 } });
-        if (luz < 1) s += R(830, 420, 165, 850, '#0a0c18', 0, 40, `opacity="${0.45 * (1 - luz)}"`);
+        // sombra da porta removida: parecia falha gráfica
         s += escrivaninha(t) + radioPX(t, 560, 1088, 0.5, 0.3, 1) + fone(t, 680, 1035, 0.5, 1);
         // Kauã vira devagar com a lista na mão
         const x = 285, y = 1175, sc = 0.82;

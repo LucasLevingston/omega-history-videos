@@ -22,7 +22,7 @@
   "origem": "rotulo:CÂMARA FRIA"
  },
  {
-  "t": 0.83,
+  "t": 0.8,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -33,7 +33,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 3.37,
+  "t": 3.6,
   "som": "piscada",
   "ganho": 1,
   "d": 0.45,
@@ -55,7 +55,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 7.02,
+  "t": 6.86,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.5,
@@ -66,7 +66,7 @@
   "origem": "trans:escritorio"
  },
  {
-  "t": 7.72,
+  "t": 7.55,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -77,7 +77,7 @@
   "origem": "rotulo:GARAGEM · 03:50"
  },
  {
-  "t": 10,
+  "t": 10.06,
   "som": "@clique_lanterna",
   "ganho": 1,
   "d": 0.8,
@@ -88,7 +88,7 @@
   "origem": "cue:pulso"
  },
  {
-  "t": 11.26,
+  "t": 11.66,
   "som": "gaveta_abre",
   "ganho": 1,
   "d": 0.55,
@@ -99,7 +99,7 @@
   "origem": "trans:gaveta"
  },
  {
-  "t": 12.47,
+  "t": 12.73,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -110,7 +110,7 @@
   "origem": "rotulo:RÁDIO PX"
  },
  {
-  "t": 13.99,
+  "t": 15.23,
   "som": "mola",
   "ganho": 1,
   "d": 0.5,
@@ -121,7 +121,7 @@
   "origem": "cue:cintilo"
  },
  {
-  "t": 14.63,
+  "t": 16.09,
   "som": "sintonia",
   "ganho": 0.8,
   "d": 0.45,
@@ -132,7 +132,7 @@
   "origem": "trans:frequencia"
  },
  {
-  "t": 15.75,
+  "t": 17.13,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -143,7 +143,7 @@
   "origem": "rotulo:MESMA FREQUÊNCIA"
  },
  {
-  "t": 16.6,
+  "t": 18.42,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -154,7 +154,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 18.57,
+  "t": 20.34,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -165,7 +165,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 19.35,
+  "t": 20.85,
   "som": "sintonia",
   "ganho": 0.8,
   "d": 0.4,
@@ -176,7 +176,7 @@
   "origem": "trans:lado"
  },
  {
-  "t": 21.28,
+  "t": 22.78,
   "som": "@papel",
   "ganho": 1,
   "d": 0.45,
@@ -187,7 +187,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 23.46,
+  "t": 24.82,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -198,7 +198,7 @@
   "origem": "trans:util"
  },
  {
-  "t": 26.39,
+  "t": 27.98,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -209,7 +209,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 27.23,
+  "t": 28.7,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.4,
@@ -220,7 +220,7 @@
   "origem": "trans:nomes"
  },
  {
-  "t": 30.74,
+  "t": 32.74,
   "som": "@sub_impacto",
   "ganho": 1,
   "d": 0.5,
@@ -231,7 +231,7 @@
   "origem": "cue:soco"
  },
  {
-  "t": 31.73,
+  "t": 33.5,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.55,
@@ -242,7 +242,7 @@
   "origem": "trans:fora"
  },
  {
-  "t": 32.65,
+  "t": 34.27,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -253,7 +253,7 @@
   "origem": "rotulo:FORA DA LISTA"
  },
  {
-  "t": 32.68,
+  "t": 34.3,
   "som": "mola",
   "ganho": 0.4,
   "d": 0.45,
@@ -264,7 +264,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 34.88,
+  "t": 36.54,
   "som": "mola",
   "ganho": 0.4,
   "d": 0.45,
@@ -275,7 +275,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 36.16,
+  "t": 37.94,
   "som": "mola",
   "ganho": 0.4,
   "d": 0.45,
@@ -286,7 +286,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 37.02,
+  "t": 38.76,
   "som": "varrida",
   "ganho": 1,
   "d": 0.55,
@@ -297,7 +297,7 @@
   "origem": "trans:caminhao"
  },
  {
-  "t": 44.32,
+  "t": 46.14,
   "som": "piscada",
   "ganho": 1,
   "d": 0.5,
@@ -308,7 +308,7 @@
   "origem": "trans:pergunta"
  },
  {
-  "t": 45.55,
+  "t": 47.42,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,

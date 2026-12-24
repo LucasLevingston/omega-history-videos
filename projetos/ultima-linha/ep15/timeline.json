@@ -1,62 +1,62 @@
 {
  "A": {
-  "repetidor": 0.28,
-  "piscou": 0.83,
-  "mas": 1.46,
-  "passo": 2.79,
-  "eles": 3.57,
-  "sairam": 3.89,
+  "repetidor": 0.26,
+  "piscou": 0.8,
+  "mas": 1.62,
+  "passo": 2.6,
+  "eles": 3.8,
+  "sairam": 4,
   "caixas": 4.8,
-  "porta": 5.54,
-  "carga": 6.13,
-  "volta": 7.2,
-  "garagem": 7.75,
-  "kaua": 8.62,
-  "carregar": 9.21,
-  "celular": 9.9,
-  "escritorio": 10.58,
-  "encontrou": 11.36,
-  "radio": 12.13,
-  "px": 12.5,
-  "escondido": 12.73,
-  "gaveta": 13.5,
-  "valter": 14.14,
-  "ligado": 14.78,
-  "frequencia": 15.78,
-  "voz": 16.6,
-  "pessoas": 17.84,
-  "represa": 18.57,
-  "ao": 19.5,
-  "lado": 19.73,
-  "lista": 21.28,
-  "escrita": 21.64,
-  "mao": 22.28,
-  "nomes": 23.06,
-  "quem": 23.66,
-  "aceitaria": 24.62,
-  "gente": 26.03,
-  "util": 26.39,
-  "mecanico": 27.37,
-  "medica": 28.28,
-  "eletricistas": 29.24,
-  "proprio": 30.29,
-  "valter2": 30.74,
-  "nome": 31.81,
-  "zelia": 32.68,
-  "bento": 34.88,
-  "nina": 36.16,
-  "caminhao": 37.14,
-  "tres": 39.01,
-  "noites": 39.33,
-  "valter3": 40.33,
-  "parado": 41.15,
-  "porta2": 41.79,
-  "olhando": 42.98,
-  "kaua2": 43.71,
-  "pergunta": 44.5,
-  "mostraria": 44.82,
-  "resto": 46.19,
-  "end": 47.27
+  "porta": 5.44,
+  "carga": 6,
+  "volta": 7.04,
+  "garagem": 7.58,
+  "kaua": 8.54,
+  "carregar": 9.36,
+  "celular": 9.96,
+  "escritorio": 10.64,
+  "encontrou": 11.76,
+  "radio": 12.42,
+  "px": 12.76,
+  "escondido": 13.32,
+  "gaveta": 14.24,
+  "valter": 15.38,
+  "ligado": 16.24,
+  "frequencia": 17.16,
+  "voz": 18.42,
+  "pessoas": 19.54,
+  "represa": 20.34,
+  "ao": 21,
+  "lado": 21.14,
+  "lista": 22.78,
+  "escrita": 23.06,
+  "mao": 23.8,
+  "nomes": 24.52,
+  "quem": 25.02,
+  "aceitaria": 26.32,
+  "gente": 27.66,
+  "util": 27.98,
+  "mecanico": 28.84,
+  "medica": 29.9,
+  "eletricistas": 31.06,
+  "proprio": 32.44,
+  "valter2": 32.74,
+  "nome": 33.58,
+  "zelia": 34.3,
+  "bento": 36.54,
+  "nina": 37.94,
+  "caminhao": 38.88,
+  "tres": 40.7,
+  "noites": 41.06,
+  "valter3": 42.28,
+  "parado": 43.1,
+  "porta2": 43.78,
+  "olhando": 45.08,
+  "kaua2": 45.77,
+  "pergunta": 46.32,
+  "mostraria": 46.62,
+  "resto": 47.98,
+  "end": 48.98
  },
  "shots": [
   {
@@ -69,75 +69,75 @@
   },
   {
    "id": "carga",
-   "t0": 3.3699999999999997,
+   "t0": 3.5999999999999996,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "escritorio",
-   "t0": 7.0200000000000005,
+   "t0": 6.86,
    "dis": 0.55,
    "labels": [
-    7.75
+    7.58
    ]
   },
   {
    "id": "gaveta",
-   "t0": 11.26,
+   "t0": 11.66,
    "dis": 0.45,
    "labels": [
-    12.5
+    12.76
    ]
   },
   {
    "id": "frequencia",
-   "t0": 14.629999999999999,
+   "t0": 16.09,
    "dis": 0.45,
    "labels": [
-    15.78
+    17.16
    ]
   },
   {
    "id": "lado",
-   "t0": 19.35,
+   "t0": 20.85,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "util",
-   "t0": 23.46,
+   "t0": 24.82,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "nomes",
-   "t0": 27.23,
+   "t0": 28.7,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "fora",
-   "t0": 31.73,
+   "t0": 33.5,
    "dis": 0.55,
    "labels": [
-    32.68
+    34.3
    ]
   },
   {
    "id": "caminhao",
-   "t0": 37.02,
+   "t0": 38.760000000000005,
    "dis": 0.5,
    "labels": []
   },
   {
    "id": "porta",
-   "t0": 40.23,
+   "t0": 42.18,
    "dis": 0,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 44.32,
+   "t0": 46.14,
    "dis": 0.5,
    "labels": []
   }
