@@ -11,7 +11,7 @@
   "origem": "cue:abre"
  },
  {
-  "t": 2.8,
+  "t": 2.56,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -22,7 +22,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 3.76,
+  "t": 3.4,
   "som": "@papel",
   "ganho": 1,
   "d": 0.45,
@@ -33,7 +33,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 4.02,
+  "t": 3.52,
   "som": "folha",
   "ganho": 1,
   "d": 0.55,
@@ -44,7 +44,7 @@
   "origem": "trans:patio"
  },
  {
-  "t": 4.37,
+  "t": 3.89,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -55,7 +55,7 @@
   "origem": "rotulo:PÁTIO"
  },
  {
-  "t": 6.41,
+  "t": 6.04,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -66,7 +66,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 7.21,
+  "t": 7.46,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -77,7 +77,7 @@
   "origem": "trans:gotas"
  },
  {
-  "t": 8.73,
+  "t": 8.82,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -88,7 +88,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 9.75,
+  "t": 9.99,
   "som": "gotas_tela",
   "ganho": 1,
   "d": 0.6,
@@ -99,7 +99,7 @@
   "origem": "trans:bh"
  },
  {
-  "t": 10.8,
+  "t": 11.25,
   "som": "letras",
   "ganho": 1,
   "d": 0.4,
@@ -110,7 +110,7 @@
   "origem": "rotulo:BELO HORIZONTE"
  },
  {
-  "t": 14.55,
+  "t": 15.73,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.55,
@@ -121,7 +121,7 @@
   "origem": "trans:carro"
  },
  {
-  "t": 17.92,
+  "t": 18.98,
   "som": "@alarme_carro",
   "ganho": 1,
   "d": 0.8,
@@ -132,7 +132,7 @@
   "origem": "cue:pulso"
  },
  {
-  "t": 18.61,
+  "t": 19.62,
   "som": "@alarme_carro",
   "ganho": 1,
   "d": 0.45,
@@ -143,7 +143,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 20.05,
+  "t": 21.21,
   "som": "pisca_alerta",
   "ganho": 1,
   "d": 0.55,
@@ -154,7 +154,7 @@
   "origem": "trans:descem"
  },
  {
-  "t": 20.2,
+  "t": 21.36,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -165,7 +165,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 24,
+  "t": 25.32,
   "som": "sopro",
   "ganho": 0.7,
   "d": 0.45,
@@ -176,7 +176,7 @@
   "origem": "trans:muro"
  },
  {
-  "t": 25.67,
+  "t": 27.08,
   "som": "@batida_aco",
   "ganho": 1,
   "d": 0.5,
@@ -187,7 +187,7 @@
   "origem": "cue:soco"
  },
  {
-  "t": 27.68,
+  "t": 29.47,
   "som": "gotas_tela",
   "ganho": 1,
   "d": 0.6,
@@ -198,7 +198,7 @@
   "origem": "trans:tras"
  },
  {
-  "t": 30.84,
+  "t": 32.2,
   "som": "racha",
   "ganho": 0.8,
   "d": 0.5,
@@ -209,7 +209,7 @@
   "origem": "trans:setenta"
  },
  {
-  "t": 32.59,
+  "t": 33.86,
   "som": "cintilar",
   "ganho": 1,
   "d": 0.5,
@@ -220,18 +220,7 @@
   "origem": "cue:cintilo"
  },
  {
-  "t": 33.42,
-  "som": "racha",
-  "ganho": 0.8,
-  "d": 0.55,
-  "tom": null,
-  "pan": null,
-  "tipo": "rachadura",
-  "op": {},
-  "origem": "trans:hora"
- },
- {
-  "t": 35.8,
+  "t": 35.42,
   "som": "@sub_impacto",
   "ganho": 1,
   "d": 0.45,
@@ -242,7 +231,7 @@
   "origem": "cue:impacto"
  },
  {
-  "t": 36.96,
+  "t": 36.4,
   "som": "folha",
   "ganho": 1,
   "d": 0.55,
@@ -253,7 +242,7 @@
   "origem": "trans:pergunta"
  },
  {
-  "t": 38.24,
+  "t": 37.48,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,
@@ -264,7 +253,7 @@
   "origem": "cue:chave"
  },
  {
-  "t": 39.15,
+  "t": 38.73,
   "som": "mola",
   "ganho": 0.8,
   "d": 0.45,

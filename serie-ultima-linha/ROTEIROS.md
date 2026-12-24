@@ -84,7 +84,7 @@ O repetidor piscou, mas não deu nem um passo, e eles saíram com as caixas pela
 Você mostraria a lista pro resto da garagem?
 
 ### EP. 16 — A chuva
-O Kauã não esperou o Válter falar e saiu correndo com a lista pro pátio, onde a discussão virou gritaria, e ninguém percebeu que a chuva começava a cair forte sobre Belo Horizonte, abafando todos os outros sons. Do lado de fora, um carro parado no barranco começou a disparar o alarme com a água, e centenas de repetidores desceram a rua na direção do barulho, empurrando uns aos outros contra o muro da garagem. O muro de trás, perto do lavador de ônibus, tinha sido feito nos anos setenta. Às duas e dez da madrugada, ele cedeu inteiro.
+O Kauã não esperou o Válter falar e saiu correndo com a lista pro pátio, onde a discussão virou gritaria, e ninguém percebeu que a chuva começava a cair forte sobre Belo Horizonte, abafando todos os outros sons. Do lado de fora, um carro parado no barranco começou a disparar o alarme com a água, e centenas de repetidores desceram a rua na direção do barulho, empurrando uns aos outros contra o muro da garagem. O muro de trás, perto do lavador de ônibus, tinha sido feito nos anos setenta. Ele cedeu inteiro.
 
 Você correria pros ônibus ou pro escritório?
 

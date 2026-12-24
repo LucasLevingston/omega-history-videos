@@ -1,56 +1,53 @@
 {
  "A": {
-  "kaua": 0.28,
-  "esperou": 0.88,
-  "valter": 1.52,
-  "falar": 1.93,
-  "saiu": 2.48,
-  "correndo": 2.8,
-  "lista": 3.76,
-  "pro": 4.12,
-  "patio": 4.4,
-  "discussao": 5.5,
-  "virou": 6.04,
-  "gritaria": 6.41,
-  "ninguem": 7.31,
-  "percebeu": 7.77,
-  "chuva": 8.73,
-  "cair": 9.78,
-  "forte": 10.1,
-  "belo": 10.83,
-  "abafando": 11.92,
-  "sons": 13.43,
-  "fora": 15,
-  "carro": 15.78,
-  "barranco": 16.78,
-  "disparar": 17.92,
-  "alarme": 18.61,
-  "agua": 19.47,
-  "centenas": 20.2,
-  "repetidores": 20.93,
-  "desceram": 21.57,
-  "barulho": 23.44,
-  "empurrando": 24.12,
-  "contra": 25.67,
-  "muro": 26.27,
-  "muro2": 27.93,
-  "tras": 28.48,
-  "lavador": 29.62,
-  "tinha": 30.94,
-  "feito": 31.63,
-  "anos": 32.27,
-  "setenta": 32.59,
-  "as": 33.52,
-  "duas": 33.75,
-  "dez": 34.25,
-  "ele": 35.53,
-  "cedeu": 35.8,
-  "inteiro": 36.17,
-  "pergunta": 37.1,
-  "correria": 37.42,
-  "onibus": 38.24,
-  "escritorio": 39.15,
-  "end": 39.77
+  "kaua": 0.32,
+  "esperou": 0.86,
+  "valter": 1.31,
+  "falar": 1.58,
+  "saiu": 2.3,
+  "correndo": 2.56,
+  "lista": 3.4,
+  "pro": 3.62,
+  "patio": 3.92,
+  "discussao": 4.98,
+  "virou": 5.64,
+  "gritaria": 6.04,
+  "ninguem": 7.56,
+  "percebeu": 7.78,
+  "chuva": 8.82,
+  "cair": 10.16,
+  "forte": 10.34,
+  "belo": 11.28,
+  "abafando": 12.46,
+  "sons": 14.04,
+  "fora": 16.18,
+  "carro": 17.08,
+  "barranco": 17.86,
+  "disparar": 18.98,
+  "alarme": 19.62,
+  "agua": 20.46,
+  "centenas": 21.36,
+  "repetidores": 22.06,
+  "desceram": 22.74,
+  "barulho": 24.96,
+  "empurrando": 25.44,
+  "contra": 27.08,
+  "muro": 27.68,
+  "muro2": 29.72,
+  "tras": 30.12,
+  "lavador": 31,
+  "tinha": 32.3,
+  "feito": 32.96,
+  "anos": 33.62,
+  "setenta": 33.86,
+  "ele": 35.2,
+  "cedeu": 35.42,
+  "inteiro": 35.88,
+  "pergunta": 36.54,
+  "correria": 36.76,
+  "onibus": 37.48,
+  "escritorio": 38.73,
+  "end": 39.48
  },
  "shots": [
   {
@@ -61,77 +58,71 @@
   },
   {
    "id": "patio",
-   "t0": 4.0200000000000005,
+   "t0": 3.52,
    "dis": 0.45,
    "labels": [
-    4.4
+    3.92
    ]
   },
   {
    "id": "gotas",
-   "t0": 7.21,
+   "t0": 7.46,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "bh",
-   "t0": 9.75,
+   "t0": 9.99,
    "dis": 0.55,
    "labels": [
-    10.83
+    11.28
    ]
   },
   {
    "id": "carro",
-   "t0": 14.55,
+   "t0": 15.73,
    "dis": 0.55,
    "labels": []
   },
   {
    "id": "alarme",
-   "t0": 17.57,
+   "t0": 18.63,
    "dis": 0,
    "labels": []
   },
   {
    "id": "descem",
-   "t0": 20.05,
+   "t0": 21.21,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "muro",
-   "t0": 24,
+   "t0": 25.32,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "tras",
-   "t0": 27.68,
+   "t0": 29.47,
    "dis": 0.6,
    "labels": []
   },
   {
    "id": "setenta",
-   "t0": 30.84,
-   "dis": 0.45,
-   "labels": []
-  },
-  {
-   "id": "hora",
-   "t0": 33.42,
+   "t0": 32.199999999999996,
    "dis": 0.45,
    "labels": []
   },
   {
    "id": "cede",
-   "t0": 35.410000000000004,
+   "t0": 35.080000000000005,
    "dis": 0,
    "labels": []
   },
   {
    "id": "pergunta",
-   "t0": 36.96,
+   "t0": 36.4,
    "dis": 0.4,
    "labels": []
   }

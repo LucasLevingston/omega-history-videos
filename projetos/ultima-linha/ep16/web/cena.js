@@ -1,7 +1,7 @@
-// ÚLTIMA LINHA — EP. 16 "A chuva". Escritório (Kauã sai correndo) → pátio (gritaria) → a lista na chuva → BH debaixo d'água → carro no barranco (alarme) → horda desce a rua → muro da garagem → muro de trás (anos 70) → 02:10 → cede → pergunta.
+// ÚLTIMA LINHA — EP. 16 "A chuva". Escritório (Kauã sai correndo) → pátio (gritaria) → a lista na chuva → BH debaixo d'água → carro no barranco (alarme) → horda desce a rua → muro da garagem → muro de trás (anos 70) → cede → pergunta.
 // Cenários próprios: SETS.escritorio (copiado do EP. 15), SETS.bh, SETS.barranco, SETS.ladeira, SETS.muroFora, SETS.muroDentro. Prontos: SETS.patio, SETS.onibus.
 EP.n = '16'; EP.tag = 'Episódio 16';
-keywords(['correndo', 'lista', 'gritaria', 'chuva', 'forte', 'alarme', 'centenas', 'repetidores', 'muro', 'setenta', 'duas', 'dez', 'cedeu', 'inteiro', 'onibus', 'escritorio']);
+keywords(['correndo', 'lista', 'gritaria', 'chuva', 'forte', 'alarme', 'centenas', 'repetidores', 'muro', 'setenta', 'cedeu', 'inteiro', 'onibus', 'escritorio']);
 
 CAST.tiao = { ...CAST.valter, skin: ['#a96f4c', '#7a4c32'], hair: ['#b9b6b0', '#7e7a74'], hairHi: '#e8e5df', brow: '#8e8a84', top: ['#3f5a66', '#283c46'], topIn: '#c9a05a', seam: '#6f8f9c', pants: ['#3f5a66', '#283c46'], shoe: ['#4a3424', '#2a1c12'], eye: '#1a0e08', eye2: '#6a4426',
   hairStyle: 'cap', capColor: ['#7a4a2e', '#52301c'], capUp: 10, goatee: null, mustache: true, gray: '#dcd8d0', stubble: true, scowl: 0, lid: .26, wrinkles: 2, outfit: 'macacao', badge: false, build: 1.08 };
@@ -11,7 +11,7 @@ function anchors() {
   A.discussao = Wt('discussao'); A.virou = Wt('virou'); A.gritaria = Wt('gritaria'); A.ninguem = Wt('ninguem'); A.percebeu = Wt('percebeu'); A.chuva = Wt('chuva'); A.cair = Wt('cair'); A.forte = Wt('forte'); A.belo = Wt('belo'); A.abafando = Wt('abafando'); A.sons = Wt('sons');
   A.fora = Wt('fora'); A.carro = Wt('carro'); A.barranco = Wt('barranco'); A.disparar = Wt('disparar'); A.alarme = Wt('alarme'); A.agua = Wt('agua'); A.centenas = Wt('centenas'); A.repetidores = Wt('repetidores'); A.desceram = Wt('desceram'); A.barulho = Wt('barulho');
   A.empurrando = Wt('empurrando'); A.contra = Wt('contra'); A.muro = Wt('muro'); A.muro2 = Wt('muro', 2); A.tras = Wt('tras'); A.lavador = Wt('lavador'); A.tinha = Wt('tinha'); A.feito = Wt('feito'); A.anos = Wt('anos'); A.setenta = Wt('setenta');
-  A.as = Wt('as', 1, A.setenta); A.duas = Wt('duas'); A.dez = Wt('dez'); A.ele = Wt('ele'); A.cedeu = Wt('cedeu'); A.inteiro = Wt('inteiro');
+  A.ele = Wt('ele'); A.cedeu = Wt('cedeu'); A.inteiro = Wt('inteiro');
   A.pergunta = Wt('voce'); A.correria = Wt('correria'); A.onibus = Wt('onibus', 1, A.correria); A.escritorio = Wt('escritorio'); A.end = WORDS[WORDS.length - 1][2];
 }
 
@@ -141,29 +141,46 @@ SETS.muroFora = { ref: { x: 540, y: 960 }, grade: '#14204a', draw: (t, c, o) => 
 // ---------- o muro por dentro, ao lado do lavador ----------
 SETS.muroDentro = { ref: { x: 540, y: 960 }, grade: '#16204a', draw: (t, c, o) => {
   const { P, R, S, G, T, DEFS, glow, cone, fog } = window.CID, rac = o.racha || 0, q = o.queda || 0;
-  let s = DEFS + R(-900, -900, 2900, 3900, '#1b2452', 0) + G(-300, 560, 0.5, cityRow(t, 0, '#28336a'));
+  let s = DEFS + R(-900, -900, 2900, 3900, '#1b2452', 0) + G(-300, 560, 0.5, cityRow(t, 0, '#28336a')), entulho = '';
   // o que aparece no buraco: a horda
   if (q > 0) { s += R(250, 620, 600, 720, '#2a3566', 0) + glow(550, 800, 380, 'am', 0.55, 300); for (let i = 0; i < 9; i++) { const r = rng(i * 29 + 4); r(); const sc = i < 5 ? 0.46 : 0.6, x = i < 5 ? 300 + i * 125 : 340 + (i - 5) * 140, w = Math.sin(t * 6 + i * 1.7);
     s += drawChar({ who: 'z' + (i % 6 + 1), x: x + r() * 24, y: (i < 5 ? 1030 : 1140) + q * 30 - Math.abs(w) * 10, scale: sc, t, detail: false, light: { dir: [-0.4, -0.8], rim: '#ffe2b0', rimW: 10 }, pose: { ...POSES.idle, torso: w * 5, head: w * 9, uaL: 60 + 20 * w, faL: 20, uaR: -60 + 20 * w, faR: -20 }, face: { mouth: 0.35, wide: 0.7 } }); } }
   const BX = 250, BW = 600;
   s += tijolos(-900, 620, BX, 1340, '#6b7396', '#4c5478') + tijolos(BX + BW, 620, 2000, 1340, '#6b7396', '#4c5478') + R(-900, 596, BX + 900, 30, '#8a94b4', 6) + R(BX + BW, 596, 1100, 30, '#8a94b4', 6) + window.GAR.arame(-900, BX, 598) + window.GAR.arame(BX + BW, 2000, 598);
   if (q <= 0) s += tijolos(BX, 620, BX + BW, 1340, '#6b7396', '#4c5478') + R(BX, 596, BW, 30, '#8a94b4', 6) + window.GAR.arame(BX, BX + BW, 598);
-  else { // blocos caindo e deitando no chão
-    for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { const r = rng(i * 13 + j * 71 + 2); r(); const d = r() * 0.25, k = clamp((q - d) / 0.75), x0 = BX + i * 100, y0 = 620 + j * 103, y1 = 1250 + r() * 260, x1 = x0 + (r() - 0.5) * 420, g = k * k;
-      s += `<g transform="translate(${lerp(x0 + 50, x1 + 50, k).toFixed(0)},${lerp(y0 + 51, y1, g).toFixed(0)}) rotate(${((r() - 0.5) * 220 * k).toFixed(0)})">` + R(-50, -51, 100, 102, ['#6b7396', '#59628a', '#7a82a6'][(i + j) % 3], 6) + '</g>'; }
-    s += [...Array(14)].map((_, i) => { const r = rng(i * 17 + 9); r(); return `<circle cx="${250 + r() * 600}" cy="${1330 - r() * 350 * q}" r="${40 + 110 * q * r()}" fill="#9aa3c4" opacity="${(0.42 * clamp(q * 2) * (1 - 0.5 * clamp(q - 0.6) * 2)).toFixed(2)}"/>`; }).join(''); }
+  else { // pedaços de parede de vários tamanhos, cacos e poeira
+    const caco = (r, raio, cor) => { const n = 5 + Math.floor(r() * 3); return `<path d="M${[...Array(n)].map((_, i) => { const an = (i + r() * 0.6) / n * 6.283, d = raio * (0.55 + r() * 0.7); return `${(Math.cos(an) * d).toFixed(0)},${(Math.sin(an) * d * 0.75).toFixed(0)}`; }).join(' L')} Z" fill="${cor}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` + (raio > 46 ? S(`M${-raio * 0.5},${-raio * 0.1} h${raio} M${-raio * 0.1},${-raio * 0.1} v${raio * 0.35}`, '#414869', 5) : ''); };
+    const CORES = ['#6b7396', '#59628a', '#7a82a6', '#525a7e'];
+    for (let i = 0; i < 74; i++) { const r = rng(i * 131 + 17); r(); const grande = i % 6 === 0, raio = grande ? 62 + r() * 42 : i % 3 === 0 ? 34 + r() * 22 : 11 + r() * 18;
+      const x0 = BX + r() * BW, y0 = 640 + r() * 660, espalha = (r() - 0.5), x1 = 150 + ((i * 0.6180339) % 1) * 800 + espalha * 90, y1 = 1385 - Math.pow((i * 0.7548776) % 1, 1.6) * (grande ? 130 : 230) * Math.max(0, 1 - Math.abs(x1 - 550) / 520) + r() * (grande ? 20 : 70);
+      const d = r() * 0.25, k = clamp((q - d) / 0.75), g = k * k;
+      entulho += `<g transform="translate(${lerp(x0, x1, k).toFixed(0)},${lerp(y0, y1, g).toFixed(0)}) rotate(${((r() - 0.5) * 260 * k).toFixed(0)})">${caco(r, raio, CORES[i % 4])}</g>`; }
+    const po = Math.min(1, q * 3);
+    for (let i = 0; i < 22; i++) { const r = rng(i * 17 + 9); r(); const x = 550 + (r() - 0.5) * (460 + 520 * q), y = 1340 - r() * 330 * q - Math.max(0, t - A.cedeu) * 25 * r(), rx = 70 + 150 * r() * (0.5 + q);
+      entulho += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${rx.toFixed(0)}" ry="${(rx * (0.5 + 0.25 * r())).toFixed(0)}" fill="url(#cg_wh)" opacity="${((0.3 + 0.3 * r()) * po).toFixed(2)}"/>`; } }
   if (rac > 0 && q <= 0) s += ['M540,1340 L522,1220 L560,1130 L530,1010 L566,900 L545,780 L575,640', 'M530,1010 L440,950 L420,860 L360,820', 'M560,1130 L660,1070 L690,960 L760,930', 'M566,900 L650,840 L655,740'].map((d, i) => { const k = clamp(rac * 1.5 - i * 0.18); return k > 0 ? S(d, '#0b0e1e', 15, `pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 * (1 - k)}"`) : ''; }).join('');
   // lavador: estrutura, placa e escovas paradas
   s += S('M-20,680 V1360 M250,680 V1360 M860,680 V1360 M1120,680 V1360', INK, 0) + S('M40,700 V1360 M230,700 V1360', INK, 28) + S('M40,700 V1360 M230,700 V1360', '#8a94ac', 16) + R(-20, 668, 320, 70, '#2f5fb0', 6, 8) + T(140, 718, 'LAVADOR', 44, '#fff', 'letter-spacing="5"');
   s += obj([...Array(11)].map((_, i) => `M96,${780 + i * 50} h78 l10,22 l-10,22 h-78 l-10,-22 Z`).join(' '), '#3f7fd0', '#274f8c', 10);
   s += S('M900,700 V1360', INK, 28) + S('M900,700 V1360', '#8a94ac', 16) + obj([...Array(11)].map((_, i) => `M941,${780 + i * 50} h70 l10,22 l-10,22 h-70 l-10,-22 Z`).join(' '), '#3f7fd0', '#274f8c', 10);
   s += R(286, 1262, 92, 84, '#c8322a', 7, 10) + S('M288,1268 q44,-60 88,0', '#c3cad2', 7) + S('M230,1180 C320,1220 250,1370 420,1360 S640,1400 700,1356', INK, 20) + S('M230,1180 C320,1220 250,1370 420,1360 S640,1400 700,1356', '#3f8a5a', 11) + [0, 1, 2].map(i => `<ellipse cx="${790 + (i % 2) * 8}" cy="${1330 - i * 38}" rx="64" ry="24" fill="#1f222b" stroke="${INK}" stroke-width="6"/>`).join('');
-  if (o.placa) s += G(690, 830, 1, R(-118, -74, 236, 148, '#9a8a6a', 8, 10) + T(0, -22, 'OBRA', 42, '#2a2418') + T(0, 42, '197_', 62, '#2a2418', 'letter-spacing="4"') + `<path d="M46,4 q34,-6 52,14 q10,30 -16,44 q-36,6 -44,-20 Z" fill="#3f6a4a" stroke="${INK}" stroke-width="5"/>` + S('M-96,-56 h8 M88,-56 h8', INK, 10), -4);
+  if (o.placa) s += G(690, 830, 1, R(-118, -74, 236, 148, '#9a8a6a', 8, 10) + T(0, -22, 'OBRA', 42, '#2a2418') + T(0, 42, '1976', 62, '#2a2418', 'letter-spacing="4"') + `<path d="M118,36 q-12,4 -10,18 q-16,-2 -18,11 q-18,-4 -26,9 q24,10 42,3 q14,3 14,-10 Z M-118,-44 q10,-4 9,-14 q14,3 17,-9 q12,6 24,-7 h-42 q-9,0 -8,10 Z" fill="#3f6a4a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` + S('M-96,-56 h8 M88,-56 h8', INK, 10), -4);
   // água escorrendo pelo muro
   s += S([...Array(16)].map((_, i) => `M${-200 + i * 100 + (i * 37) % 60},626 v700`).join(' '), '#c9dcff', 5, `stroke-dasharray="${60} ${170}" stroke-dashoffset="${-t * 500}" opacity=".4"`);
   s += P('M-900,1340 H2000 V3200 H-900 Z', '#31374f', 7) + S('M-900,1520 H2000 M-900,1800 H2000', '#242a40', 6) + respingos(t, -100, 1180, 1380, 1850, 80);
+  s += entulho; // por cima do chão
   s += `<ellipse cx="560" cy="1600" rx="270" ry="40" fill="#4a5a8a" opacity=".45"/>`;
   return s; } };
+
+// chuva só nos vidros do ônibus (mundo do SETS.onibus): vidro traseiro e janelas laterais, entre as colunas
+const chuvaJanelas = t => { const PIL = [0, 0.023, 0.054, 0.101, 0.178, 0.327, 0.735, 1.1];
+  const wall = (sd, u, f) => `${(sd < 0 ? 400 - 1000 * u : 680 + 1000 * u).toFixed(0)},${(f ? 800 + 600 * u : 700 - 460 * u).toFixed(0)}`;
+  let d = 'M408,668 H672 V842 H408 Z ';
+  for (const sd of [-1, 1]) for (let i = 1; i < 6; i++) { const a = PIL[i] + 0.004 + PIL[i] * 0.05, b = PIL[i + 1] - 0.004 - PIL[i + 1] * 0.05; if (b > a) d += `M${wall(sd, a, 0)} L${wall(sd, b, 0)} L${wall(sd, b, 1)} L${wall(sd, a, 1)} Z `; }
+  let fios = '', gotas = '';
+  for (let i = 0; i < 520; i++) { const r = rng(i * 53 + 11); r(); const x = -100 + r() * 1400, y = 200 + ((r() * 1100 + t * (750 + r() * 500)) % 1100), L = 26 + r() * 40; fios += `M${x.toFixed(0)},${y.toFixed(0)} l${(-L * 0.2).toFixed(0)},${L.toFixed(0)} `; }
+  for (let i = 0; i < 260; i++) { const r = rng(i * 29 + 5); r(); const x = 100 + r() * 1100, y = 300 + ((r() * 900 + t * (8 + r() * 40)) % 900); gotas += `M${x.toFixed(0)},${y.toFixed(0)} v${(3 + r() * 10).toFixed(0)} `; }
+  return `<clipPath id="ep16jan"><path d="${d}"/></clipPath><g clip-path="url(#ep16jan)"><path d="${fios}" stroke="#cfe0ff" stroke-width="3" fill="none" opacity=".55"/><path d="${gotas}" stroke="#eef6ff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/></g>`; };
 
 function buildShots() {
   const { S, G, R, T, P: F, glow, DEFS } = window.CID;
@@ -189,7 +206,7 @@ function buildShots() {
     s += folha(545 + 100 * 0.68, y(1535, 0.68) - 265 * 0.68, 0.72, -8 + 7 * Math.sin(t * 11) * g, m);
     return s; };
 
-  const T2 = A.pro - 0.1, T3 = A.ninguem - 0.1, T4 = A.forte - 0.35, T5 = A.fora - 0.45, T6 = A.disparar - 0.35, T7 = A.centenas - 0.15, T8 = A.empurrando - 0.12, T9 = A.muro2 - 0.25, T10 = A.tinha - 0.1, T11 = A.as - 0.1, T12 = A.ele - 0.12, T13 = A.pergunta - 0.14;
+  const T2 = A.pro - 0.1, T3 = A.ninguem - 0.1, T4 = A.forte - 0.35, T5 = A.fora - 0.45, T6 = A.disparar - 0.35, T7 = A.centenas - 0.15, T8 = A.empurrando - 0.12, T9 = A.muro2 - 0.25, T10 = A.tinha - 0.1, T12 = A.ele - 0.12, T13 = A.pergunta - 0.14;
   const semOnibus = { hora: 'noite', onibus: false, fila: true, galpao: 0.55, texto: false, semPoste: false };
 
   SHOTS = [
@@ -226,16 +243,13 @@ function buildShots() {
     // 9 — o muro de trás, perto do lavador
     { id: 'tras', t0: T9, set: 'muroDentro', dis: 0.6, cam: t => camKeys([[T9, 640, 1000, 1.05], [A.tras, 560, 990, 1.1], [A.lavador, 250, 940, 1.55], [T10 + 0.4, 330, 940, 1.45]], t), o: t => ({ racha: 0.12 * vai(A.lavador, T10, t) }), hud: t => chuva(t, 0.8) },
     // 10 — feito nos anos setenta: a placa e as rachaduras
-    { id: 'setenta', t0: T10, set: 'muroDentro', dis: 0.45, cam: t => camKeys([[T10, 690, 850, 2.0], [A.setenta, 682, 850, 2.35], [T11 + 0.4, 600, 900, 1.5]], t), o: t => ({ placa: true, racha: 0.12 + 0.4 * vai(A.anos - 0.2, T11, t) }), hud: t => chuva(t, 0.8) },
-    // 11 — 02:10
-    { id: 'hora', t0: T11, set: 'muroDentro', dis: 0.45, cam: t => camKeys([[T11, 540, 900, 1.12], [A.dez, 545, 920, 1.3], [T12, 550, 940, 1.42]], t), o: t => ({ placa: true, racha: 0.52 + 0.48 * vai(A.duas, T12 - 0.1, t) }),
-      hud: t => { const k = pop(A.duas - 0.12, t); return chuva(t, 0.8) + (k > 0 ? `<g transform="translate(540,620) scale(${k})"><rect x="-240" y="-112" width="480" height="196" rx="24" fill="#0d1120" stroke="#ffb02e" stroke-width="6"/><text y="34" text-anchor="middle" font-family="M9" font-size="140" fill="#7dffb0">02:10</text></g>` : ''); } },
+    { id: 'setenta', t0: T10, set: 'muroDentro', dis: 0.45, cam: t => camKeys([[T10, 690, 850, 2.0], [A.setenta, 682, 850, 2.35], [T12, 575, 930, 1.3]], t), o: t => ({ placa: true, racha: 0.12 + 0.88 * vai(A.anos - 0.2, T12 - 0.05, t) }), hud: t => chuva(t, 0.8) },
     // 12 — cede inteiro (corte seco)
     { id: 'cede', t0: T12, set: 'muroDentro', dis: 0, cam: t => { const c = camKeys([[T12, 550, 960, 1.3], [A.cedeu + 0.1, 540, 1130, 1.04], [T13 + 0.3, 545, 1140, 1.1]], t), k = t > A.cedeu - 0.05 ? Math.exp(-(t - A.cedeu) * 3.2) : 0; return { ...c, x: c.x + Math.sin(t * 47) * 26 * k, y: c.y + Math.cos(t * 39) * 30 * k }; }, o: t => ({ racha: 1, queda: clamp((t - A.cedeu + 0.08) / 0.75) }), hud: t => chuva(t, 0.8) },
     // 13 — a pergunta
     { id: 'pergunta', t0: T13, set: 'onibus', dis: 0.4, still: true, cam: t => camKeys([[T13, 705, 1215, 1.42], [A.onibus, 728, 1250, 1.56], [A.end + 0.9, 738, 1262, 1.62]], t),
       o: t => ({ moving: false, lights: 0.4, flicker: false, noPoles: true, catraca: false, led: 'ÚLTIMA LINHA', bento: { light: { dir: [-0.6, -0.6], rim: '#cfe0ff', rimW: 9 }, pose: P('idle', t, 0, { uaL: 30, faL: -60, uaR: -30, faR: 60, head: 2 * Math.sin((t - T13) * 2) }), face: { look: [0, 0], turn: lerp(0.3, 0, vai(T13, A.pergunta + 0.3, t)), brow: 'worry', wide: 0.2, mouth: speaking(t), blink: blinkAt(t) } },
-        pax: { zelia: { hide: true }, kaua: { hide: true }, nina: { hide: true }, marta: { hide: true } } }), hud: t => chuva(t, 0.35, 0.14, 0.22) },
+        pax: { zelia: { hide: true }, kaua: { hide: true }, nina: { hide: true }, marta: { hide: true } } }), over: t => chuvaJanelas(t) },
   ];
   EP.thumb = { shot: 'alarme', t: (2 * Math.floor(A.alarme * 2.2) + 1.5) / 4.4, cam: { x: 440, y: 900, z: 1.5, r: 0 }, o: () => ({ alarme: 1, chuva: 1.2 }), l1: 'UM ALARME', l2: 'NA CHUVA' };
 }

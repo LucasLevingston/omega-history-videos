@@ -371,7 +371,7 @@
   T.xale = (a, b, k) => { const e = 0.35 * k + 0.65 * ease(k), x = lerp(W + 190, -1900, e), L = 1560, onda = 80 * Math.sin(Math.PI * k), id = novo('xl');
     const borda = (x0, fase) => [...Array(17)].map((_, i) => { const y = -60 + i * 128; return [x0 + onda * Math.sin(i * 0.8 + k * 9 + fase) + 170 * (y / H - 0.5), y]; });
     const E = borda(x, 0), D = borda(x + L, 2), d = 'M' + E.concat(D.slice().reverse()).map(q => f1(q[0]) + ',' + f1(q[1])).join(' L') + ' Z';
-    let tri = ''; for (let y = -40; y < H + 60; y += 74) { let l = `M${f1(x - 200)},${y}`; for (let j = 0; j < 30; j++) l += ` l33,${j % 2 ? -30 : 30}`; tri += l + ' '; }
+    let tri = ''; for (let y = -40; y < H + 60; y += 74) { let l = `M${f1(x - 200)},${y}`; for (let j = 0; j < 58; j++) l += ` l33,${j % 2 ? -30 : 30}`; tri += l + ' '; }
     const franja = (pts, s) => pts.map(([px, py], i) => [0, 42, 84].map(dy => `M${f1(px)},${f1(py + dy)} q${f1(s * 50)},${f1(14 * Math.sin(k * 20 + i + dy))} ${f1(s * (90 + (i * 29 + dy) % 50))},${f1(20 * Math.sin(k * 15 + i * 2 + dy))}`).join(' ')).join(' ');
     return (k < 0.5 ? a() : b()) + `<g fill="none" stroke-linecap="round"><path d="${franja(E, -1)} ${franja(D, 1)}" stroke="${INK}" stroke-width="18"/><path d="${franja(E, -1)} ${franja(D, 1)}" stroke="#d8404a" stroke-width="9"/></g><path d="${d}" fill="#b32c38" stroke="${INK}" stroke-width="14" stroke-linejoin="round"/>` + recorte(id, d) + `<g clip-path="url(#${id})"><path d="${tri}" fill="none" stroke="#d8404a" stroke-width="16" opacity=".75"/><path d="${tri}" transform="translate(0,28)" fill="none" stroke="#7d1824" stroke-width="12" opacity=".8"/></g>`; };
   Object.assign(DT, { parachoque: 0.55, onda_som: 0.55, xale: 0.6 });
